@@ -695,8 +695,24 @@ html[data-intro-seen="1"] [data-site-intro] {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-site-intro] {
+  /* Calm version: no travel or lift, just a short fade. */
+  .site-intro-route {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .site-intro-packet,
+  .site-intro-dots::after {
     display: none;
+  }
+  .site-intro-line {
+    animation: none;
+  }
+  .site-intro-surface {
+    transition: opacity 400ms ease;
+  }
+  .site-intro-surface[data-phase="lifting"] {
+    transform: none;
+    opacity: 0;
   }
 }
 .site-intro-terminal {

@@ -5,7 +5,8 @@
  *
  * Driven by a small inline script (not React state) so it starts at first
  * paint and stays skippable before hydration on slow devices. Skipped for
- * reduced motion, repeat visits in the session, and no-JS.
+ * repeat visits in the session and no-JS; reduced motion gets a calm fade.
+ * Add ?intro to any URL to replay it.
  */
 
 const SEEN_KEY = "tg-intro-seen";
@@ -23,7 +24,8 @@ const LIFT_MS = 850;
 const SCRIPT = `(function(){
 var d=document,h=d.documentElement,el=d.currentScript&&d.currentScript.previousElementSibling;
 function seen(){try{sessionStorage.setItem("${SEEN_KEY}","1")}catch(e){}}
-try{if(sessionStorage.getItem("${SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches){h.dataset.introSeen="1";return}}catch(e){h.dataset.introSeen="1";return}
+var force=/[?&]intro(=|&|$)/.test(location.search);
+try{if(!force&&sessionStorage.getItem("${SEEN_KEY}")){h.dataset.introSeen="1";return}}catch(e){if(!force){h.dataset.introSeen="1";return}}
 if(!el)return;
 var lines=${JSON.stringify(LINES)},line=el.querySelector("[data-intro-line]"),surface=el.querySelector("[data-intro-surface]"),timers=[],lifted=false;
 h.style.overflow="hidden";
@@ -55,10 +57,10 @@ export function SiteIntro() {
           <div className="flex w-full max-w-md flex-col items-center gap-8 text-center">
             <svg
               viewBox="0 0 240 48"
-              className="w-72 text-muted-foreground sm:w-96"
+              className="w-80 text-foreground/70 sm:w-[30rem]"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.75"
             >
               {/* visitor */}
               <circle cx="16" cy="24" r="7" />
@@ -93,7 +95,7 @@ export function SiteIntro() {
               data-intro-line=""
               data-state="busy"
               suppressHydrationWarning
-              className="site-intro-line min-h-6 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase sm:text-sm"
+              className="site-intro-line min-h-6 font-mono text-sm tracking-[0.14em] text-foreground/80 uppercase sm:text-base"
             >
               <span className="site-intro-check mr-2 inline-block size-1.5 rounded-full bg-brand align-middle" />
               <span data-intro-text="" suppressHydrationWarning>
@@ -102,7 +104,7 @@ export function SiteIntro() {
               <span className="site-intro-dots" />
             </p>
 
-            <p className="font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground/70 uppercase">
+            <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
               Telecel Global · click to skip
             </p>
           </div>
