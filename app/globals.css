@@ -779,3 +779,29 @@ html[data-intro-reveal] #main-content {
     opacity: 0;
   }
 }
+/* Satellite mascot details */
+.site-intro-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: site-intro-blink 3.2s ease-in-out infinite;
+}
+.site-intro-blip {
+  animation: site-intro-dot 1s ease-in-out infinite;
+}
+@keyframes site-intro-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-intro-eyes,
+  .site-intro-blip {
+    animation: none;
+  }
+}

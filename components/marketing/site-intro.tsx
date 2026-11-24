@@ -13,13 +13,13 @@ const SEEN_KEY = "tg-intro-seen";
 
 const LINES = [
   "Hi, we're Telecel Global.",
-  "We keep operators, enterprises and institutions talking.",
-  "Networks, cloud, security, IoT and messaging.",
-  "One partner. Let's get you connected.",
+  "Warming up the undersea cables…",
+  "Asking the satellites nicely…",
+  "Done. You're connected",
 ];
 
-const BOOT_MS = 1200;
-const LINE_MS = 1000;
+const BOOT_MS = 900;
+const LINE_MS = 850;
 const LIFT_MS = 900;
 
 const SCRIPT = `(function(){
@@ -54,32 +54,72 @@ export function SiteIntro() {
         <div className="site-intro-surface absolute inset-x-0 -top-32 bottom-0 rounded-b-[56px] bg-surface shadow-[0_30px_80px_rgba(0,0,0,0.16)]">
           <div className="absolute inset-x-0 top-32 bottom-0 grid place-items-center px-6 text-center">
             <div className="flex w-full flex-col items-center">
-              {/* Mascot: a little signal tower that won't stop broadcasting */}
+              {/* Mascot: a small, cheerful satellite that blinks and beams */}
               <div className="site-intro-mascot">
                 <svg
-                  viewBox="0 0 120 120"
-                  className="size-28 lg:size-36"
+                  viewBox="0 0 140 120"
+                  className="h-36 w-40 lg:h-44 lg:w-52"
                   fill="none"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="5"
+                  strokeWidth="4"
                 >
+                  {/* signal waves beaming down */}
                   <g
-                    className="site-intro-waves text-foreground/35"
+                    className="site-intro-waves text-brand"
                     stroke="currentColor"
                   >
-                    <path className="w1" d="M40 44 A24 24 0 0 0 40 76" />
-                    <path className="w2" d="M28 34 A38 38 0 0 0 28 86" />
-                    <path className="w1" d="M80 44 A24 24 0 0 1 80 76" />
-                    <path className="w2" d="M92 34 A38 38 0 0 1 92 86" />
+                    <path className="w1" d="M58 100 Q70 108 82 100" />
+                    <path className="w2" d="M50 110 Q70 122 90 110" />
                   </g>
+                  {/* solar panels */}
+                  <g className="text-foreground" stroke="currentColor">
+                    <rect x="6" y="40" width="30" height="22" rx="3" />
+                    <path
+                      d="M16 40 V62 M26 40 V62 M6 51 H36"
+                      strokeWidth="2.5"
+                    />
+                    <rect x="104" y="40" width="30" height="22" rx="3" />
+                    <path
+                      d="M114 40 V62 M124 40 V62 M104 51 H134"
+                      strokeWidth="2.5"
+                    />
+                    <path d="M36 51 H44 M96 51 H104" />
+                  </g>
+                  {/* antenna */}
                   <path
-                    d="M60 68 L48 110 M60 68 L72 110 M52 96 H68"
+                    d="M70 24 V12"
                     stroke="currentColor"
                     className="text-foreground"
                   />
-                  <circle cx="60" cy="60" r="12" className="fill-brand" />
-                  <circle cx="56" cy="56" r="3" className="fill-white/80" />
+                  <circle
+                    cx="70"
+                    cy="9"
+                    r="4.5"
+                    className="site-intro-blip fill-brand"
+                  />
+                  {/* body */}
+                  <rect
+                    x="44"
+                    y="24"
+                    width="52"
+                    height="64"
+                    rx="18"
+                    stroke="currentColor"
+                    className="fill-background text-foreground"
+                  />
+                  {/* face */}
+                  <g className="site-intro-eyes fill-foreground">
+                    <circle cx="60" cy="50" r="4.5" />
+                    <circle cx="80" cy="50" r="4.5" />
+                  </g>
+                  <path
+                    d="M61 64 Q70 72 79 64"
+                    stroke="currentColor"
+                    className="text-foreground"
+                  />
+                  <circle cx="54" cy="62" r="3.5" className="fill-brand/25" />
+                  <circle cx="86" cy="62" r="3.5" className="fill-brand/25" />
                 </svg>
               </div>
 
