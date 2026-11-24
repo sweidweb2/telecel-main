@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { PageContainer } from "@/components/layout/page-container";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteNavbar } from "@/components/layout/site-navbar";
+import { SiteIntro } from "@/components/marketing/site-intro";
 
 /**
  * Public pages stay static/cacheable: nothing here reads cookies or the
@@ -11,6 +12,7 @@ import { SiteNavbar } from "@/components/layout/site-navbar";
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
     <>
+      <SiteIntro />
       <a
         href="#main-content"
         className="sr-only z-[100] rounded-md bg-background px-4 py-2 font-medium shadow focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
