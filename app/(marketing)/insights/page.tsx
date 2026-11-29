@@ -12,7 +12,7 @@ export const revalidate = 300;
 export const metadata = buildMarketingMetadata({
   path: ROUTES.insights,
   title: "Insights",
-  description: "News, announcements and perspectives from Telecel Global.",
+  description: "News from Telecel Global.",
 });
 
 export default async function InsightsPage() {

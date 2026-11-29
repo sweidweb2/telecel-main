@@ -3,6 +3,7 @@ import {
   SERVICE_PILLAR_PAGES,
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
+import { PILLAR_SHORT, PLATFORM } from "@/constants/text-pack";
 
 /**
  * Shared B2B offer catalog for the platform stack and services “What We Provide”
@@ -32,57 +33,53 @@ export function pillarPath(slug: PillarSlug) {
   return marketingChildPath(ROUTES.services, slug);
 }
 
-/** Five layers shared by `/platform` and the services provide grid. */
+/** Five layers shared by `/platform` and the services grid, in the approved
+ * pillar order, with the approved platform-layer titles and customer value. */
 export const SERVICE_OFFERS = [
   {
+    key: "cloud-hosting",
+    title: PLATFORM.layers["cloud-data-centre"].title,
+    tag: PILLAR_SHORT["cloud-data-centre"],
+    description: PLATFORM.layers["cloud-data-centre"].value,
+    icon: "cloud",
+    illustration: "cloud",
+    pillarSlug: "cloud-data-centre",
+  },
+  {
+    key: "cybersecurity",
+    title: PLATFORM.layers.cybersecurity.title,
+    tag: PILLAR_SHORT.cybersecurity,
+    description: PLATFORM.layers.cybersecurity.value,
+    icon: "shield",
+    illustration: "cyber",
+    pillarSlug: "cybersecurity",
+  },
+  {
+    key: "iot-connectivity",
+    title: PLATFORM.layers["iot-digital-services"].title,
+    tag: PILLAR_SHORT["iot-digital-services"],
+    description: PLATFORM.layers["iot-digital-services"].value,
+    icon: "chip",
+    illustration: "iot",
+    pillarSlug: "iot-digital-services",
+  },
+  {
     key: "wholesale-connectivity",
-    title: "Global Wholesale Connectivity",
-    tag: "Voice & Data",
-    description:
-      "Carrier-grade voice and data routes across partner networks, under one commercial relationship.",
+    title: PLATFORM.layers["network-enterprise-connectivity"].title,
+    tag: PILLAR_SHORT["network-enterprise-connectivity"],
+    description: PLATFORM.layers["network-enterprise-connectivity"].value,
     icon: "globe",
     illustration: "wholesale",
     pillarSlug: "network-enterprise-connectivity",
   },
   {
     key: "enterprise-messaging",
-    title: "Enterprise Messaging",
-    tag: "A2P SMS",
-    description:
-      "Reliable A2P SMS delivery at scale for enterprise programmes, operators and omnichannel journeys.",
+    title: PLATFORM.layers["interactions-voice-messaging"].title,
+    tag: PILLAR_SHORT["interactions-voice-messaging"],
+    description: PLATFORM.layers["interactions-voice-messaging"].value,
     icon: "message",
     illustration: "messaging",
     pillarSlug: "interactions-voice-messaging",
-  },
-  {
-    key: "cloud-hosting",
-    title: "Cloud & Hosting",
-    tag: "Infrastructure",
-    description:
-      "Managed cloud, hosting and data-centre infrastructure that keeps digital operations online worldwide.",
-    icon: "cloud",
-    illustration: "cloud",
-    pillarSlug: "cloud-data-centre",
-  },
-  {
-    key: "iot-connectivity",
-    title: "IoT Connectivity",
-    tag: "Devices",
-    description:
-      "Secure device connectivity for fleets, meters and trackers — provisioned once, monitored live.",
-    icon: "chip",
-    illustration: "iot",
-    pillarSlug: "iot-digital-services",
-  },
-  {
-    key: "cybersecurity",
-    title: "Cybersecurity",
-    tag: "Protection",
-    description:
-      "Layered protection for connected operations, from threat monitoring to secure messaging and access.",
-    icon: "shield",
-    illustration: "cyber",
-    pillarSlug: "cybersecurity",
   },
 ] as const satisfies readonly ServiceOffer[];
 

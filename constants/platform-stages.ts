@@ -1,34 +1,14 @@
+import { HOME } from "@/constants/text-pack";
+
 /**
- * Connect → Optimize sequence — single source for rail copy and nav anchors.
+ * Connect → Optimize sequence (approved text pack: "From complexity to
+ * execution."). Single source for rail copy and nav anchors.
  */
-export const PLATFORM_STAGES = [
-  {
-    key: "connect",
-    title: "Connect",
-    summary: "Bring networks, enterprises and partners onto one platform.",
-  },
-  {
-    key: "orchestrate",
-    title: "Orchestrate",
-    summary:
-      "Coordinate services and partners through a single operating layer.",
-  },
-  {
-    key: "deliver",
-    title: "Deliver",
-    summary: "Put connectivity and digital services in customers’ hands.",
-  },
-  {
-    key: "monitor",
-    title: "Monitor",
-    summary: "Keep sight of service quality and security as it runs.",
-  },
-  {
-    key: "optimize",
-    title: "Optimize",
-    summary: "Refine cost, reliability and reach as needs change.",
-  },
-] as const;
+export const PLATFORM_STAGES = HOME.delivery.steps.map((step) => ({
+  key: step.key,
+  title: step.title,
+  summary: step.copy,
+}));
 
 export type PlatformStage = (typeof PLATFORM_STAGES)[number];
 

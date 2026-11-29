@@ -1,7 +1,23 @@
+import { HOME } from "@/constants/text-pack";
+
 const LOCAL_SITE_URL = "http://localhost:3000";
 
 export const SITE_NAME = "Telecel Global";
-export const SITE_TAGLINE = "International connectivity and digital services for business";
+
+/** Approved homepage SEO fields (text pack). */
+export const SITE_TITLE = HOME.seo.metaTitle;
+export const SITE_TAGLINE = HOME.seo.metaDescription;
+
+/**
+ * Staging/UAT must not be indexed: set NEXT_PUBLIC_ALLOW_INDEXING=false there.
+ * Vercel preview deployments are never indexed.
+ */
+export function indexingAllowed(): boolean {
+  if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === "false") return false;
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production")
+    return false;
+  return true;
+}
 export const DEFAULT_OG_IMAGE = "/opengraph-image.png";
 
 export function siteUrl(): URL {

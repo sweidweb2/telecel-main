@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored effects runtime (taste-skill kit), served as plain files.
+    "public/fx/**",
   ]),
 ]);
 

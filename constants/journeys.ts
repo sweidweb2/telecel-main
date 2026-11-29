@@ -17,18 +17,18 @@ export type Journey = {
   related: readonly string[];
 };
 
-/** DESIGN.md: operator/carrier pages say "Discuss interconnection". */
+/** Priority pillars follow the approved "priority routes" order. */
 export const SOLUTION_JOURNEYS: Record<
   SolutionSlug,
   Journey & { related: readonly UseCaseSlug[] }
 > = {
   "mobile-operators": {
     pillars: [
-      "interactions-voice-messaging",
       "network-enterprise-connectivity",
+      "interactions-voice-messaging",
       "iot-digital-services",
     ],
-    ctaLabel: "Discuss interconnection",
+    ctaLabel: "Talk to Sales",
     related: [
       "grow-international-revenue",
       "secure-messaging-traffic",
@@ -42,7 +42,7 @@ export const SOLUTION_JOURNEYS: Record<
       "network-enterprise-connectivity",
       "interactions-voice-messaging",
     ],
-    ctaLabel: "Request a quote",
+    ctaLabel: "Talk to Sales",
     related: [
       "scale-across-markets",
       "modernize-customer-engagement",
@@ -51,19 +51,20 @@ export const SOLUTION_JOURNEYS: Record<
   },
   "governments-institutions": {
     pillars: [
-      "cybersecurity",
-      "cloud-data-centre",
       "network-enterprise-connectivity",
+      "cloud-data-centre",
+      "cybersecurity",
+      "iot-digital-services",
     ],
     ctaLabel: "Talk to Sales",
     related: ["build-resilient-infrastructure", "scale-across-markets"],
   },
   "wholesale-aggregators": {
     pillars: [
-      "interactions-voice-messaging",
       "network-enterprise-connectivity",
+      "interactions-voice-messaging",
     ],
-    ctaLabel: "Discuss interconnection",
+    ctaLabel: "Talk to Sales",
     related: ["grow-international-revenue", "secure-messaging-traffic"],
   },
 };
@@ -73,21 +74,17 @@ export const USE_CASE_JOURNEYS: Record<
   Journey & { related: readonly SolutionSlug[] }
 > = {
   "grow-international-revenue": {
-    pillars: [
-      "interactions-voice-messaging",
-      "network-enterprise-connectivity",
-      "iot-digital-services",
-    ],
+    pillars: ["interactions-voice-messaging", "iot-digital-services"],
     ctaLabel: "Talk to Sales",
     related: ["mobile-operators", "wholesale-aggregators"],
   },
   "modernize-customer-engagement": {
-    pillars: ["interactions-voice-messaging", "cloud-data-centre"],
+    pillars: ["interactions-voice-messaging"],
     ctaLabel: "Talk to Sales",
     related: ["enterprises", "mobile-operators"],
   },
   "secure-messaging-traffic": {
-    pillars: ["interactions-voice-messaging", "cybersecurity"],
+    pillars: ["interactions-voice-messaging"],
     ctaLabel: "Talk to Sales",
     related: ["mobile-operators", "wholesale-aggregators"],
   },
@@ -106,7 +103,7 @@ export const USE_CASE_JOURNEYS: Record<
     related: ["enterprises", "governments-institutions"],
   },
   "launch-new-digital-services": {
-    pillars: ["iot-digital-services", "cloud-data-centre"],
+    pillars: ["iot-digital-services"],
     ctaLabel: "Talk to Sales",
     related: ["mobile-operators", "enterprises"],
   },

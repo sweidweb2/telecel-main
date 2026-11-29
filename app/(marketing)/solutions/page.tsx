@@ -1,5 +1,6 @@
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { JourneyIndex } from "@/components/marketing/journey-page";
+import { Switchboard } from "@/components/marketing/home/switchboard";
 import {
   SOLUTION_PAGES,
   marketingChildPath,
@@ -24,6 +25,7 @@ const items = SOLUTION_PAGES.map((page) => {
 export default function Page() {
   return (
     <JourneyIndex
+      signature={<Switchboard />}
       eyebrow={SOLUTIONS_HUB_BLUEPRINT.eyebrow ?? ""}
       title={SOLUTIONS_HUB_BLUEPRINT.title}
       description={SOLUTIONS_HUB_BLUEPRINT.description}

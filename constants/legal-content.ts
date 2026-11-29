@@ -59,7 +59,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       id: "cookies",
       title: "Cookies and tracking",
       paragraphs: [
-        "We do not use advertising, analytics or tracking cookies on this website, and we do not build visitor profiles.",
+        "We do not use advertising cookies on this website, and we do not build visitor profiles. Analytics cookies (Google Analytics 4) are set only if you accept them in the cookie notice; if you decline, or make no choice, none are set. Analytics never receives the contents of the contact form.",
         "Only strictly necessary cookies are set when authorised staff sign in to the administration portal, to keep their session secure. When you submit the contact form, Cloudflare Turnstile runs a spam check that may process technical data about your browser. If you choose a light or dark theme, that preference is stored only in your own browser.",
       ],
     },

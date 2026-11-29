@@ -3,7 +3,6 @@ import {
   INSIGHTS_PAGE,
   LEADERSHIP_PAGE,
   LEGAL_PAGES,
-  PLATFORM_FLOW_LINKS,
   PLATFORM_PAGE,
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
@@ -14,6 +13,7 @@ import {
   type MarketingPathPage,
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
+import { CONTACT, showHeld } from "@/constants/text-pack";
 
 /**
  * Public sitemap from the approved TGS text pack & developer brief.
@@ -57,12 +57,8 @@ function navLinksFromPaths(
   }));
 }
 
+/** Approved top navigation (brief §02): Home is reached through the logo. */
 export const SITE_NAV: readonly SiteNavSection[] = [
-  {
-    label: "Home",
-    href: ROUTES.home,
-    live: true,
-  },
   {
     label: "Platform",
     href: PLATFORM_PAGE.path,
@@ -73,10 +69,10 @@ export const SITE_NAV: readonly SiteNavSection[] = [
         href: PLATFORM_PAGE.path,
         live: true,
       },
-      ...PLATFORM_FLOW_LINKS.map((link) => ({
-        label: link.label,
-        href: `${PLATFORM_PAGE.path}#${link.id}`,
-      })),
+      {
+        label: "How We Work",
+        href: `${PLATFORM_PAGE.path}#how-we-work`,
+      },
     ],
   },
   {
@@ -114,7 +110,15 @@ export const SITE_NAV: readonly SiteNavSection[] = [
         label: "Global Reach",
         href: `${WHY_TELECEL_PAGE.path}#global-reach`,
       },
-      // Partners & Ecosystem returns once partner marks are cleared (RFQ).
+      // Partners & Ecosystem: subject to clearance (shown in dev/staging only).
+      ...(showHeld
+        ? [
+            {
+              label: "Partners & Ecosystem",
+              href: `${WHY_TELECEL_PAGE.path}#partners`,
+            },
+          ]
+        : []),
     ],
   },
   {
@@ -122,12 +126,20 @@ export const SITE_NAV: readonly SiteNavSection[] = [
     href: INSIGHTS_PAGE.path,
     live: true,
     children: [
-      { label: INSIGHTS_PAGE.title, href: INSIGHTS_PAGE.path, live: true },
-      {
-        label: CASE_STUDIES_PAGE.title,
-        href: CASE_STUDIES_PAGE.path,
-        // Empty until approved cases exist — do not index.
-      },
+      { label: "News", href: INSIGHTS_PAGE.path, live: true },
+      // Case Studies: "when approved" (shown in dev/staging only, never indexed).
+      ...(showHeld
+        ? [{ label: CASE_STUDIES_PAGE.title, href: CASE_STUDIES_PAGE.path }]
+        : []),
+    ],
+  },
+  {
+    label: "Contact",
+    href: ROUTES.contact,
+    live: true,
+    children: [
+      { label: CONTACT.cta, href: `${ROUTES.contact}?intent=sales` },
+      { label: CONTACT.secondaryCta, href: `${ROUTES.contact}?intent=demo` },
     ],
   },
 ];
@@ -135,11 +147,11 @@ export const SITE_NAV: readonly SiteNavSection[] = [
 /** Primary conversion CTAs — shown in the header and footer. */
 export const SITE_CTAS = {
   talkToSales: {
-    label: "Talk to Sales",
+    label: CONTACT.cta,
     href: `${ROUTES.contact}?intent=sales`,
   },
   requestDemo: {
-    label: "Request a Demo",
+    label: CONTACT.secondaryCta,
     href: `${ROUTES.contact}?intent=demo`,
   },
 } as const;

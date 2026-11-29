@@ -24,6 +24,7 @@ import {
   type SubmitInquiryInput,
   type UpdateInquiryStatusInput,
 } from "@/validations/inquiries";
+import { HOME } from "@/constants/text-pack";
 
 export type InquiryActionResult =
   | { status: "success"; message?: string }
@@ -153,7 +154,7 @@ export async function submitInquiry(
   revalidatePath(ROUTES.inquiries);
   return {
     status: "success",
-    message: "Thanks — we received your inquiry and will be in touch.",
+    message: HOME.final.confirmation,
   };
 }
 

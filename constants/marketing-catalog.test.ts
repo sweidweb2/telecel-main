@@ -15,8 +15,8 @@ import {
 } from "@/constants/page-blueprints";
 import { PLATFORM_STAGES } from "@/constants/platform-stages";
 import { ROUTES } from "@/constants/routes";
-import { SERVICES_HERO } from "@/constants/services-hero";
 import { SITE_LEGAL_LINKS, SITE_NAV } from "@/constants/site-nav";
+import { HOME } from "@/constants/text-pack";
 
 describe("marketing catalog sync", () => {
   it("keeps Connect→Optimize ids aligned across stages and nav anchors", () => {
@@ -32,10 +32,8 @@ describe("marketing catalog sync", () => {
     expect(HOME_BLUEPRINT.title).toBe(HOME_HERO.title);
     expect(HOME_BLUEPRINT.description).toBe(HOME_HERO.body);
     expect(HOME_BLUEPRINT.sections).toBeUndefined();
-    expect(SERVICES_HUB_BLUEPRINT.title).toBe(
-      SERVICES_HERO.headline.replace(/\n/g, " "),
-    );
-    expect(SERVICES_HUB_BLUEPRINT.description).toBe(SERVICES_HERO.subtext);
+    expect(SERVICES_HUB_BLUEPRINT.title).toBe(HOME.pillars.title);
+    expect(SERVICES_HUB_BLUEPRINT.description).toBe(HOME.hero.serviceLine);
   });
 
   it("maps service-scoped insight tabs onto service pillar slugs", () => {
@@ -85,8 +83,8 @@ describe("marketing catalog sync", () => {
     const children = (hub: string, pages: readonly { slug: string }[]) =>
       pages.map((page) => marketingChildPath(hub, page.slug));
     // Built pages are live; leadership/case studies stay out until content ships.
+    // Home is reached through the logo (brief §02), not a nav item.
     expect(liveHrefs).toEqual([
-      ROUTES.home,
       ROUTES.platform,
       ROUTES.platform,
       ROUTES.services,
@@ -98,6 +96,7 @@ describe("marketing catalog sync", () => {
       ROUTES.whyTelecelGlobal,
       ROUTES.insights,
       ROUTES.insights,
+      ROUTES.contact,
     ]);
     expect(liveHrefs).not.toContain(ROUTES.caseStudies);
     expect(liveHrefs).not.toContain(ROUTES.leadership);

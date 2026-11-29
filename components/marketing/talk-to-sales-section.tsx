@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { SITE_CTAS } from "@/constants/site-nav";
+import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 type TalkToSalesSectionProps = {
@@ -23,11 +24,11 @@ type TalkToSalesSectionProps = {
 /** Shared conversion band used on hub and home pages. */
 export function TalkToSalesSection({
   id = "cta",
-  title = "Talk to Sales",
-  description = "Route serious buyers into the inquiry flow for wholesale, messaging and platform conversations.",
+  title = HOME.final.headline,
+  description = HOME.final.body,
   tone = "surface",
   className,
-  showRequestDemo = false,
+  showRequestDemo = true,
   showMotif = false,
 }: TalkToSalesSectionProps) {
   return (

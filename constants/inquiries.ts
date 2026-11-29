@@ -1,9 +1,9 @@
-import { SERVICE_PILLAR_PAGES } from "@/constants/marketing-pages";
 import type {
   ContactMethod,
   InquiryIntent,
   InquiryStatus,
 } from "@/types/inquiry";
+import { CONTACT, PILLAR_ORDER } from "@/constants/text-pack";
 
 /** Consent copy version stored with each submission (bump when wording changes). */
 export const CONTACT_CONSENT_VERSION = "contact-v1";
@@ -41,11 +41,12 @@ export const AREA_OF_INTEREST_OPTIONS: readonly {
   value: string;
   label: string;
 }[] = [
-  ...SERVICE_PILLAR_PAGES.map((pillar) => ({
-    value: pillar.slug,
-    label: pillar.title,
+  // approved routing categories, in the approved pillar order
+  ...PILLAR_ORDER.map((slug, i) => ({
+    value: slug,
+    label: CONTACT.routing[i],
   })),
-  { value: "other", label: "Other" },
+  { value: "other", label: CONTACT.routing[5] },
 ] as const;
 
 /** Common ISO 3166-1 alpha-2 options for the public form. */

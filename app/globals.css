@@ -5,6 +5,7 @@
 /* Ensure utilities used in app/ + components/ are always generated. */
 @source "../app/**/*.{ts,tsx}";
 @source "../components/**/*.{ts,tsx}";
+@source not "../.taste-skill";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -24,6 +25,8 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-foreground: var(--brand-foreground);
+  --color-tg-grey-light: var(--tg-grey-light);
+  --color-tg-grey: var(--tg-grey);
   --color-ink: var(--ink);
   --color-surface: var(--surface);
   --color-hairline: var(--hairline);
@@ -167,7 +170,7 @@
   --container-narrow: 42rem;
   --container-prose: 65ch;
   --grid-gutter: 1.5rem;
-  --header-height: 5.5rem;
+  --header-height: 4.5rem;
   --sidebar-width: 15.5rem;
   --toolbar-height: 4rem;
 
@@ -205,13 +208,19 @@
 :root {
   --radius: 8px;
 
-  /* Provisional Telecel red (white text ≈ 4.65:1). Confirm with brand guide. */
-  --brand: #e51b23;
+  /* Telecel red per the TGS brief (#E32526; white text ≈ 4.6:1). */
+  --brand: #e32526;
   --brand-hover: #c91720;
   --brand-foreground: #ffffff;
+  /* TGS brief greys: light grey and the logo grey. */
+  --tg-grey-light: #dadada;
+  --tg-grey: #706f6f;
   --ink: #171717;
   --surface: #f5f5f3;
   --hairline: #dededa;
+  --night: #0c0c0d;
+  /* Telecel red lifted to read as small text on --night (≈ 5.6:1). */
+  --brand-on-night: #ff6b70;
   --charcoal: #1b1b1b;
   --charcoal-foreground: #f2f2f0;
   --charcoal-muted: #a3a3a0;
@@ -247,7 +256,7 @@
   --disabled: #e8e8e4;
   --disabled-foreground: #8a8a86;
 
-  --chart-1: #e51b23;
+  --chart-1: #e32526;
   --chart-2: #171717;
   --chart-3: #626262;
   --chart-4: #a3a3a0;
@@ -278,7 +287,7 @@
   --card-foreground: #f2f2f0;
   --popover: #1f1f1f;
   --popover-foreground: #f2f2f0;
-  --primary: #e51b23;
+  --primary: #e32526;
   --primary-foreground: #ffffff;
   --secondary: #262626;
   --secondary-foreground: #f2f2f0;
@@ -696,6 +705,13 @@ html[data-intro-reveal] #main-content {
 html[data-intro-reveal] #main-content {
   animation-delay: 180ms;
 }
+/* The homepage hero runs its own entrance; the page under it only fades. */
+html[data-intro-reveal]:has(.home-hero) header {
+  animation: none;
+}
+html[data-intro-reveal] #main-content:has(.home-hero) {
+  animation: none;
+}
 @keyframes site-intro-bob {
   0%,
   100% {
@@ -803,5 +819,256 @@ html[data-intro-reveal] #main-content {
   .site-intro-eyes,
   .site-intro-blip {
     animation: none;
+  }
+}
+
+/* ── Homepage motion (components/marketing/home-page.tsx) ──
+   One short entrance after the intro curtain, one scroll moment (the
+   statement), hover fills on fine pointers only. Reduced motion: all still. */
+@keyframes home-word-in {
+  from {
+    translate: 0 105%;
+  }
+}
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes home-lit {
+  to {
+    opacity: 1;
+  }
+}
+
+.home-row-fill {
+  scale: 1 0;
+  transform-origin: bottom;
+  transition: scale 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover > .home-row-fill {
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-word {
+    animation: home-word-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .home-fade {
+    animation: home-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  html[data-intro-reveal] .home-word {
+    animation-delay: calc(560ms + var(--i) * 45ms);
+  }
+  html[data-intro-reveal] .home-fade {
+    animation-delay: calc(560ms + var(--d, 0ms));
+  }
+  html[data-intro-running] :is(.home-word, .home-fade) {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    .home-statement {
+      view-timeline: --home-stmt block;
+    }
+    .home-lit {
+      opacity: 0.65;
+      animation: home-lit linear both;
+      animation-timeline: --home-stmt;
+      animation-range: cover calc(4% + var(--i) / var(--n) * 28%) cover
+        calc(8% + var(--i) / var(--n) * 28%);
+    }
+  }
+}
+html:has(.home-hero) {
+  scroll-padding-top: var(--header-height);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-hero) {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-row-fill,
+  .hero-globe > canvas {
+    transition: none !important;
+  }
+}
+.home-lit-brand {
+  color: var(--brand);
+  opacity: 1 !important;
+  animation: none !important;
+}
+.group:focus-visible > .home-row-fill {
+  scale: 1 1;
+  transition: none;
+}
+.group:focus-visible > .relative,
+.group:focus-visible > .relative * {
+  transition: none !important;
+}
+
+/* The globe effect paints grain over its own box only; the hero ground is
+   flat, so the box edge would show. */
+.hero-globe > .fx-globe-grain {
+  display: none;
+}
+
+@media (min-width: 75rem) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}
+
+/* Homepage: the header joins the dark hero ground. */
+body:has(.home-hero, .night-hero) .site-header {
+  border-bottom-width: 0;
+  --background: var(--night);
+  --ink: #f5f5f3;
+  --foreground: #f5f5f3;
+  --muted-foreground: #a3a3a0;
+  --border: rgb(255 255 255 / 0.12);
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #f5f5f3;
+  --ring: #f5f5f3;
+  --primary: #e32526;
+  --brand-hover: #b5121b;
+  color: #f5f5f3;
+}
+.home-hero,
+.night-hero,
+main:has(.home-hero, .night-hero) {
+  --primary: #e32526;
+  --brand-hover: #b5121b;
+}
+body:has(.home-hero, .night-hero) .site-header .site-logo-color {
+  display: none;
+}
+body:has(.home-hero, .night-hero) .site-header .site-logo-rev {
+  display: block;
+}
+.on-night {
+  --ring: #f5f5f3;
+}
+
+/* Homepage patch panel: each live cable draws in when patched. */
+.switch-cable {
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switch-cable {
+    animation: switch-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes switch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ——— Homepage visual pass: service glyphs, delivery packet ——— */
+.glyph .glyph-signal {
+  transition:
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms;
+}
+.glyph .glyph-run {
+  offset-distance: 0%;
+  transition: offset-distance 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.glyph path[stroke-dasharray] {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .glyph .glyph-signal:not(.glyph-run):not([stroke-dasharray]) {
+    translate: 0 -3px;
+  }
+  .group:hover .glyph .glyph-run {
+    offset-distance: 100%;
+  }
+  .group:hover .glyph path[stroke-dasharray] {
+    stroke-dashoffset: -130;
+  }
+}
+.rail-run {
+  position: absolute;
+  inset-inline: 0;
+  top: -5px;
+  height: 12px;
+  pointer-events: none;
+}
+.rail-run::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--brand-on-night);
+  box-shadow:
+    0 0 0 4px rgb(255 107 112 / 0.18),
+    0 0 18px 2px rgb(255 107 112 / 0.6);
+  animation: rail-run 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes rail-run {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail-run {
+    display: none;
+  }
+}
+.glyph * {
+  vector-effect: non-scaling-stroke;
+}
+
+/* ——— One managed relationship: signals along the paths ——— */
+.one-rel-run {
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: one-rel-run 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes one-rel-run {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .one-rel-run {
+    animation: none;
+    opacity: 0;
   }
 }

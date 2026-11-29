@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 
 import { blueprintSlugMetadata } from "@/components/marketing/blueprint-slug-route";
 import { JourneyPage } from "@/components/marketing/journey-page";
+import { USE_CASE_LINE } from "@/constants/hero-lines";
+import {
+  WiringObject,
+  type UseCaseSlug,
+} from "@/components/marketing/objects/wiring-object";
 import { USE_CASE_JOURNEYS } from "@/constants/journeys";
 import {
   SOLUTION_PAGES,
@@ -13,6 +18,7 @@ import {
   getBlueprintByPath,
 } from "@/constants/page-blueprints";
 import { ROUTES } from "@/constants/routes";
+import { HOME, USE_CASES, showHeld } from "@/constants/text-pack";
 
 export const dynamicParams = false;
 
@@ -34,6 +40,7 @@ export default async function Page({ params }: PageProps<"/use-cases/[slug]">) {
     ? USE_CASE_JOURNEYS[slug as keyof typeof USE_CASE_JOURNEYS]
     : undefined;
   if (!config || !journey) notFound();
+  const pack = USE_CASES[slug as keyof typeof USE_CASES];
   const related = journey.related.map((relatedSlug) => ({
     href: marketingChildPath(ROUTES.solutions, relatedSlug),
     title:
@@ -44,12 +51,19 @@ export default async function Page({ params }: PageProps<"/use-cases/[slug]">) {
     <JourneyPage
       hub={{ href: ROUTES.useCases, label: "Use Cases" }}
       title={config.title}
+      heroLine={USE_CASE_LINE[slug as keyof typeof USE_CASE_LINE]}
       description={config.description}
-      intro={config.metaDescription}
+      intro={pack.summary}
+      routes={pack.services}
+      routesLabel="Relevant services"
+      close={{ title: HOME.final.headline, body: HOME.final.body }}
       journey={journey}
       related={related}
-      relatedLabel="Who this is for"
+      relatedLabel="Solutions"
       showDemo={true}
+      signature={
+        showHeld ? <WiringObject useCase={slug as UseCaseSlug} /> : undefined
+      }
     />
   );
 }

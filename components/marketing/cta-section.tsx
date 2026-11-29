@@ -7,6 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { SITE_CTAS } from "@/constants/site-nav";
+import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 type CtaLink = { label: string; href: string };
@@ -26,9 +27,9 @@ type CtaSectionProps = {
  * overridden per page.
  */
 export function CtaSection({
-  eyebrow = "Work with us",
-  title = "Ready to connect what comes next?",
-  description = "Tell us the outcome you need and we will route you to the right Telecel Global team.",
+  eyebrow = "Talk to Sales",
+  title = HOME.final.headline,
+  description = HOME.final.body,
   primary = SITE_CTAS.talkToSales,
   secondary = SITE_CTAS.requestDemo,
   className,

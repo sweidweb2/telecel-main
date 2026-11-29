@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
@@ -25,7 +25,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
-import { Text } from "@/components/ui/text";
 import { Textarea } from "@/components/ui/textarea";
 import {
   AREA_OF_INTEREST_OPTIONS,
@@ -40,6 +39,14 @@ import {
   submitInquirySchema,
   type SubmitInquiryInput,
 } from "@/validations/inquiries";
+import { HOME } from "@/constants/text-pack";
+import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+/** Public routes from the approved sitemap: Talk to Sales, Request a Demo. */
+const PUBLIC_INTENTS = INQUIRY_INTENTS.filter(
+  (option) => option.value === "sales" || option.value === "demo",
+);
 
 /** Without a site key the server rejects every submit, so block it up front. */
 const TURNSTILE_ENABLED = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
@@ -48,6 +55,8 @@ type ContactFormProps = {
   defaultIntent?: InquiryIntent;
   /** Pre-selected area of interest (validated by the page). */
   defaultArea?: string;
+  /** Pre-filled business need (e.g. a brief from the route console). */
+  defaultNeed?: string;
   /** Page the form is embedded on, stored with the inquiry. */
   sourcePath?: string;
 };
@@ -55,6 +64,7 @@ type ContactFormProps = {
 export function ContactForm({
   defaultIntent = "sales",
   defaultArea,
+  defaultNeed,
   sourcePath = ROUTES.contact,
 }: ContactFormProps) {
   const [isPending, startTransition] = useTransition();
@@ -62,6 +72,21 @@ export function ContactForm({
   /** Bumped after a failed submit so Turnstile issues a fresh challenge. */
   const [turnstileKey, setTurnstileKey] = useState(0);
   const sentHeadingRef = useRef<HTMLHeadingElement>(null);
+  const startedRef = useRef(false);
+
+  function onFormFocus() {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    track("form_start", { form: "inquiry", location: sourcePath });
+  }
+
+  /** Field names only, never values (no PII in analytics). */
+  function onInvalid(fieldErrors: Record<string, unknown>) {
+    track("form_validation_error", {
+      form: "inquiry",
+      fields: Object.keys(fieldErrors).join(","),
+    });
+  }
 
   const {
     register,
@@ -79,13 +104,15 @@ export function ContactForm({
       email: "",
       countryCode: undefined,
       areaOfInterest: defaultArea as SubmitInquiryInput["areaOfInterest"],
-      businessNeed: "",
+      businessNeed: defaultNeed ?? "",
       preferredContactMethod: "email",
       consent: undefined,
       turnstileToken: "",
       sourcePath,
     },
   });
+
+  const intent = useWatch({ control, name: "intent" });
 
   const handleTurnstileToken = useCallback(
     (token: string) => {
@@ -107,10 +134,12 @@ export function ContactForm({
         setTurnstileKey((key) => key + 1);
         return;
       }
-      setSentMessage(
-        result.message ??
-          "Thanks — we received your inquiry and will be in touch.",
-      );
+      track("generate_lead", {
+        form: "inquiry",
+        intent: values.intent,
+        area: values.areaOfInterest,
+      });
+      setSentMessage(result.message ?? HOME.final.confirmation);
     });
   }
 
@@ -121,68 +150,68 @@ export function ContactForm({
   if (sentMessage) {
     return (
       <div className="rounded-lg border border-hairline bg-surface px-6 py-10">
-        <Text variant="brand">Sent</Text>
         <Heading
           ref={sentHeadingRef}
           tabIndex={-1}
           level="section"
-          className="mt-3 outline-none"
+          role="status"
+          className="max-w-[30ch] outline-none"
         >
-          We have your message
-        </Heading>
-        <Text variant="lead" className="mt-4 max-w-[48ch]">
           {sentMessage}
-        </Text>
+        </Heading>
       </div>
     );
   }
 
   return (
-    <form className="grid gap-6" onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form
+      className="grid gap-6"
+      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      onFocus={onFormFocus}
+      noValidate
+    >
       <FieldGroup>
         <Controller
           name="intent"
           control={control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={Boolean(fieldState.error)}>
-              <FieldLabel htmlFor="contact-intent">I want to</FieldLabel>
-              <Select
-                items={INQUIRY_INTENTS}
-                value={field.value}
-                onValueChange={(value) => {
-                  if (value) field.onChange(value);
-                }}
-                disabled={isPending}
-              >
-                <SelectTrigger
-                  ref={field.ref}
-                  id="contact-intent"
-                  className="h-12 w-full text-base data-[size=default]:h-12"
-                  aria-invalid={Boolean(fieldState.error)}
-                  aria-describedby={
-                    fieldState.error ? `contact-${field.name}-error` : undefined
-                  }
-                >
-                  <SelectValue placeholder="Choose an option" />
-                </SelectTrigger>
-                <SelectContent>
-                  {INQUIRY_INTENTS.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FieldError id={`contact-${field.name}-error`}>
-                {fieldState.error?.message}
-              </FieldError>
-            </Field>
+          render={({ field }) => (
+            <fieldset className="grid grid-cols-2 gap-2">
+              {/* The two approved contact routes (Talk to Sales, Request a Demo). */}
+              <legend className="sr-only">
+                {HOME.final.primaryCta} / {HOME.final.secondaryCta}
+              </legend>
+              {PUBLIC_INTENTS.map((option) => {
+                const checked = field.value === option.value;
+                return (
+                  <label
+                    key={option.value}
+                    className={cn(
+                      "flex h-12 cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink",
+                      checked
+                        ? "border-ink bg-ink text-background"
+                        : "border-input hover:border-ink",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name={field.name}
+                      value={option.value}
+                      checked={checked}
+                      disabled={isPending}
+                      onChange={() => field.onChange(option.value)}
+                      className="sr-only"
+                    />
+                    {option.label}
+                  </label>
+                );
+              })}
+            </fieldset>
           )}
         />
 
         <div className="grid gap-6 sm:grid-cols-2">
           <Field data-invalid={Boolean(errors.fullName)}>
-            <FieldLabel htmlFor="contact-name">Full name</FieldLabel>
+            <FieldLabel htmlFor="contact-name">Name</FieldLabel>
             <Input
               id="contact-name"
               className="h-12 border-input px-3 text-base"
@@ -236,7 +265,7 @@ export function ContactForm({
             </FieldError>
           </Field>
           <Field data-invalid={Boolean(errors.email)}>
-            <FieldLabel htmlFor="contact-email">Work email</FieldLabel>
+            <FieldLabel htmlFor="contact-email">Email</FieldLabel>
             <Input
               id="contact-email"
               type="email"
@@ -364,7 +393,7 @@ export function ContactForm({
           render={({ field, fieldState }) => (
             <Field data-invalid={Boolean(fieldState.error)}>
               <FieldLabel htmlFor="contact-method">
-                Preferred contact
+                Preferred contact method
               </FieldLabel>
               <Select
                 items={CONTACT_METHODS}
@@ -457,8 +486,10 @@ export function ContactForm({
             <Spinner />
             Sending…
           </>
+        ) : intent === "demo" ? (
+          HOME.final.secondaryCta
         ) : (
-          "Send inquiry"
+          HOME.final.primaryCta
         )}
       </Button>
     </form>

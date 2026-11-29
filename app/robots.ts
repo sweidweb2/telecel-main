@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { ROUTES } from "@/constants/routes";
-import { absoluteUrl } from "@/lib/seo/site";
+import { absoluteUrl, indexingAllowed } from "@/lib/seo/site";
 
 /** Production-only indexing: staging/UAT deployments must set NEXT_PUBLIC_ALLOW_INDEXING=false. */
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === "false") {
+  if (!indexingAllowed()) {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
 

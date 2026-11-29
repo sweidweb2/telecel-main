@@ -9,9 +9,15 @@ import {
   WHY_TELECEL_PAGE,
   marketingChildPath,
 } from "@/constants/marketing-pages";
-import { HOME_HERO } from "@/constants/home-content";
 import { ROUTES } from "@/constants/routes";
-import { SERVICES_HERO } from "@/constants/services-hero";
+import {
+  HOME,
+  PILLARS,
+  PLATFORM,
+  SOLUTIONS,
+  USE_CASES,
+  WHY,
+} from "@/constants/text-pack";
 import type {
   BlueprintSectionConfig,
   PageBlueprintConfig,
@@ -22,11 +28,11 @@ export type { BlueprintSectionConfig, PageBlueprintConfig };
 /** Meta + header copy for `/` — body is composed in the home route. */
 export const HOME_BLUEPRINT: PageBlueprintConfig = {
   path: "/",
-  eyebrow: HOME_HERO.eyebrow,
-  title: HOME_HERO.title,
-  description: HOME_HERO.body,
-  metaTitle: "Telecel Global | International Connectivity & Digital Services",
-  metaDescription: HOME_HERO.body,
+  eyebrow: HOME.hero.eyebrow,
+  title: HOME.hero.headline,
+  description: HOME.hero.subline,
+  metaTitle: HOME.seo.metaTitle,
+  metaDescription: HOME.seo.metaDescription,
 };
 
 /** Meta + header copy for `/platform` — body is composed in the route. */
@@ -34,7 +40,7 @@ export const PLATFORM_BLUEPRINT: PageBlueprintConfig = {
   path: PLATFORM_PAGE.path,
   eyebrow: "Platform",
   title: PLATFORM_PAGE.title,
-  description: "One managed platform. More ways to grow.",
+  description: PLATFORM.headline,
   metaTitle: "One Global B2B Platform | Telecel Global",
   metaDescription:
     "Bring international connectivity, digital infrastructure, customer engagement and value-added services together through one managed relationship.",
@@ -44,10 +50,10 @@ export const PLATFORM_BLUEPRINT: PageBlueprintConfig = {
 export const SERVICES_HUB_BLUEPRINT: PageBlueprintConfig = {
   path: ROUTES.services,
   eyebrow: "Services",
-  title: SERVICES_HERO.headline.replace(/\n/g, " "),
-  description: SERVICES_HERO.subtext,
+  title: HOME.pillars.title,
+  description: HOME.hero.serviceLine,
   metaTitle: "Services | Telecel Global",
-  metaDescription: SERVICES_HERO.subtext,
+  metaDescription: HOME.seo.metaDescription,
 };
 
 const SERVICE_PILLAR_SECTIONS: readonly BlueprintSectionConfig[] = [
@@ -65,40 +71,15 @@ const SERVICE_PILLAR_SECTIONS: readonly BlueprintSectionConfig[] = [
   { id: "cta", title: "Page CTA", note: "Talk to Sales / specialist routing." },
 ];
 
-const SERVICE_PILLAR_COPY = {
-  "cloud-data-centre": {
-    description: "Modernize infrastructure without adding complexity.",
-    metaTitle: "Cloud & Data Centre Services | Telecel Global",
-    metaDescription:
-      "Managed cloud, professional services, public and private cloud, colocation and data centre services for operators and enterprises.",
-  },
-  cybersecurity: {
-    description:
-      "Protect connected operations with practical, layered security.",
-    metaTitle: "Cybersecurity Services | Telecel Global",
-    metaDescription:
-      "Cybersecurity services for connected operations, including prevention, threat monitoring, penetration testing and secure connectivity.",
-  },
-  "iot-digital-services": {
-    description: "Turn connectivity into new digital value.",
-    metaTitle: "IoT & Digital Services | Telecel Global",
-    metaDescription:
-      "IoT, telecom VAS, fintech, digital content and travel eSIM solutions designed to improve operations and create new customer value.",
-  },
-  "network-enterprise-connectivity": {
-    description: "Connect markets, operations and opportunities.",
-    metaTitle: "Network & Enterprise Connectivity | Telecel Global",
-    metaDescription:
-      "International data connectivity, IP transit, SD-WAN, satellite, IP-VPN, roaming and enterprise networking services.",
-  },
-  "interactions-voice-messaging": {
-    description:
-      "Turn every interaction into stronger customer and commercial value.",
-    metaTitle: "Interactions, Voice & Messaging | Telecel Global",
-    metaDescription:
-      "CPaaS, omnichannel engagement, enterprise messaging, A2P, P2P, P2A, SMS Firewall, managed services and international voice.",
-  },
-} as const;
+const SERVICE_PILLAR_COPY = Object.fromEntries(
+  Object.entries(PILLARS).map(([slug, pack]) => [
+    slug,
+    { description: pack.headline, ...pack.seo },
+  ]),
+) as Record<
+  (typeof SERVICE_PILLAR_PAGES)[number]["slug"],
+  { description: string; metaTitle: string; metaDescription: string }
+>;
 
 export const SERVICE_PILLAR_BLUEPRINTS: readonly PageBlueprintConfig[] =
   SERVICE_PILLAR_PAGES.map((page) => ({
@@ -112,12 +93,10 @@ export const SERVICE_PILLAR_BLUEPRINTS: readonly PageBlueprintConfig[] =
 export const SOLUTIONS_HUB_BLUEPRINT: PageBlueprintConfig = {
   path: ROUTES.solutions,
   eyebrow: "Solutions",
-  title: "Designed for the decisions you need to make",
-  description:
-    "Start from your customer type: operators, enterprises, public bodies or wholesale partners.",
+  title: HOME.solutions.title,
+  description: undefined,
   metaTitle: "Solutions | Telecel Global",
-  metaDescription:
-    "Solutions for mobile operators, enterprises, governments and institutions, and wholesale aggregators.",
+  metaDescription: HOME.solutions.title,
   sections: [
     {
       id: "audiences",
@@ -143,52 +122,24 @@ const SOLUTION_SECTIONS: readonly BlueprintSectionConfig[] = [
   { id: "cta", title: "Page CTA", note: "Tell us the outcome you need." },
 ];
 
-const SOLUTION_COPY = {
-  "mobile-operators": {
-    description: "Grow international revenue. Create more subscriber value.",
-    metaTitle: "Solutions for Mobile Operators | Telecel Global",
-    metaDescription:
-      "Connect international traffic, protect messaging ecosystems and launch digital services shaped around operator economics.",
-  },
-  enterprises: {
-    description:
-      "Connect operations. Modernize infrastructure. Engage customers.",
-    metaTitle: "Solutions for Enterprises | Telecel Global",
-    metaDescription:
-      "Cloud, data centres, security, enterprise connectivity and customer engagement in one managed relationship.",
-  },
-  "governments-institutions": {
-    description: "Build secure digital services that can scale.",
-    metaTitle: "Solutions for Governments & Institutions | Telecel Global",
-    metaDescription:
-      "Secure infrastructure, international connectivity and digital platforms for public and institutional operations.",
-  },
-  "wholesale-aggregators": {
-    description:
-      "Access international capability through one accountable relationship.",
-    metaTitle: "Wholesale & Aggregator Solutions | Telecel Global",
-    metaDescription:
-      "Connectivity, messaging, voice and managed support for wholesale and aggregator partners.",
-  },
-} as const;
-
 export const SOLUTION_BLUEPRINTS: readonly PageBlueprintConfig[] =
   SOLUTION_PAGES.map((page) => ({
     path: marketingChildPath(ROUTES.solutions, page.slug),
     eyebrow: "Solutions",
     title: page.title,
-    ...SOLUTION_COPY[page.slug],
+    description: SOLUTIONS[page.slug].headline,
+    metaTitle: `${page.title} | Telecel Global`,
+    metaDescription: SOLUTIONS[page.slug].intro,
     sections: SOLUTION_SECTIONS,
   }));
 
 export const USE_CASES_HUB_BLUEPRINT: PageBlueprintConfig = {
   path: ROUTES.useCases,
   eyebrow: "Use Cases",
-  title: "Start from the outcome you need",
-  description: "Six buyer outcomes mapped to the service portfolio.",
+  title: HOME.outcomes.title,
+  description: undefined,
   metaTitle: "Use Cases | Telecel Global",
-  metaDescription:
-    "Grow international revenue, modernize engagement, secure messaging, scale across markets, build resilient infrastructure and launch digital services.",
+  metaDescription: HOME.outcomes.title,
   sections: [
     {
       id: "index",
@@ -218,65 +169,24 @@ const USE_CASE_SECTIONS: readonly BlueprintSectionConfig[] = [
   },
 ];
 
-const USE_CASE_COPY = {
-  "grow-international-revenue": {
-    description:
-      "Turn connectivity and digital services into new commercial opportunity.",
-    metaTitle: "Grow International Revenue | Telecel Global",
-    metaDescription:
-      "Support operator growth through international traffic, subscriber services, enterprise engagement and digital monetization.",
-  },
-  "modernize-customer-engagement": {
-    description: "Create more relevant interactions across every channel.",
-    metaTitle: "Modernize Customer Engagement | Telecel Global",
-    metaDescription:
-      "Use APIs, omnichannel platforms, analytics and customer-value tools to improve communication and engagement.",
-  },
-  "secure-messaging-traffic": {
-    description: "Protect traffic. Recover value. Improve control.",
-    metaTitle: "Secure Messaging Traffic | Telecel Global",
-    metaDescription:
-      "Strengthen messaging ecosystems through firewall technology, managed operations and traffic insight.",
-  },
-  "scale-across-markets": {
-    description: "Connect new locations without multiplying complexity.",
-    metaTitle: "Scale Across Markets | Telecel Global",
-    metaDescription:
-      "Bring international data, IP, cloud and managed networking requirements into one coordinated engagement.",
-  },
-  "build-resilient-infrastructure": {
-    description: "Make infrastructure ready for growth and disruption.",
-    metaTitle: "Build Resilient Infrastructure | Telecel Global",
-    metaDescription:
-      "Combine cloud, data centres, secure connectivity and cybersecurity to strengthen operational continuity.",
-  },
-  "launch-new-digital-services": {
-    description:
-      "Move from idea to market with the right platform and operating support.",
-    metaTitle: "Launch New Digital Services | Telecel Global",
-    metaDescription:
-      "Build and launch connected, customer-facing services across IoT, VAS, fintech, content and eSIM.",
-  },
-} as const;
-
 export const USE_CASE_BLUEPRINTS: readonly PageBlueprintConfig[] =
   USE_CASE_PAGES.map((page) => ({
     path: marketingChildPath(ROUTES.useCases, page.slug),
     eyebrow: "Use Cases",
     title: page.title,
-    ...USE_CASE_COPY[page.slug],
+    description: USE_CASES[page.slug].headline,
+    metaTitle: `${page.title} | Telecel Global`,
+    metaDescription: USE_CASES[page.slug].summary,
     sections: USE_CASE_SECTIONS,
   }));
 
 export const WHY_TELECEL_BLUEPRINT: PageBlueprintConfig = {
   path: WHY_TELECEL_PAGE.path,
   eyebrow: WHY_TELECEL_PAGE.title,
-  title: "International capability, delivered with operator understanding",
-  description:
-    "Telecel Global is the international B2B arm of Telecel, bringing connectivity and digital services together for operators, enterprises and institutions.",
+  title: WHY.hero,
+  description: WHY.intro,
   metaTitle: "Why Telecel Global | Telecel Global",
-  metaDescription:
-    "Operator-led understanding, one accountable relationship, international reach and solution-led agility.",
+  metaDescription: WHY.intro,
   sections: [
     {
       id: "approach",
@@ -301,10 +211,9 @@ export const LEADERSHIP_BLUEPRINT: PageBlueprintConfig = {
   path: LEADERSHIP_PAGE.path,
   eyebrow: WHY_TELECEL_PAGE.title,
   title: LEADERSHIP_PAGE.title,
-  description: "Leadership connected to customers, markets and delivery.",
+  description: WHY.leadership.headline,
   metaTitle: "Leadership | Telecel Global",
-  metaDescription:
-    "Meet the leaders shaping Telecel Global's international growth, product direction and customer delivery.",
+  metaDescription: WHY.leadership.intro,
   sections: [
     {
       id: "leaders",

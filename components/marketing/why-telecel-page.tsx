@@ -3,12 +3,13 @@ import { ArrowRightIcon } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { CtaSection } from "@/components/marketing/cta-section";
+import { EngagementObject } from "@/components/marketing/objects/engagement-object";
 import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { approvedClaims } from "@/constants/evidence";
-import { SERVICE_PILLAR_PAGES } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
-import { DIFFERENTIATORS, LEADERS } from "@/constants/why-telecel";
+import { LEADERS } from "@/constants/why-telecel";
+import { WHY, showHeld } from "@/constants/text-pack";
 import type { PageBlueprintConfig } from "@/types/marketing-blueprint";
 
 function PageHeader({ config }: { config: PageBlueprintConfig }) {
@@ -33,12 +34,41 @@ function PageHeader({ config }: { config: PageBlueprintConfig }) {
   );
 }
 
-/** Why Telecel Global: approach, reach (approved evidence only), leadership. */
+/**
+ * Why Telecel Global (approved text pack): hero and intro, Our Approach,
+ * About, Global Reach (approved claims only), Leadership and Partners &
+ * Ecosystem (held until cleared).
+ */
 export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
   const claims = approvedClaims();
   return (
     <main>
-      <PageHeader config={config} />
+      <section
+        aria-labelledby="why-title"
+        className="night-hero on-night bg-[var(--night)] text-white"
+      >
+        <Container className="pt-12 pb-12 sm:pt-16 lg:pt-20">
+          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+            {config.eyebrow ?? "Why Telecel Global"}
+          </p>
+          <h1
+            id="why-title"
+            className="mt-6 max-w-[20ch] font-heading text-[length:clamp(2.25rem,5vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.02em] text-balance"
+          >
+            {WHY.hero}
+          </h1>
+          <p className="mt-6 max-w-[60ch] text-lg leading-8 text-white/70">
+            {WHY.intro}
+          </p>
+        </Container>
+        {showHeld ? (
+          <div className="border-t border-white/10">
+            <Container className="py-10 lg:py-14">
+              <EngagementObject />
+            </Container>
+          </div>
+        ) : null}
+      </section>
 
       <section
         id="approach"
@@ -47,44 +77,67 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
       >
         <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-4">
-            <Heading level="section" as="h2" id="why-approach">
-              Our approach
-            </Heading>
+            <h2
+              id="why-approach"
+              className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl"
+            >
+              Our Approach
+            </h2>
           </div>
-          <ol className="border-t lg:col-span-8">
-            {DIFFERENTIATORS.map((item) => (
-              <li
-                key={item.title}
-                className="grid gap-1 border-b py-6 sm:grid-cols-12 sm:gap-6"
-              >
-                <h3 className="text-lg font-medium sm:col-span-5">
-                  {item.title}
-                </h3>
-                <p className="text-muted-foreground sm:col-span-7">
-                  {item.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="lg:col-span-8">
+            <ol className="border-t border-ink">
+              {WHY.items.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid gap-1 border-b py-6 sm:grid-cols-12 sm:gap-6"
+                >
+                  <h3 className="font-heading text-2xl font-medium tracking-tight sm:col-span-5">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground sm:col-span-7">
+                    {item.copy}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-10 max-w-[30ch] font-heading text-2xl leading-snug font-medium tracking-tight text-brand sm:text-3xl">
+              {WHY.closing}
+            </p>
+          </div>
         </Container>
       </section>
 
       <section
-        id="global-reach"
-        aria-labelledby="why-reach"
-        className="scroll-mt-28 border-b bg-neutral-950 text-white"
+        id={claims.length > 0 ? "about" : "global-reach"}
+        aria-labelledby="why-about"
+        className="scroll-mt-28 border-b bg-surface"
       >
-        <Container className="py-16 lg:py-24">
-          <p className="font-mono text-xs tracking-wide text-white/70 uppercase">
-            Global reach
-          </p>
+        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
           <h2
-            id="why-reach"
-            className="mt-6 max-w-[22ch] font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl"
+            id="why-about"
+            className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl lg:col-span-4"
           >
-            One relationship for the services you run across borders.
+            About Telecel Global
           </h2>
-          {claims.length > 0 ? (
+          <p className="max-w-[64ch] text-lg leading-8 text-muted-foreground lg:col-span-8">
+            {WHY.about}
+          </p>
+        </Container>
+      </section>
+
+      {claims.length > 0 ? (
+        <section
+          id="global-reach"
+          aria-labelledby="why-reach"
+          className="scroll-mt-28 border-b bg-[var(--night)] text-white"
+        >
+          <Container className="py-16 lg:py-24">
+            <h2
+              id="why-reach"
+              className="max-w-[22ch] font-heading text-3xl leading-tight font-medium sm:text-5xl"
+            >
+              Global Reach
+            </h2>
             <dl className="mt-12 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
               {claims.map((claim) => (
                 <div key={claim.id}>
@@ -95,40 +148,53 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
                 </div>
               ))}
             </dl>
-          ) : (
-            <ul className="mt-12 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-5">
-              {SERVICE_PILLAR_PAGES.map((page) => (
-                <li
-                  key={page.slug}
-                  className="border-b border-white/15 py-5 text-white/85 sm:pr-6 lg:border-b-0 lg:border-l lg:px-5 lg:first:border-l-0 lg:first:pl-0"
-                >
-                  {page.title}
-                </li>
-              ))}
-            </ul>
-          )}
+          </Container>
+        </section>
+      ) : null}
+
+      <section
+        id="leadership"
+        aria-labelledby="why-leadership"
+        className="scroll-mt-28 border-b"
+      >
+        <Container className="grid gap-6 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+          <div className="lg:col-span-8">
+            <Heading level="section" as="h2" id="why-leadership">
+              {WHY.leadership.headline}
+            </Heading>
+            <Text variant="lead" className="mt-4 max-w-[56ch]">
+              {WHY.leadership.intro}
+            </Text>
+          </div>
+          <Link
+            href={ROUTES.leadership}
+            className="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline lg:col-span-4 lg:justify-self-end"
+          >
+            Leadership
+            <ArrowRightIcon aria-hidden="true" className="size-4" />
+          </Link>
         </Container>
       </section>
 
-      {LEADERS.length > 0 ? (
-        <section aria-labelledby="why-leadership">
-          <Container className="grid gap-6 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-            <div className="lg:col-span-8">
-              <Heading level="section" as="h2" id="why-leadership">
-                The people accountable for delivery
-              </Heading>
-              <Text variant="lead" className="mt-4 max-w-[52ch]">
-                Meet the leadership team connecting customers, markets and
-                operations.
-              </Text>
-            </div>
-            <Link
-              href={ROUTES.leadership}
-              className="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline lg:col-span-4 lg:justify-self-end"
+      {showHeld ? (
+        <section
+          id="partners"
+          aria-labelledby="why-partners"
+          className="scroll-mt-28 border-b bg-surface"
+        >
+          <Container className="py-16 lg:py-24">
+            <p
+              className="inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.12em] text-brand uppercase"
+              title={WHY.partners.hold}
             >
-              View leadership
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
-            </Link>
+              Pending approval
+            </p>
+            <Heading level="section" as="h2" id="why-partners" className="mt-4">
+              {WHY.partners.headline}
+            </Heading>
+            <Text variant="lead" className="mt-4 max-w-[56ch]">
+              {WHY.partners.intro}
+            </Text>
           </Container>
         </section>
       ) : null}
@@ -159,15 +225,12 @@ export function LeadershipPage({ config }: { config: PageBlueprintConfig }) {
             </ul>
           ) : (
             <div className="max-w-[56ch] border-t pt-8">
-              <Text variant="lead">
-                Leadership profiles are being finalised. Our team can introduce
-                the right people for your conversation.
-              </Text>
+              <Text variant="lead">{WHY.leadership.intro}</Text>
               <Link
                 href={`${ROUTES.contact}?intent=sales`}
                 className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-brand-hover underline-offset-4 hover:underline"
               >
-                Contact us
+                Talk to Sales
                 <ArrowRightIcon aria-hidden="true" className="size-4" />
               </Link>
             </div>

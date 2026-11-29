@@ -28,10 +28,10 @@ var force=/[?&]intro(=|&|$)/.test(location.search);
 try{if(!force&&sessionStorage.getItem("${SEEN_KEY}")){h.dataset.introSeen="1";return}}catch(e){if(!force){h.dataset.introSeen="1";return}}
 if(!el)return;
 var lines=${JSON.stringify(LINES)},line=el.querySelector("[data-intro-line]"),timers=[],lifted=false;
-h.style.overflow="hidden";
+h.style.overflow="hidden";h.dataset.introRunning="1";
 function say(i){line.textContent=lines[i];line.dataset.last=i===lines.length-1?"1":"";line.classList.remove("is-in");void line.offsetWidth;line.classList.add("is-in");}
 function done(){try{sessionStorage.setItem("${SEEN_KEY}","1")}catch(e){}h.style.overflow="";h.dataset.introSeen="1";removeEventListener("keydown",lift);}
-function lift(){if(lifted)return;lifted=true;timers.forEach(clearTimeout);el.dataset.phase="lift";h.dataset.introReveal="1";setTimeout(done,${LIFT_MS});setTimeout(function(){delete h.dataset.introReveal},${LIFT_MS + 1400});}
+function lift(){if(lifted)return;lifted=true;timers.forEach(clearTimeout);el.dataset.phase="lift";h.dataset.introReveal="1";delete h.dataset.introRunning;setTimeout(done,${LIFT_MS});setTimeout(function(){delete h.dataset.introReveal},${LIFT_MS + 1400});}
 timers.push(setTimeout(function(){el.dataset.phase="talk";say(0)},${BOOT_MS}));
 for(var i=1;i<lines.length;i++)(function(i){timers.push(setTimeout(function(){say(i)},${BOOT_MS}+i*${LINE_MS}))})(i);
 timers.push(setTimeout(lift,${BOOT_MS + LINES.length * LINE_MS + 200}));

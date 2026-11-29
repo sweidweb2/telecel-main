@@ -1,223 +1,205 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
-import { SignalMotif } from "@/components/brand/signal-motif";
 import { Container } from "@/components/layout/container";
 import { ContactForm } from "@/components/marketing/contact-form";
-import { buttonVariants } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
+import { HeroFilm } from "@/components/marketing/home/hero-film";
+import { HeroGlobe } from "@/components/marketing/home/hero-globe";
+import { OneRelationship } from "@/components/marketing/home/one-relationship";
+import { Switchboard } from "@/components/marketing/home/switchboard";
+import { PillarCards } from "@/components/marketing/pillar-cards";
 import { approvedClaims } from "@/constants/evidence";
-import { DIFFERENTIATORS } from "@/constants/why-telecel";
-import { BUYER_ROUTES, HOME_HERO } from "@/constants/home-content";
-import { PLATFORM_STAGES } from "@/constants/platform-stages";
-import {
-  SERVICE_PILLAR_PAGES,
-  marketingChildPath,
-} from "@/constants/marketing-pages";
+import { HERO_FILM_ENABLED } from "@/constants/hero-film";
+import { contactHref } from "@/constants/journeys";
+import { marketingChildPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
-import { SERVICE_PILLARS } from "@/constants/service-pillars";
-import { SITE_CTAS } from "@/constants/site-nav";
+import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 /**
- * PROVISIONAL outcome and differentiator lines — section headings follow the
- * RFQ text pack; these bodies must be replaced by approved copy.
+ * Homepage, in the approved text pack order: hero, customer challenge, five
+ * service pillars, outcomes, buyer pathways, delivery model, proof, Why
+ * Telecel Global, final CTA and inquiry form. Every string comes from
+ * constants/text-pack.ts.
  */
-const OUTCOMES = [
-  {
-    title: "Enter new markets",
-    body: "Reach customers and partners abroad without building every link yourself.",
-  },
-  {
-    title: "Launch new services",
-    body: "Add cloud, security, IoT or messaging to what you already sell.",
-  },
-  {
-    title: "Protect operations",
-    body: "Keep networks, data and traffic secure as you connect more of them.",
-  },
-  {
-    title: "Simplify suppliers",
-    body: "Replace a stack of vendors with one accountable relationship.",
-  },
-  {
-    title: "Grow revenue from connectivity",
-    body: "Turn network assets into digital products and wholesale income.",
-  },
+
+/** Focus ring for links that sit on the night ground. */
+const ON_NIGHT_LINK =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-white";
+
+/** Headline split so each word can rise in on its own beat. */
+const HERO_WORDS = HOME.hero.headline.split(" ");
+
+/** Each outcome opens its matching use-case page. */
+const OUTCOME_LINKS = [
+  "grow-international-revenue",
+  "scale-across-markets",
+  "build-resilient-infrastructure",
+  "launch-new-digital-services",
+  "modernize-customer-engagement",
 ] as const;
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-      {children}
-    </p>
-  );
+function vars(v: Record<string, number | string>) {
+  return v as CSSProperties;
 }
+
+const H2 =
+  "font-heading text-4xl leading-[1.02] font-semibold tracking-[-0.03em] sm:text-6xl";
 
 export function HomePage() {
   const claims = approvedClaims();
 
   return (
     <main>
-      {/* Hero — headline left, the five-pillar service line as an index right. */}
-      <section aria-labelledby="home-title" className="border-b bg-surface">
-        <Container className="grid gap-12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <div className="lg:col-span-7">
-            <Text variant="brand">{HOME_HERO.eyebrow}</Text>
-            <Heading
-              id="home-title"
-              level="display"
-              as="h1"
-              className="mt-5 max-w-[18ch] text-balance"
-            >
-              {HOME_HERO.title}
-            </Heading>
-            <Text variant="lead" className="mt-6 max-w-[52ch]">
-              {HOME_HERO.body}
-            </Text>
-            <p className="mt-6 font-mono text-xs tracking-wide text-muted-foreground uppercase">
-              Cloud · Security · IoT · Connectivity · Voice &amp; Messaging
+      {/* 1 · Hero — night ground; the globe turns on the right. The header
+          joins this ground through .home-hero (globals.css). */}
+      <section
+        aria-labelledby="home-title"
+        className="home-hero on-night relative isolate overflow-hidden bg-[var(--night)] text-white"
+      >
+        {/* The approved hero film replaces the globe once it is delivered. */}
+        {HERO_FILM_ENABLED ? <HeroFilm /> : <HeroGlobe />}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,var(--night)_0_40%,rgb(12_12_13/0.75)_52%,transparent_70%)] lg:hidden"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-[5] hidden bg-[linear-gradient(90deg,var(--night)_0_34%,rgb(12_12_13/0.78)_47%,transparent_65%)] lg:block"
+        />
+        <Container className="flex min-h-[calc(100svh-var(--header-height))] flex-col justify-center pt-14 pb-12 sm:pt-16 lg:py-[clamp(3rem,8svh,6rem)]">
+          <div className="max-w-[46rem]">
+            <p className="home-fade font-mono text-xs tracking-[0.24em] text-white/70">
+              {HOME.hero.eyebrow}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <h1
+              id="home-title"
+              className="mt-6 font-heading text-[length:clamp(2.25rem,min(5.4vw,9.5svh),5.25rem)] leading-[1.0] font-medium tracking-[-0.025em]"
+            >
+              <span className="sr-only">{HOME.hero.headline}</span>
+              {HERO_WORDS.map((word, i) => (
+                <span
+                  key={`${word}-${i}`}
+                  aria-hidden="true"
+                  className="inline-block overflow-hidden pr-[0.2em] pb-[0.1em] align-bottom"
+                >
+                  <span
+                    className={cn(
+                      "home-word inline-block",
+                      i >= HERO_WORDS.length - 3 && "text-brand",
+                    )}
+                    style={vars({ "--i": i })}
+                  >
+                    {word}
+                  </span>
+                </span>
+              ))}
+            </h1>
+            <p className="home-fade mt-6 max-w-[48ch] text-base leading-7 text-white/80 [--d:140ms] sm:text-lg sm:leading-8">
+              {HOME.hero.subline}
+            </p>
+            <p className="home-fade mt-5 max-w-[60ch] font-mono text-xs leading-6 tracking-[0.08em] text-white/55 [--d:200ms]">
+              {HOME.hero.serviceLine}
+            </p>
+            <div className="home-fade mt-8 flex flex-col gap-3 [--d:260ms] min-[380px]:flex-row sm:mt-10">
               <Link
                 href={ROUTES.services}
-                className={cn(buttonVariants({ size: "cta" }), "rounded-full")}
-              >
-                Explore Services
-                <ArrowRightIcon data-icon="inline-end" />
-              </Link>
-              <Link
-                href={SITE_CTAS.talkToSales.href}
                 className={cn(
-                  buttonVariants({ variant: "ink-outline", size: "cta" }),
-                  "rounded-full",
+                  "group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-colors duration-200 hover:bg-brand-hover",
+                  ON_NIGHT_LINK,
                 )}
               >
-                {SITE_CTAS.talkToSales.label}
+                {HOME.hero.primaryCta}
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+                />
               </Link>
+              <a
+                href="#home-inquiry"
+                className={cn(
+                  "inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 text-base font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-[var(--night)]",
+                  ON_NIGHT_LINK,
+                )}
+              >
+                {HOME.hero.secondaryCta}
+              </a>
             </div>
           </div>
-          <SignalMotif className="hidden self-center text-ink/25 lg:col-span-4 lg:col-start-9 lg:block" />
         </Container>
       </section>
 
-      {/* 01 Customer challenge */}
+      {/* 2 · Customer challenge — the value statement beside the one
+          managed relationship graphic. */}
       <section aria-labelledby="home-challenge" className="border-b">
-        <Container className="grid gap-8 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-3">
-            <SectionLabel>The challenge</SectionLabel>
-          </div>
-          <div className="lg:col-span-9">
-            <h2
-              id="home-challenge"
-              className="font-heading text-3xl leading-tight text-balance sm:text-4xl lg:text-5xl"
-            >
-              Move faster with one accountable technology partner.
+        <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:items-center lg:py-28">
+          <div className="lg:col-span-5">
+            <h2 id="home-challenge" className={cn(H2, "max-w-[16ch]")}>
+              {HOME.challenge.headline}
             </h2>
-            <Text variant="lead" className="mt-6 max-w-[60ch]">
-              Growing across markets usually means a different supplier for
-              every network, cloud, security and messaging need. We bring them
-              under one relationship, so there is one team to call and one plan
-              to follow.
-            </Text>
+            <p className="mt-6 max-w-[52ch] text-lg leading-8 text-muted-foreground">
+              {HOME.challenge.body}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <OneRelationship />
           </div>
         </Container>
       </section>
-      {/* Service pillar module */}
-      <section aria-labelledby="home-pillars" className="border-b">
-        <Container className="py-16 lg:py-24">
-          <SectionLabel>Services</SectionLabel>
+
+      {/* 3 · Five service pillars, in the approved order. */}
+      <section
+        aria-labelledby="home-pillars"
+        className="border-b bg-background"
+      >
+        <Container className="py-16 lg:py-28">
           <h2
             id="home-pillars"
-            className="mt-6 max-w-[24ch] font-heading text-3xl leading-tight sm:text-4xl"
+            tabIndex={-1}
+            className={cn(
+              H2,
+              "max-w-[20ch] scroll-mt-8 outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink focus-visible:outline-solid",
+            )}
           >
-            International capability. One managed experience.
+            {HOME.pillars.title}
           </h2>
-          <ul className="mt-10 border-t">
-            {SERVICE_PILLAR_PAGES.map((page) => (
-              <li key={page.slug} className="border-b">
-                <Link
-                  href={marketingChildPath(ROUTES.services, page.slug)}
-                  className="group grid gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                >
-                  <span className="text-xl font-medium group-hover:text-brand sm:col-span-5">
-                    {page.title}
-                  </span>
-                  <span className="text-muted-foreground sm:col-span-6">
-                    {SERVICE_PILLARS[page.slug].intro}
-                  </span>
-                  <ArrowUpRightIcon
-                    aria-hidden="true"
-                    className="size-5 justify-self-end text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:translate-0 sm:col-span-1"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PillarCards className="mt-12" />
         </Container>
       </section>
 
-      {/* Outcomes */}
-      <section aria-labelledby="home-outcomes" className="border-b">
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-4">
-            <SectionLabel>Outcomes</SectionLabel>
-            <h2
-              id="home-outcomes"
-              className="mt-6 font-heading text-3xl leading-tight sm:text-4xl"
-            >
-              Built around how your business grows.
-            </h2>
-          </div>
-          <dl className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
-            {OUTCOMES.map((outcome) => (
-              <div
-                key={outcome.title}
-                className="border-t py-6 sm:last:col-span-2"
-              >
-                <dt className="text-lg font-medium">{outcome.title}</dt>
-                <dd className="mt-2 text-muted-foreground">{outcome.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      {/* 03 Solutions by customer */}
-      <section aria-labelledby="home-buyers" className="border-b bg-surface">
+      {/* 4 · Outcomes — scannable, each opens its use-case page. */}
+      <section aria-labelledby="home-outcomes" className="border-b bg-surface">
         <Container className="py-16 lg:py-24">
-          <SectionLabel>Solutions by customer</SectionLabel>
-          <h2
-            id="home-buyers"
-            className="mt-6 max-w-[24ch] font-heading text-3xl leading-tight sm:text-4xl"
-          >
-            Designed for the decisions you need to make.
+          <h2 id="home-outcomes" className={cn(H2, "max-w-[18ch]")}>
+            {HOME.outcomes.title}
           </h2>
-          <ul className="mt-10 grid border-t sm:grid-cols-2">
-            {BUYER_ROUTES.map((route) => (
-              <li
-                key={route.href}
-                className="border-b sm:odd:border-r sm:odd:pr-8 sm:even:pl-8"
-              >
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {HOME.outcomes.items.map((item, i) => (
+              <li key={item.title}>
                 <Link
-                  href={route.href}
-                  className="group flex h-full flex-col gap-3 py-8"
+                  href={marketingChildPath(ROUTES.useCases, OUTCOME_LINKS[i])}
+                  className="group flex h-full flex-col rounded-[22px] border bg-background p-6 transition-colors duration-200 hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
-                  <span className="flex items-center justify-between gap-4 text-2xl font-medium group-hover:text-brand">
-                    {route.title}
-                    <ArrowUpRightIcon
+                  <span className="font-mono text-xs tracking-[0.14em] text-brand">
+                    {pad(i + 1)}
+                  </span>
+                  <span className="mt-8 font-heading text-xl leading-tight font-semibold tracking-[-0.01em]">
+                    {item.title}
+                  </span>
+                  <span className="outcome-copy mt-3 text-sm leading-6 text-muted-foreground">
+                    {item.copy}
+                  </span>
+                  <span className="mt-auto pt-6">
+                    <ArrowRightIcon
                       aria-hidden="true"
-                      className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand motion-reduce:transition-none motion-reduce:group-hover:translate-0"
+                      className="size-5 text-muted-foreground transition-[translate,color] duration-200 group-hover:text-foreground motion-safe:group-hover:translate-x-1"
                     />
                   </span>
-                  <span className="max-w-[44ch] text-muted-foreground">
-                    {route.summary}
-                  </span>
                 </Link>
               </li>
             ))}
@@ -225,122 +207,189 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 04 Delivery model — the page's signature: a five-step operating sequence. */}
+      {/* 5 · Buyer pathways — the patch panel, approved audience copy. */}
       <section
-        aria-labelledby="home-delivery"
-        className="border-b bg-neutral-950 text-white"
+        aria-labelledby="home-switch"
+        className="on-night bg-[var(--night)] text-white"
       >
         <Container className="py-16 lg:py-24">
-          <p className="flex items-center gap-3 font-mono text-xs tracking-wide text-white/70 uppercase">
-            Delivery model
-          </p>
-          <h2
-            id="home-delivery"
-            className="mt-6 max-w-[20ch] font-heading text-3xl leading-tight sm:text-4xl lg:text-5xl"
-          >
-            From complexity to execution.
+          <h2 id="home-switch" className={cn(H2, "max-w-[18ch]")}>
+            {HOME.solutions.title}
           </h2>
-          <ol className="mt-12 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-5">
-            {PLATFORM_STAGES.map((stage, index) => (
-              <li
-                key={stage.key}
-                className="border-b border-white/15 py-6 sm:pr-6 lg:border-b-0 lg:border-l lg:px-5 lg:first:border-l-0 lg:first:pl-0"
-              >
-                <span className="font-mono text-xs text-white/70">
+          <div className="mt-12">
+            <Switchboard />
+          </div>
+        </Container>
+      </section>
+
+      {/* 6 · Delivery model — five steps on one line, a signal running it. */}
+      <section
+        aria-labelledby="home-delivery"
+        className="on-night border-t border-white/10 bg-[var(--night)] text-white"
+      >
+        <Container className="py-16 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="home-delivery" className={cn(H2, "max-w-[16ch]")}>
+              {HOME.delivery.title}
+            </h2>
+            <Link
+              href={`${ROUTES.platform}#how-we-work`}
+              className={cn(
+                "inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline",
+                ON_NIGHT_LINK,
+              )}
+            >
+              How We Work
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+          <ol
+            role="list"
+            className="relative mt-14 grid gap-y-10 border-l border-white/20 pl-7 xl:mt-20 xl:grid-cols-5 xl:gap-x-6 xl:border-l-0 xl:pl-0 xl:before:absolute xl:before:inset-x-0 xl:before:top-0 xl:before:h-0.5 xl:before:bg-gradient-to-r xl:before:from-[var(--brand-on-night)] xl:before:via-white/20 xl:before:to-white/20"
+          >
+            <span aria-hidden="true" className="rail-run hidden xl:block" />
+            {HOME.delivery.steps.map((step, index) => (
+              <li key={step.key} className="relative xl:pt-7">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute top-1.5 -left-[33px] size-2.5 rounded-full xl:-top-[5px] xl:left-0 xl:size-3",
+                    index === 0 ? "bg-[var(--brand-on-night)]" : "bg-white",
+                  )}
+                />
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-xs tracking-[0.14em] text-[var(--brand-on-night)]"
+                >
                   {pad(index + 1)}
                 </span>
-                <h3 className="mt-3 text-xl font-medium">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/80">
-                  {stage.summary}
+                <h3 className="mt-3 font-heading text-2xl font-medium tracking-tight xl:text-3xl">
+                  {step.title}
+                </h3>
+                <p className="mt-3 max-w-[32ch] leading-7 text-white/75">
+                  {step.copy}
                 </p>
               </li>
             ))}
           </ol>
-          <Link
-            href={ROUTES.platform}
-            className="mt-10 inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            See how the platform works
-            <ArrowRightIcon aria-hidden="true" className="size-4" />
-          </Link>
         </Container>
       </section>
 
-      {/* 05 Proof — approved claims only (RFQ §4.3). */}
+      {/* 7 · Proof and differentiation — non-numeric labels; approved
+          claims (RFQ §4.3) appear only once cleared. */}
       <section aria-labelledby="home-proof" className="border-b">
         <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-5">
-            <SectionLabel>Proof</SectionLabel>
-            <h2
-              id="home-proof"
-              className="mt-6 font-heading text-3xl leading-tight sm:text-4xl"
-            >
-              Built on operator experience. Designed for international growth.
+          <div className="lg:col-span-7">
+            <h2 id="home-proof" className={cn(H2, "max-w-[20ch]")}>
+              {HOME.proof.headline}
             </h2>
-            {claims.length > 0 ? (
-              <dl className="mt-10 grid grid-cols-2 gap-6">
-                {claims.map((claim) => (
-                  <div key={claim.id}>
-                    <dt className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                      {claim.label}
-                    </dt>
-                    <dd className="mt-1 font-heading text-4xl">
-                      {claim.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
+            <p className="mt-6 max-w-[60ch] text-lg leading-8 text-muted-foreground">
+              {HOME.proof.body}
+            </p>
           </div>
-          <Text variant="lead" className="max-w-[56ch] self-end lg:col-span-7">
-            Telecel Global grew out of operator businesses. We design services
-            the way carriers and enterprises buy and run them: clear scope,
-            named owners and one commercial relationship.
-          </Text>
-        </Container>
-      </section>
-
-      {/* Why Telecel Global */}
-      <section aria-labelledby="home-why" className="border-b">
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-5">
-            <SectionLabel>Why Telecel Global</SectionLabel>
-            <h2
-              id="home-why"
-              className="mt-6 font-heading text-3xl leading-tight sm:text-4xl"
-            >
-              What working with us looks like.
-            </h2>
-          </div>
-          <ol className="border-t lg:col-span-7">
-            {DIFFERENTIATORS.map((item) => (
-              <li key={item.title} className="border-b py-5">
-                <div>
-                  <h3 className="text-lg font-medium">{item.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{item.body}</p>
-                </div>
+          <ul className="self-end border-t border-ink lg:col-span-5">
+            {HOME.proof.labels.map((label) => (
+              <li
+                key={label}
+                className="flex items-center gap-3 border-b py-4 font-medium"
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 bg-brand"
+                />
+                {label}
               </li>
             ))}
-          </ol>
+          </ul>
+          {claims.length > 0 ? (
+            <dl className="grid grid-cols-2 gap-6 lg:col-span-12 lg:grid-cols-4">
+              {claims.map((claim) => (
+                <div key={claim.id}>
+                  <dt className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
+                    {claim.label}
+                  </dt>
+                  <dd className="mt-1 font-heading text-4xl">{claim.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </Container>
       </section>
 
-      <section aria-labelledby="home-inquiry" className="border-t bg-surface">
-        <Container className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <div className="lg:col-span-5">
-            <SectionLabel>Get started</SectionLabel>
+      {/* 8 · Why Telecel Global — the red band. */}
+      <section aria-labelledby="home-why" className="bg-brand text-white">
+        <Container className="py-16 lg:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="home-why" className={H2}>
+              {HOME.why.title}
+            </h2>
+            <Link
+              href={ROUTES.whyTelecelGlobal}
+              aria-label={HOME.why.title}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-white/50 transition-colors duration-200 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <ArrowRightIcon aria-hidden="true" className="size-5" />
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
+            {HOME.why.items.map((item) => (
+              <li
+                key={item.title}
+                className="flex flex-col rounded-[22px] bg-[var(--night)] p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block h-0.5 w-8 bg-[var(--brand-on-night)]"
+                />
+                <h3 className="mt-6 font-heading text-xl leading-tight font-semibold tracking-[-0.01em]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-white/75">
+                  {item.copy}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* 9 · Final CTA and the routed inquiry form. */}
+      <section aria-labelledby="home-inquiry" className="bg-surface">
+        <Container className="grid gap-3 py-16 lg:grid-cols-12 lg:py-24">
+          <div className="on-night flex flex-col rounded-[22px] bg-[var(--night)] p-7 text-white sm:p-10 lg:col-span-5">
             <h2
               id="home-inquiry"
-              className="mt-6 max-w-[16ch] font-heading text-3xl leading-tight sm:text-4xl"
+              tabIndex={-1}
+              className="scroll-mt-6 font-heading text-[length:clamp(2.25rem,3.4vw,3.25rem)] leading-[1.0] font-semibold tracking-[-0.03em] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white focus-visible:outline-solid lg:scroll-mt-[4.5rem]"
             >
-              Ready to connect the next opportunity?
+              {HOME.final.headline}
             </h2>
-            <Text variant="lead" className="mt-6 max-w-[42ch]">
-              Tell us what you need and we will follow up with the right next
-              step. Prefer a walkthrough? Choose “Request a Demo” in the form.
-            </Text>
+            <p className="mt-6 max-w-[40ch] leading-7 text-white/75">
+              {HOME.final.body}
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-10">
+              <Link
+                href={contactHref(undefined, "sales")}
+                className={cn(
+                  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 font-medium text-white transition-colors duration-200 hover:bg-brand-hover",
+                  ON_NIGHT_LINK,
+                )}
+              >
+                {HOME.final.primaryCta}
+                <ArrowRightIcon aria-hidden="true" className="size-4" />
+              </Link>
+              <Link
+                href={contactHref(undefined, "demo")}
+                className={cn(
+                  "inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-[var(--night)]",
+                  ON_NIGHT_LINK,
+                )}
+              >
+                {HOME.final.secondaryCta}
+              </Link>
+            </div>
           </div>
-          <div className="rounded-xl border bg-background p-5 shadow-sm sm:p-8 lg:col-span-7">
+          <div className="rounded-[22px] border bg-background p-6 sm:p-10 lg:col-span-7">
             <ContactForm sourcePath={ROUTES.home} />
           </div>
         </Container>

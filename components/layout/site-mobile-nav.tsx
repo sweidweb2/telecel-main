@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRightIcon, MenuIcon } from "lucide-react";
@@ -39,10 +39,26 @@ export function SiteMobileNav({
 }: SiteMobileNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const pendingJump = useRef(false);
 
   return (
     <div className="ml-auto min-[75rem]:hidden">
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet
+        open={open}
+        onOpenChange={setOpen}
+        onOpenChangeComplete={(isOpen) => {
+          if (isOpen || !pendingJump.current) return;
+          pendingJump.current = false;
+          // after the dialog has restored focus, land on the page's form
+          requestAnimationFrame(() => {
+            const target = document.getElementById("home-inquiry");
+            if (!target) return;
+            history.pushState(null, "", "#home-inquiry");
+            target.scrollIntoView();
+            target.focus({ preventScroll: true });
+          });
+        }}
+      >
         <SheetTrigger
           className={cn(
             buttonVariants({ variant: "ink-outline", size: "cta" }),
@@ -53,7 +69,14 @@ export function SiteMobileNav({
           <MenuIcon className="size-5" />
           Menu
         </SheetTrigger>
-        <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-md">
+        <SheetContent
+          side="right"
+          className={cn(
+            "w-full gap-0 p-0 sm:max-w-md",
+            pathname === ROUTES.home &&
+              "[--brand-hover:#b5121b] [--primary:#e32526]",
+          )}
+        >
           <SheetHeader className="h-[72px] flex-row items-center justify-between gap-3 border-b px-5 pr-14">
             <Link
               href={ROUTES.home}
@@ -61,7 +84,7 @@ export function SiteMobileNav({
               onClick={() => setOpen(false)}
               className="inline-flex shrink-0 items-center"
             >
-              <Logo size="sm" />
+              <Logo size="md" />
             </Link>
             <SheetTitle className="type-notation text-muted-foreground">
               Menu
@@ -111,14 +134,28 @@ export function SiteMobileNav({
             ))}
           </nav>
           <div className="grid gap-3 border-t p-5">
-            <Link
-              href={talkToSales.href}
-              prefetch={false}
-              onClick={() => setOpen(false)}
-              className={buttonVariants({ size: "cta" })}
-            >
-              {talkToSales.label}
-            </Link>
+            {pathname === ROUTES.home ? (
+              <a
+                href="#home-inquiry"
+                onClick={(event) => {
+                  event.preventDefault();
+                  pendingJump.current = true;
+                  setOpen(false);
+                }}
+                className={buttonVariants({ size: "cta" })}
+              >
+                {talkToSales.label}
+              </a>
+            ) : (
+              <Link
+                href={talkToSales.href}
+                prefetch={false}
+                onClick={() => setOpen(false)}
+                className={buttonVariants({ size: "cta" })}
+              >
+                {talkToSales.label}
+              </Link>
+            )}
             <Link
               href={requestDemo.href}
               prefetch={false}
@@ -129,17 +166,6 @@ export function SiteMobileNav({
               })}
             >
               {requestDemo.label}
-            </Link>
-            <Link
-              href={ROUTES.login}
-              prefetch={false}
-              onClick={() => setOpen(false)}
-              className={buttonVariants({
-                size: "cta",
-                variant: "ink-outline",
-              })}
-            >
-              Login
             </Link>
           </div>
         </SheetContent>
