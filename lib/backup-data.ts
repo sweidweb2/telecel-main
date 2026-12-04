@@ -1,7 +1,6 @@
 import "server-only";
 
 import {
-  BACKUP_EXPORT_TABLES,
   BACKUP_TABLE_PRIMARY_KEYS,
   type BackupExportTable,
 } from "@/constants/backup-tables";
@@ -41,28 +40,4 @@ export async function* iterateTablePages(
     yield batch;
     cursor = batch[batch.length - 1][pk] as string | number;
   }
-}
-
-/** Full-row dump of one allowlisted table (whole table in memory). */
-export async function fetchTableRows(
-  tableName: BackupExportTable,
-): Promise<BackupRow[]> {
-  const rows: BackupRow[] = [];
-  for await (const batch of iterateTablePages(tableName)) rows.push(...batch);
-  return rows;
-}
-
-/** Fetch the given tables (default: every allowlisted table) in parallel. */
-export async function fetchAllTables(
-  tableNames: readonly BackupExportTable[] = BACKUP_EXPORT_TABLES,
-): Promise<Partial<Record<BackupExportTable, BackupRow[]>>> {
-  const fetched = await Promise.all(
-    tableNames.map(
-      async (tableName) =>
-        [tableName, await fetchTableRows(tableName)] as const,
-    ),
-  );
-  return Object.fromEntries(fetched) as Partial<
-    Record<BackupExportTable, BackupRow[]>
-  >;
 }
