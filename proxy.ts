@@ -53,6 +53,20 @@ function isAuthSurfacePath(pathname: string): boolean {
   );
 }
 
+/**
+ * Paths that stay reachable during full maintenance. Anonymous /dashboard
+ * falls through to the login redirect so admins can still authenticate;
+ * signed-in users pass through because requireStaff() checks the DB role
+ * (the token role is not trusted for the lockout).
+ */
+function isAllowedDuringMaintenance(pathname: string): boolean {
+  return (
+    MAINTENANCE_PASSTHROUGH.has(pathname) ||
+    isAuthSurfacePath(pathname) ||
+    isProtectedPath(pathname)
+  );
+}
+
 /** Supabase SSR auth cookies look like `sb-<ref>-auth-token`. */
 function hasSupabaseAuthCookie(request: NextRequest): boolean {
   return request.cookies
@@ -60,10 +74,10 @@ function hasSupabaseAuthCookie(request: NextRequest): boolean {
     .some((cookie) => cookie.name.includes("-auth-token"));
 }
 
-/** Carries refreshed session cookies (with their options) onto a redirect. */
 /** Headers setAll() attached to a refreshed-session response (cache safety). */
 const SESSION_HEADER_NAMES = ["cache-control", "expires", "pragma"] as const;
 
+/** Carries refreshed session cookies (with their options) and cache headers onto another response. */
 function copySessionState(from: NextResponse, to: NextResponse): NextResponse {
   for (const cookie of from.cookies.getAll()) {
     to.cookies.set(cookie);
@@ -129,13 +143,9 @@ export async function proxy(request: NextRequest) {
     const maintenanceOn = isMaintenanceActive(await maintenancePromise);
 
     if (maintenanceOn) {
-      // Anonymous /dashboard falls through to the login redirect below so
-      // admins can still authenticate.
-      const allow =
-        MAINTENANCE_PASSTHROUGH.has(pathname) ||
-        isAuthSurfacePath(pathname) ||
-        isProtectedPath(pathname);
-      if (!allow) return maintenanceRewrite(request);
+      if (!isAllowedDuringMaintenance(pathname)) {
+        return maintenanceRewrite(request);
+      }
     }
 
     if (isProtectedPath(pathname)) {
@@ -185,14 +195,9 @@ export async function proxy(request: NextRequest) {
   const maintenanceOn = isMaintenanceActive(maintenanceMode);
 
   if (maintenanceOn) {
-    const allow =
-      MAINTENANCE_PASSTHROUGH.has(pathname) ||
-      isAuthSurfacePath(pathname) ||
-      // Anonymous → login redirect below. Signed-in users pass through:
-      // requireStaff() checks the DB role and sends non-admins to
-      // /maintenance (the token role is not trusted for the lockout).
-      isProtectedPath(pathname);
-    if (!allow) return maintenanceRewriteWithCookies(request, response);
+    if (!isAllowedDuringMaintenance(pathname)) {
+      return maintenanceRewriteWithCookies(request, response);
+    }
   }
 
   if (isProtectedPath(pathname) && !signedIn) {

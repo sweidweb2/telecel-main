@@ -138,22 +138,24 @@ export async function GET(request: NextRequest) {
       retentionDays,
       startedAt,
     ).filter((run) => run !== newestComplete);
-    for (const run of expiredRuns) {
-      const files = await storage.list(runFolderPath(run));
-      await storage.remove(files.map((f) => f.path));
-      deletedRuns += 1;
-    }
-
-    // Manual export folders (signed-URL handoff) are kept for 7 days.
-    const expiredManual = selectExpiredRuns(
-      await storage.listFolders(MANUAL_EXPORT_PREFIX),
-      MANUAL_EXPORT_RETENTION_DAYS,
-      startedAt,
-    );
-    for (const run of expiredManual) {
-      const files = await storage.list(`${MANUAL_EXPORT_PREFIX}/${run}`);
-      await storage.remove(files.map((f) => f.path));
-    }
+    // One list per expired folder (the API has no recursive list), but a
+    // single batched remove for everything.
+    const expiredPaths = (
+      await Promise.all(
+        [
+          ...expiredRuns.map((run) => runFolderPath(run)),
+          ...selectExpiredRuns(
+            await storage.listFolders(MANUAL_EXPORT_PREFIX),
+            MANUAL_EXPORT_RETENTION_DAYS,
+            startedAt,
+          ).map((run) => `${MANUAL_EXPORT_PREFIX}/${run}`),
+        ].map(async (folderPath) =>
+          (await storage.list(folderPath)).map((f) => f.path),
+        ),
+      )
+    ).flat();
+    await storage.remove(expiredPaths);
+    deletedRuns = expiredRuns.length;
   } catch (error) {
     // Retention failure is a warning only.
     await recordAppError({

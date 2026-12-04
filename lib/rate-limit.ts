@@ -5,10 +5,25 @@
 
 const windows = new Map<string, number[]>();
 
+/** Hard ceiling on tracked keys so junk keys cannot grow memory unbounded. */
+const MAX_KEYS = 10_000;
+
+/** Drops expired hits; empty buckets are deleted rather than stored. */
 function prune(key: string, cutoff: number): number[] {
-  const prior = (windows.get(key) ?? []).filter((timestamp) => timestamp > cutoff);
-  windows.set(key, prior);
+  const prior = (windows.get(key) ?? []).filter(
+    (timestamp) => timestamp > cutoff,
+  );
+  if (prior.length === 0) windows.delete(key);
+  else windows.set(key, prior);
   return prior;
+}
+
+/** Evicts the oldest-inserted keys once the Map exceeds MAX_KEYS. */
+function evictOverflow(): void {
+  for (const key of windows.keys()) {
+    if (windows.size <= MAX_KEYS) break;
+    windows.delete(key);
+  }
 }
 
 /** True when the key is already at or over the limit (does not record). */
@@ -31,6 +46,7 @@ export function recordRateLimitHit(
   const prior = prune(key, now - windowMs);
   prior.push(now);
   windows.set(key, prior);
+  evictOverflow();
 }
 
 /**

@@ -83,8 +83,9 @@ describe("marketing catalog sync", () => {
     const children = (hub: string, pages: readonly { slug: string }[]) =>
       pages.map((page) => marketingChildPath(hub, page.slug));
     // Built pages are live; leadership/case studies stay out until content ships.
-    // Home is reached through the logo (brief §02), not a nav item.
+    // Home is an explicit first nav item as well as the logo link.
     expect(liveHrefs).toEqual([
+      ROUTES.home,
       ROUTES.platform,
       ROUTES.platform,
       ROUTES.services,

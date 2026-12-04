@@ -21,6 +21,22 @@ const NO_STORE = [
   },
 ];
 
+/** Baseline hardening for every response. A full CSP needs a nonce for the
+ * inline intro script, so only `frame-ancestors` is enforced for now. */
+const SECURITY_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains",
+  },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   /**
    * Hashed /_next/static assets already get `immutable` from Next (not
@@ -29,6 +45,18 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      {
+        // Un-hashed globe runtime; filenames are versioned by deploy, so a
+        // day of freshness plus revalidation is safe.
+        source: "/fx/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
       {
         source: "/brand/:path*",
         headers: [

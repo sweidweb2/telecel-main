@@ -42,7 +42,8 @@ describe("reportMaintenanceFetchFailure", () => {
   });
 
   it("throttles failure logging to once per interval", async () => {
-    const { reportMaintenanceFetchFailure } = await import("@/lib/maintenance");
+    const { reportMaintenanceFetchFailure } =
+      await import("@/lib/maintenance-report");
     const t0 = 1_000_000_000;
     expect(reportMaintenanceFetchFailure("HTTP 500", t0)).toBe(true);
     expect(reportMaintenanceFetchFailure("HTTP 500", t0 + 1_000)).toBe(false);

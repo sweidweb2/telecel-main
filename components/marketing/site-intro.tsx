@@ -18,8 +18,8 @@ const LINES = [
   "Done. You're connected",
 ];
 
-const BOOT_MS = 900;
-const LINE_MS = 850;
+const BOOT_MS = 600;
+const LINE_MS = 650;
 const LIFT_MS = 900;
 
 const SCRIPT = `(function(){

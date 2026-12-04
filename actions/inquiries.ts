@@ -38,22 +38,14 @@ const RATE_LIMITED =
   "Too many inquiries from this network. Please try again later.";
 const GENERIC_ERROR = ACTION_GENERIC_ERROR;
 
-/** Public contact form — Turnstile + rate limit + service-role insert. */
-export async function submitInquiry(
-  input: SubmitInquiryInput,
-): Promise<InquiryActionResult> {
-  const parsed = submitInquirySchema.safeParse(input);
-  if (!parsed.success) {
-    return {
-      status: "error",
-      message:
-        parsed.error.issues[0]?.message ?? "Check the form and try again.",
-    };
-  }
-
+/** Abuse gates for the public form: rate limits, maintenance, Turnstile. */
+async function guardPublicSubmission(
+  email: string,
+  turnstileToken: string,
+): Promise<InquiryActionResult | null> {
   const ip = await clientIp();
   const ipKey = `contact:ip:${ip}`;
-  const emailKey = `contact:email:${parsed.data.email}`;
+  const emailKey = `contact:email:${email}`;
   // Cheap pre-check (records nothing) so throttled clients skip siteverify.
   if (
     isRateLimited(ipKey, CONTACT_IP_LIMIT, ONE_HOUR) ||
@@ -77,7 +69,7 @@ export async function submitInquiry(
   }
 
   const turnstile = await verifyTurnstileToken({
-    token: parsed.data.turnstileToken,
+    token: turnstileToken,
     expectedAction: TURNSTILE_CONTACT_ACTION,
     remoteip: ip,
   });
@@ -108,6 +100,28 @@ export async function submitInquiry(
   ) {
     return { status: "error", message: RATE_LIMITED };
   }
+
+  return null;
+}
+
+/** Public contact form — Turnstile + rate limit + service-role insert. */
+export async function submitInquiry(
+  input: SubmitInquiryInput,
+): Promise<InquiryActionResult> {
+  const parsed = submitInquirySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message:
+        parsed.error.issues[0]?.message ?? "Check the form and try again.",
+    };
+  }
+
+  const blocked = await guardPublicSubmission(
+    parsed.data.email,
+    parsed.data.turnstileToken,
+  );
+  if (blocked) return blocked;
 
   const admin = createAdminClient();
   const { data, error } = await admin

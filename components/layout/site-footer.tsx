@@ -12,14 +12,15 @@ import { SITE_LEGAL_LINKS, SITE_NAV } from "@/constants/site-nav";
 import { BRAND_IDEA } from "@/constants/text-pack";
 
 const LINK =
-  "inline-flex min-h-10 items-center text-[15px] text-white/70 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-const HEAD = "text-xs font-medium tracking-[0.14em] text-white/45 uppercase";
+const HEAD =
+  "text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase";
 
 type Column = { title: string; links: { href: string; label: string }[] };
 
 /**
- * Night footer: the brand column (logo and the "Connecting Energies" closing
+ * Light footer: the brand column (logo and the "Connecting Energies" closing
  * line) beside Services, Solutions and the rest of the site,
  * then the legal row. Nothing here is invented copy.
  */
@@ -48,13 +49,13 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-white/10 bg-[var(--night)] text-white">
+    <footer className="mt-auto border-t border-hairline bg-surface text-ink">
       <Container className="pt-16 pb-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-4">
-            <Logo variant="reversed" size="lg" />
+            <Logo size="lg" />
             {/* Brand idea, used once as the closing line (text pack, Brand use). */}
-            <p className="mt-6 font-heading text-[1.375rem] font-medium tracking-[-0.01em] text-[#dadada]">
+            <p className="mt-6 font-heading text-[1.375rem] font-medium tracking-[-0.01em] text-ink">
               {BRAND_IDEA}
             </p>
           </div>
@@ -84,7 +85,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/12 pt-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-hairline pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Telecel Global</p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-6">
             {SITE_LEGAL_LINKS.map((link) => (
@@ -92,7 +93,7 @@ export function SiteFooter() {
                 key={link.href}
                 href={link.href}
                 prefetch={false}
-                className="inline-flex min-h-10 items-center transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex min-h-10 items-center transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {link.label}
               </Link>
