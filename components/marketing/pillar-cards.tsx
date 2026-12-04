@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * The five service pillars in the approved order, with the approved homepage
- * copy and "Explore …" CTAs. The first card carries the red ground and a
- * large drawn mark; each card lists its approved sub-services.
+ * copy and "Explore …" CTAs. The lead card is the red ground; the other four
+ * carry isometric art. Each card lists its approved sub-services.
  */
 /** Sub-services listed per card; the pillar page lists them all. */
 const MAX_LISTED = 5;
@@ -61,11 +61,8 @@ export function PillarCards({ className }: { className?: string }) {
               </span>
               <span className="relative z-10 flex flex-col">
                 {lead ? null : (
-                  <span className="glyph-settle mt-6 block size-28">
-                    <LineGlyph
-                      slug={slug}
-                      className="size-28 text-foreground/80"
-                    />
+                  <span className="glyph-settle mx-auto mt-6 block aspect-square w-full max-w-[11.5rem]">
+                    <LineGlyph slug={slug} className="size-full" />
                   </span>
                 )}
                 <span
@@ -89,13 +86,6 @@ export function PillarCards({ className }: { className?: string }) {
                   {home.copy}
                 </span>
               </span>
-              {lead ? (
-                <LineGlyph
-                  slug={slug}
-                  signal="text-white"
-                  className="pointer-events-none absolute top-6 -right-10 hidden size-[20rem] text-white/30 md:block lg:size-[22rem]"
-                />
-              ) : null}
               <span
                 className={cn(
                   "relative z-10 mt-auto grid gap-x-6 pt-8",

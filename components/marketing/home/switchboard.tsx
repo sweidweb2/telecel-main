@@ -54,10 +54,14 @@ function cable(box: Box, from: number, to: number) {
 
 export function Switchboard({
   initialBuyer,
+  variant = "night",
 }: {
   /** Start plugged into this buyer (solution pages). */
   initialBuyer?: (typeof BUYERS)[number]["slug"];
+  /** Night for solution heroes; light for the home white section. */
+  variant?: "night" | "light";
 } = {}) {
+  const isLight = variant === "light";
   const [buyer, setBuyer] = useState(() =>
     Math.max(
       0,
@@ -116,7 +120,14 @@ export function Switchboard({
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
       {/* the panel */}
-      <div className="relative rounded-[28px] border border-white/12 bg-white/[0.02] p-4 sm:p-6 lg:col-span-8">
+      <div
+        className={cn(
+          "relative rounded-[28px] border p-4 sm:p-6 lg:col-span-8",
+          isLight
+            ? "border-hairline bg-background"
+            : "border-white/12 bg-white/[0.02]",
+        )}
+      >
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(2.5rem,0.7fr)_minmax(0,1.15fr)] gap-0 sm:grid-cols-[minmax(0,1fr)_minmax(5rem,0.9fr)_minmax(0,1.3fr)]">
           {/* buyer jacks */}
           <div
@@ -141,19 +152,31 @@ export function Switchboard({
                   onClick={() => setBuyer(i)}
                   onKeyDown={(e) => onKey(e, i)}
                   className={cn(
-                    "group flex min-h-14 items-center justify-between gap-3 rounded-2xl border px-3 text-left text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4 sm:text-base",
-                    on
-                      ? "border-white/40 bg-white/[0.06] text-white"
-                      : probed
-                        ? "border-white/25 text-white"
-                        : "border-white/10 text-white/60 hover:border-white/25 hover:text-white",
+                    "group flex min-h-14 items-center justify-between gap-3 rounded-2xl border px-3 text-left text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-4 sm:text-base",
+                    isLight
+                      ? cn(
+                          "focus-visible:outline-ring",
+                          on
+                            ? "border-ink/30 bg-surface text-ink"
+                            : probed
+                              ? "border-ink/20 text-ink"
+                              : "border-hairline text-muted-foreground hover:border-ink/25 hover:text-ink",
+                        )
+                      : cn(
+                          "focus-visible:outline-white",
+                          on
+                            ? "border-white/40 bg-white/[0.06] text-white"
+                            : probed
+                              ? "border-white/25 text-white"
+                              : "border-white/10 text-white/60 hover:border-white/25 hover:text-white",
+                        ),
                   )}
                 >
                   <span className="leading-tight">
                     <span className="sm:hidden">{SHORT_BUYER[b.slug]}</span>
                     <span className="hidden sm:inline">{b.title}</span>
                   </span>
-                  <Jack on={on} />
+                  <Jack on={on} variant={variant} />
                 </button>
               );
             })}
@@ -174,7 +197,9 @@ export function Switchboard({
                         key={`${b.slug}-${l.slug}`}
                         d={cable(box, i, j)}
                         fill="none"
-                        className="stroke-white/[0.05]"
+                        className={
+                          isLight ? "stroke-ink/10" : "stroke-white/[0.05]"
+                        }
                         strokeWidth="1"
                       />
                     ) : null,
@@ -217,13 +242,23 @@ export function Switchboard({
                   onFocus={() => setProbe(j)}
                   onBlur={() => setProbe(null)}
                   className={cn(
-                    "flex min-h-12 items-center gap-3 rounded-2xl border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4",
-                    lit[j]
-                      ? "border-white/30 text-white"
-                      : "border-white/15 text-white/70 hover:text-white",
+                    "flex min-h-12 items-center gap-3 rounded-2xl border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-4",
+                    isLight
+                      ? cn(
+                          "focus-visible:outline-ring",
+                          lit[j]
+                            ? "border-ink/25 text-ink"
+                            : "border-hairline text-muted-foreground hover:text-ink",
+                        )
+                      : cn(
+                          "focus-visible:outline-white",
+                          lit[j]
+                            ? "border-white/30 text-white"
+                            : "border-white/15 text-white/70 hover:text-white",
+                        ),
                   )}
                 >
-                  <Jack on={lit[j]} />
+                  <Jack on={lit[j]} variant={variant} />
                   <span className="text-xs leading-snug sm:hidden">
                     {SHORT_LINE[l.slug]}
                   </span>
@@ -246,17 +281,30 @@ export function Switchboard({
       <div className="lg:col-span-4 lg:self-center">
         <p
           aria-live="polite"
-          className="font-heading text-3xl font-medium tracking-tight text-white sm:text-4xl"
+          className={cn(
+            "font-heading text-3xl font-medium tracking-tight sm:text-4xl",
+            isLight ? "text-ink" : "text-white",
+          )}
         >
           {active.title}
         </p>
-        <p className="mt-4 leading-7 text-white/75">
+        <p
+          className={cn(
+            "mt-4 leading-7",
+            isLight ? "text-muted-foreground" : "text-white/75",
+          )}
+        >
           {HOME.solutions.items[active.slug].copy}
         </p>
         {active.slug === initialBuyer ? null : (
           <Link
             href={marketingChildPath(ROUTES.solutions, active.slug)}
-            className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className={cn(
+              "mt-6 inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4",
+              isLight
+                ? "text-ink focus-visible:outline-ring"
+                : "text-white focus-visible:outline-white",
+            )}
           >
             {HOME.solutions.items[active.slug].cta}
             <ArrowRightIcon aria-hidden="true" className="size-4" />
@@ -268,19 +316,26 @@ export function Switchboard({
 }
 
 /** A panel socket: a ring with a lit core when patched. */
-function Jack({ on }: { on: boolean }) {
+function Jack({
+  on,
+  variant = "night",
+}: {
+  on: boolean;
+  variant?: "night" | "light";
+}) {
+  const isLight = variant === "light";
   return (
     <span
       aria-hidden="true"
       className={cn(
         "grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200",
-        on ? "border-brand" : "border-white/25",
+        on ? "border-brand" : isLight ? "border-ink/25" : "border-white/25",
       )}
     >
       <span
         className={cn(
           "size-1.5 rounded-full transition-colors duration-200",
-          on ? "bg-brand" : "bg-white/20",
+          on ? "bg-brand" : isLight ? "bg-ink/20" : "bg-white/20",
         )}
       />
     </span>

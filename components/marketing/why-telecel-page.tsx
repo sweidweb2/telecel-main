@@ -46,10 +46,10 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
     <main>
       <section
         aria-labelledby="why-title"
-        className="night-hero on-night bg-[var(--night)] text-white"
+        className="border-b bg-surface text-ink"
       >
         <Container className="pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24">
-          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
             {config.eyebrow ?? "Why Telecel Global"}
           </p>
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -59,13 +59,13 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
             >
               {WHY.hero}
             </h1>
-            <p className="max-w-[48ch] text-lg leading-8 text-white/70 lg:col-span-4">
+            <p className="max-w-[48ch] text-lg leading-8 text-muted-foreground lg:col-span-4">
               {WHY.intro}
             </p>
           </div>
         </Container>
         {showHeld ? (
-          <div className="border-t border-white/10">
+          <div className="border-t border-hairline">
             <Container className="py-10 lg:py-14">
               <EngagementObject />
             </Container>

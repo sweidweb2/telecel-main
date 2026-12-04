@@ -204,17 +204,17 @@ export function HomePage() {
                 >
                   <span
                     aria-hidden="true"
-                    className="home-row-fill absolute inset-0 bg-[var(--night)]"
+                    className="home-row-fill pointer-events-none absolute inset-0"
                   />
-                  <span className="relative font-heading text-2xl leading-tight font-medium tracking-[-0.02em] transition-colors duration-300 group-hover:text-white sm:col-span-5 sm:pl-4 lg:text-[2rem]">
+                  <span className="relative font-heading text-2xl leading-tight font-medium tracking-[-0.02em] sm:col-span-5 sm:pl-4 lg:text-[2rem]">
                     {item.title}
                   </span>
-                  <span className="relative max-w-[56ch] leading-7 text-muted-foreground transition-colors duration-300 group-hover:text-white/75 sm:col-span-6">
+                  <span className="relative max-w-[56ch] leading-7 text-muted-foreground sm:col-span-6">
                     {item.copy}
                   </span>
                   <ArrowRightIcon
                     aria-hidden="true"
-                    className="relative hidden size-6 justify-self-end text-muted-foreground transition-[translate,color] duration-300 group-hover:text-[var(--brand-on-night)] motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-4 sm:block"
+                    className="relative hidden size-6 justify-self-end text-muted-foreground transition-[translate,color] duration-300 group-hover:text-brand motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-4 sm:block"
                   />
                 </Link>
               </li>
@@ -226,14 +226,14 @@ export function HomePage() {
       {/* 5 · Buyer pathways — the patch panel, approved audience copy. */}
       <section
         aria-labelledby="home-switch"
-        className="on-night bg-[var(--night)] text-white"
+        className="border-b bg-surface text-foreground"
       >
         <Container className="py-16 lg:py-20">
           <h2 id="home-switch" className={cn(H2, "max-w-[18ch]")}>
             {HOME.solutions.title}
           </h2>
           <div className="mt-12">
-            <Switchboard />
+            <Switchboard variant="light" />
           </div>
         </Container>
       </section>
@@ -326,8 +326,11 @@ export function HomePage() {
         </Container>
       </section>
 
-      {/* 8 · Why Telecel Global: one red field, five open columns. */}
-      <section aria-labelledby="home-why" className="bg-brand text-white">
+      {/* 8 · Why Telecel Global: light field, five open columns. */}
+      <section
+        aria-labelledby="home-why"
+        className="border-b bg-surface text-foreground"
+      >
         <Container className="py-16 lg:py-20">
           <div className="flex items-end justify-between gap-6">
             <h2 id="home-why" className={H2}>
@@ -336,22 +339,24 @@ export function HomePage() {
             <Link
               href={ROUTES.whyTelecelGlobal}
               aria-label={HOME.why.title}
-              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/50 transition-colors duration-200 hover:bg-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <ArrowRightIcon aria-hidden="true" className="size-5" />
             </Link>
           </div>
-          <ul className="mt-12 grid border-t border-white/40 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
+          <ul className="mt-12 grid border-t border-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
             {HOME.why.items.map((item, i) => (
               <li
                 key={item.title}
-                className="scroll-rise border-b border-white/25 py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
+                className="scroll-rise border-b border-hairline py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
                 style={vars({ "--i": i })}
               >
                 <h3 className="font-heading text-xl leading-tight font-semibold tracking-[-0.01em] lg:text-[1.375rem]">
                   {item.title}
                 </h3>
-                <p className="mt-3 leading-7 text-white/85">{item.copy}</p>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  {item.copy}
+                </p>
               </li>
             ))}
           </ul>

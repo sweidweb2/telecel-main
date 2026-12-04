@@ -15,6 +15,9 @@ import { SITE_CTAS, SITE_NAV } from "@/constants/site-nav";
  * the slim `site-nav` → `marketing-pages` catalog, never `page-blueprints`.
  */
 export function SiteNavbar() {
+  // Contact stays off the bar. Talk to Sales already opens that page.
+  const items = SITE_NAV.filter((item) => item.href !== ROUTES.contact);
+
   return (
     <SiteHeaderShell>
       <Container className="flex h-[72px] items-center gap-6 min-[75rem]:h-[88px]">
@@ -32,14 +35,14 @@ export function SiteNavbar() {
           />
         </Link>
 
-        <SiteNavDesktop items={SITE_NAV} />
+        <SiteNavDesktop items={items} />
 
         <div className="ml-auto hidden items-center gap-3 min-[75rem]:flex">
           <HeaderSalesCta />
         </div>
 
         <SiteMobileNav
-          items={SITE_NAV}
+          items={items}
           talkToSales={SITE_CTAS.talkToSales}
           requestDemo={SITE_CTAS.requestDemo}
         />

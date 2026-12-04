@@ -242,7 +242,7 @@ export function ServicePillarPage({
                 <li key={buyer.slug}>
                   <Link
                     href={marketingChildPath(ROUTES.solutions, buyer.slug)}
-                    className="inline-flex min-h-11 items-center rounded-full border border-ink/20 bg-background px-4 text-sm font-medium transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-background"
+                    className="inline-flex min-h-11 items-center rounded-full border border-ink/20 bg-background px-4 text-sm font-medium transition-colors duration-200 hover:border-brand"
                   >
                     {buyer.title}
                   </Link>

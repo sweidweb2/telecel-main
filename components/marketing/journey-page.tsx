@@ -137,7 +137,7 @@ export function JourneyPage({
                         href={`${marketingChildPath(ROUTES.services, target.pillar)}${anchor}`}
                         className={cn(
                           chip,
-                          "group transition-colors duration-200 hover:bg-ink hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
+                          "group border border-transparent transition-colors duration-200 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
                         )}
                       >
                         <span
@@ -173,7 +173,7 @@ export function JourneyPage({
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        className="inline-flex min-h-11 items-center rounded-full border border-ink/20 px-4 text-sm font-medium transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-background"
+                        className="inline-flex min-h-11 items-center rounded-full border border-ink/20 px-4 text-sm font-medium transition-colors duration-200 hover:border-brand"
                       >
                         {item.title}
                       </Link>
@@ -192,17 +192,17 @@ export function JourneyPage({
                 >
                   <span
                     aria-hidden="true"
-                    className="home-row-fill absolute inset-0 bg-[var(--night)] dark:bg-white/[0.06]"
+                    className="home-row-fill pointer-events-none absolute inset-0"
                   />
-                  <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-6 sm:pl-3">
+                  <span className="relative font-heading text-2xl font-medium tracking-tight sm:col-span-6 sm:pl-3">
                     {page.title}
                   </span>
-                  <span className="relative text-muted-foreground transition-colors duration-[280ms] group-hover:text-white/75 group-focus-visible:text-white/75 sm:col-span-5">
+                  <span className="relative text-muted-foreground sm:col-span-5">
                     {SERVICE_PILLARS[page.slug].intro}
                   </span>
                   <ArrowRightIcon
                     aria-hidden="true"
-                    className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-white group-focus-visible:text-white motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:justify-self-end sm:mr-3"
+                    className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-brand group-focus-visible:text-brand motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:justify-self-end sm:mr-3"
                   />
                 </Link>
               </li>
@@ -296,17 +296,17 @@ export function JourneyIndex({
                 >
                   <span
                     aria-hidden="true"
-                    className="home-row-fill absolute inset-0 bg-[var(--night)] dark:bg-white/[0.06]"
+                    className="home-row-fill pointer-events-none absolute inset-0"
                   />
-                  <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-5 sm:pl-3 sm:text-3xl">
+                  <span className="relative font-heading text-2xl font-medium tracking-tight sm:col-span-5 sm:pl-3 sm:text-3xl">
                     {item.title}
                   </span>
-                  <span className="relative text-muted-foreground transition-colors duration-[280ms] group-hover:text-white/75 group-focus-visible:text-white/75 sm:col-span-6">
+                  <span className="relative text-muted-foreground sm:col-span-6">
                     {item.summary}
                   </span>
                   <ArrowRightIcon
                     aria-hidden="true"
-                    className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-white group-focus-visible:text-white motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-3 sm:justify-self-end"
+                    className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-brand group-focus-visible:text-brand motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-3 sm:justify-self-end"
                   />
                 </Link>
               </li>

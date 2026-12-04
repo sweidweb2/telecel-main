@@ -70,17 +70,17 @@ export default function Page() {
                   >
                     <span
                       aria-hidden="true"
-                      className="home-row-fill absolute inset-0 bg-[var(--night)] dark:bg-white/[0.06]"
+                      className="home-row-fill pointer-events-none absolute inset-0"
                     />
-                    <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-6 sm:pl-3">
+                    <span className="relative font-heading text-2xl font-medium tracking-tight sm:col-span-6 sm:pl-3">
                       {page.title}
                     </span>
-                    <span className="relative text-muted-foreground transition-colors duration-[280ms] group-hover:text-white/75 group-focus-visible:text-white/75 sm:col-span-5">
+                    <span className="relative text-muted-foreground sm:col-span-5">
                       {PLATFORM.layers[slug].value}
                     </span>
                     <ArrowRightIcon
                       aria-hidden="true"
-                      className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-white group-focus-visible:text-white motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-3 sm:justify-self-end"
+                      className="relative size-5 text-muted-foreground transition-[translate,color] duration-[280ms] group-hover:text-brand group-focus-visible:text-brand motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-3 sm:justify-self-end"
                     />
                   </Link>
                 </li>
