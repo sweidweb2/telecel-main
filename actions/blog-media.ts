@@ -9,6 +9,7 @@ import {
   BLOG_MESSAGES,
   refreshBlogPaths,
   type BlogActionResult,
+  type StaffClient,
 } from "@/actions/blog-shared";
 import {
   ALLOWED_MIME,
@@ -20,6 +21,25 @@ import {
   publicObjectUrl,
   removeStorageUrlIfOwned,
 } from "@/lib/blog-storage";
+
+/** Best-effort removal of an uploaded object whose DB write failed. */
+async function removeOrphanUpload(
+  supabase: StaffClient,
+  actorId: string,
+  target: { blogId: string; bucket: string; path: string },
+): Promise<void> {
+  const { error } = await supabase.storage
+    .from(target.bucket)
+    .remove([target.path]);
+  if (!error) return;
+  await recordAppError({
+    severity: "warning",
+    source: "actions.blog-media.uploadImage",
+    actorId,
+    message: error.message ?? "Orphan upload cleanup failed",
+    context: target,
+  });
+}
 
 async function uploadImage(options: {
   blogId: string;
@@ -75,16 +95,11 @@ async function uploadImage(options: {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!supabaseUrl) {
-    const cleanup = await session.supabase.storage.from(bucket).remove([path]);
-    if (cleanup.error) {
-      await recordAppError({
-        severity: "warning",
-        source: "actions.blog-media.uploadImage",
-        actorId: session.session.userId,
-        message: cleanup.error.message ?? "Orphan upload cleanup failed",
-        context: { blogId, bucket, path },
-      });
-    }
+    await removeOrphanUpload(session.supabase, session.session.userId, {
+      blogId,
+      bucket,
+      path,
+    });
     return blogUnexpectedError(
       "actions.blog-media.uploadImage",
       session.session.userId,
@@ -108,16 +123,11 @@ async function uploadImage(options: {
     .eq("id", blogId);
 
   if (updateError) {
-    const cleanup = await session.supabase.storage.from(bucket).remove([path]);
-    if (cleanup.error) {
-      await recordAppError({
-        severity: "warning",
-        source: "actions.blog-media.uploadImage",
-        actorId: session.session.userId,
-        message: cleanup.error.message ?? "Orphan upload cleanup failed",
-        context: { blogId, bucket, path },
-      });
-    }
+    await removeOrphanUpload(session.supabase, session.session.userId, {
+      blogId,
+      bucket,
+      path,
+    });
     return blogUnexpectedError(
       "actions.blog-media.uploadImage",
       session.session.userId,

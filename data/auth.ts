@@ -78,13 +78,10 @@ export async function requireStaff(nextPath?: string): Promise<StaffSession> {
   return { ...context, role: context.role, supabase: await getServerClient() };
 }
 
-/**
- * Direct DB read (no cross-request cache) for authoritative enforcement,
- * deduped within one request so a guard plus an action share one query.
- */
-const isMaintenanceOnUncached = cache(async (): Promise<boolean> =>
-  isMaintenanceActive(await getMaintenanceModeUncached()),
-);
+/** Direct DB read (no cross-request cache); deduped per request in data/site-settings. */
+async function isMaintenanceOnUncached(): Promise<boolean> {
+  return isMaintenanceActive(await getMaintenanceModeUncached());
+}
 
 export const MAINTENANCE_ACTION_BLOCKED =
   "The site is under maintenance. Try again later.";
