@@ -18,6 +18,7 @@ import { getBackupExportSetting } from "@/data/backups";
 import { iterateTablePages } from "@/lib/backup-data";
 import { rowsToCsv, type BackupRow } from "@/lib/backup-export";
 import { getBackupStorage } from "@/lib/backup-storage";
+import { firstIssueMessage } from "@/lib/validation-message";
 import {
   buildRunStamp,
   createTablePartWriter,
@@ -49,9 +50,8 @@ export type BackupExportResult =
   | { status: "success"; message: string; downloads: BackupDownload[] }
   | { status: "error"; message: string };
 
-function validationMessage(error: { issues: { message: string }[] }): string {
-  return error.issues[0]?.message ?? "Check the submitted backup details.";
-}
+const validationMessage = (error: { issues: { message: string }[] }) =>
+  firstIssueMessage(error, "Check the submitted backup details.");
 
 function refreshBackupsRoute() {
   revalidatePath(ROUTES.backups);

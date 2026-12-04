@@ -9,6 +9,7 @@ import {
 } from "@/actions/observability";
 import { ROUTES } from "@/constants/routes";
 import { authorizeAction } from "@/data/auth";
+import { firstIssueMessage } from "@/lib/validation-message";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   createUserSchema,
@@ -22,9 +23,8 @@ import {
 export type UserActionResult =
   { status: "success"; message: string } | { status: "error"; message: string };
 
-function validationMessage(error: { issues: { message: string }[] }): string {
-  return error.issues[0]?.message ?? "Check the submitted user details.";
-}
+const validationMessage = (error: { issues: { message: string }[] }) =>
+  firstIssueMessage(error, "Check the submitted user details.");
 
 const USER_ERROR_RULES = [
   {

@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { match, P } from "ts-pattern";
 
 import { recordActivity, recordAppError } from "@/actions/observability";
 import { ACTION_GENERIC_ERROR } from "@/constants/action-messages";
@@ -33,39 +32,31 @@ const NO_ACCESS_ERROR = "Your account has no CMS access.";
 const MAINTENANCE_LOGIN_BLOCKED =
   "Only administrators can sign in while maintenance is active.";
 
+/** First matching rule wins; order matters (specific before generic). */
+const AUTH_ERROR_RULES: readonly [
+  test: (lower: string) => boolean,
+  message: string,
+][] = [
+  [
+    (m) => m.includes("invalid login credentials"),
+    "Invalid email or password.",
+  ],
+  [
+    (m) => m.includes("email not confirmed"),
+    "Confirm your email before signing in.",
+  ],
+  [(m) => m.includes("banned"), "This account has been suspended."],
+  [
+    (m) => m.includes("same password") || m.includes("different from the old"),
+    "Choose a password you have not used before.",
+  ],
+  [(m) => m.includes("password"), "Password does not meet the requirements."],
+  [(m) => m.includes("rate limit"), RATE_LIMITED],
+];
+
 function mapAuthError(message: string): string {
   const lower = message.toLowerCase();
-
-  return match(lower)
-    .with(
-      P.when((value) => value.includes("invalid login credentials")),
-      () => "Invalid email or password.",
-    )
-    .with(
-      P.when((value) => value.includes("email not confirmed")),
-      () => "Confirm your email before signing in.",
-    )
-    .with(
-      P.when((value) => value.includes("banned")),
-      () => "This account has been suspended.",
-    )
-    .with(
-      P.when(
-        (value) =>
-          value.includes("same password") ||
-          value.includes("different from the old"),
-      ),
-      () => "Choose a password you have not used before.",
-    )
-    .with(
-      P.when((value) => value.includes("password")),
-      () => "Password does not meet the requirements.",
-    )
-    .with(
-      P.when((value) => value.includes("rate limit")),
-      () => RATE_LIMITED,
-    )
-    .otherwise(() => GENERIC_ERROR);
+  return AUTH_ERROR_RULES.find(([test]) => test(lower))?.[1] ?? GENERIC_ERROR;
 }
 
 export async function signIn(

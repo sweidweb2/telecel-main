@@ -43,7 +43,9 @@ function collect(value: unknown, out: string[], key = "") {
 }
 
 describe.skipIf(!existsSync(SOURCE))("text pack source lock", () => {
-  const source = normalize(readFileSync(SOURCE, "utf8"));
+  const source = existsSync(SOURCE)
+    ? normalize(readFileSync(SOURCE, "utf8"))
+    : "";
   const strings: string[] = [];
   collect(
     {
