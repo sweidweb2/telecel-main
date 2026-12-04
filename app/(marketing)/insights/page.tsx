@@ -16,9 +16,11 @@ export const metadata = buildMarketingMetadata({
 });
 
 export default async function InsightsPage() {
+  // News must not take the page down when the CMS is unreachable: show the
+  // empty state and let ISR retry.
   const [articles, featured] = await Promise.all([
-    getAllInsights(),
-    getFeaturedInsight(),
+    getAllInsights().catch(() => []),
+    getFeaturedInsight().catch(() => undefined),
   ]);
 
   return (

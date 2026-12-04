@@ -82,6 +82,21 @@ Open
 - Redirects for changed URLs: need the list of current telecelglobal.com URLs.
 - Lighthouse/LCP/INP measurement on a production-like host; screen-reader pass.
 
+## UI/UX pass (30 Nov 2026)
+
+Council review (Claude Opus, Claude Sonnet, Codex), 9 rounds, overall score per round:
+
+| Reviewer | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 | R9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Opus | 5 | 6.5 | 7.3 | 8.0 | 8.4 | 8.7 | 8.9 | 8.9 | 9.0 |
+| Claude Sonnet | 5.5 | 7.2 | 7.7 | 8.2 | 8.6 | 8.8 | 8.9 | 9.0 | 9.2 |
+| Codex | 5.5 | 7 | 7.6 | 8.6 | 8.8 | 8.9 | 9.0 | 8.9 | 9.0 |
+
+- Homepage: the hero globe flies on scroll (desktop, motion allowed) and lands as the hub of the "one managed relationship" diagram; the red connectors draw on touchdown. Phones and reduced motion show a still render of the same globe.
+- Five-card grids replaced (outcomes as rows, Why as open columns); delivery model on a light ground; final CTA as a night section with the form.
+- Mega menu (Services panel + compact dropdowns), full-screen night mobile menu, four-column footer, one red closing band on every inner page.
+- Mono labels and pillar codes removed; Insights, Why and Platform on the shared inner-page system.
+
 ## Blocked claims and content register
 
 | Item | Source control | Status in build |

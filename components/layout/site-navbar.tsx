@@ -16,7 +16,7 @@ import { SITE_CTAS, SITE_NAV } from "@/constants/site-nav";
 export function SiteNavbar() {
   return (
     <header className="site-header sticky top-0 z-40 border-b bg-background">
-      <Container className="flex h-[72px] items-center gap-8 min-[75rem]:h-[88px]">
+      <Container className="flex h-[72px] items-center gap-6 min-[75rem]:h-[88px]">
         <Link
           href={ROUTES.home}
           aria-label="Telecel Global home"

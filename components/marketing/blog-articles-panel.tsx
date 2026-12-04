@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { BlogArticleFilters } from "@/components/marketing/blog-article-filters";
 import { BlogCard } from "@/components/marketing/blog-card";
 import type { BlogLabels } from "@/components/marketing/blog-labels";
-import { Text } from "@/components/ui/text";
 import {
   BLOG_TAB_IDS,
   categoryLabelForTab,
@@ -50,13 +49,18 @@ export function BlogArticlesPanel({
 
   return (
     <div className="flex flex-col gap-8">
-      <BlogArticleFilters
-        labels={{ tabs: labels.tabs }}
-        activeTab={activeTab}
-      />
+      {/* filtering nothing is noise: categories show once there are posts */}
+      {articles.length > 0 ? (
+        <BlogArticleFilters
+          labels={{ tabs: labels.tabs }}
+          activeTab={activeTab}
+        />
+      ) : null}
 
       {filtered.length === 0 ? (
-        <Text variant="muted">{labels.emptyState}</Text>
+        <p className="border-t border-ink py-12 font-heading text-xl text-muted-foreground sm:text-2xl">
+          {labels.emptyState}
+        </p>
       ) : (
         <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((article) => (

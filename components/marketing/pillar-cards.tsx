@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -21,7 +22,12 @@ const MAX_LISTED = 5;
 
 export function PillarCards({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid gap-3 md:grid-cols-2 lg:grid-cols-6", className)}>
+    <ul
+      className={cn(
+        "pillar-deck grid gap-3 md:grid-cols-2 lg:grid-cols-6",
+        className,
+      )}
+    >
       {PILLAR_ORDER.map((slug, i) => {
         const page = SERVICE_PILLAR_PAGES.find((p) => p.slug === slug)!;
         const pillar = SERVICE_PILLARS[slug];
@@ -30,7 +36,11 @@ export function PillarCards({ className }: { className?: string }) {
         return (
           <li
             key={slug}
-            className={lead ? "md:col-span-2 lg:col-span-4" : "lg:col-span-2"}
+            className={cn(
+              "pillar-rise",
+              lead ? "md:col-span-2 lg:col-span-4" : "lg:col-span-2",
+            )}
+            style={{ "--i": i } as React.CSSProperties}
           >
             <Link
               href={marketingChildPath(ROUTES.services, slug)}
@@ -43,15 +53,7 @@ export function PillarCards({ className }: { className?: string }) {
                   : "bg-surface hover:border-ink",
               )}
             >
-              <span className="relative z-10 flex items-center justify-between">
-                <span
-                  className={cn(
-                    "font-mono text-xs tracking-[0.16em]",
-                    lead ? "text-white/80" : "text-brand",
-                  )}
-                >
-                  {pillar.code}
-                </span>
+              <span className="relative z-10 flex items-center justify-end">
                 <ArrowRightIcon
                   aria-hidden="true"
                   className="size-5 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
@@ -59,16 +61,18 @@ export function PillarCards({ className }: { className?: string }) {
               </span>
               <span className="relative z-10 flex flex-col">
                 {lead ? null : (
-                  <LineGlyph
-                    slug={slug}
-                    className="mt-6 size-28 text-foreground/80"
-                  />
+                  <span className="glyph-settle mt-6 block size-28">
+                    <LineGlyph
+                      slug={slug}
+                      className="size-28 text-foreground/80"
+                    />
+                  </span>
                 )}
                 <span
                   className={cn(
                     "font-heading font-semibold tracking-[-0.02em]",
                     lead
-                      ? "mt-8 max-w-[18ch] text-3xl leading-[1.05] sm:text-5xl"
+                      ? "mt-8 max-w-[14ch] text-3xl leading-[1.05] sm:text-5xl"
                       : "mt-5 text-2xl leading-tight",
                   )}
                 >
@@ -76,7 +80,9 @@ export function PillarCards({ className }: { className?: string }) {
                 </span>
                 <span
                   className={cn(
-                    "mt-4 max-w-[52ch] leading-7",
+                    lead
+                      ? "mt-4 max-w-[40ch] leading-7"
+                      : "mt-4 max-w-[52ch] leading-7",
                     lead ? "text-white/90" : "text-muted-foreground",
                   )}
                 >
@@ -87,7 +93,7 @@ export function PillarCards({ className }: { className?: string }) {
                 <LineGlyph
                   slug={slug}
                   signal="text-white"
-                  className="pointer-events-none absolute -right-8 bottom-28 hidden size-[24rem] text-white/35 md:block"
+                  className="pointer-events-none absolute top-6 -right-10 hidden size-[20rem] text-white/30 md:block lg:size-[22rem]"
                 />
               ) : null}
               <span

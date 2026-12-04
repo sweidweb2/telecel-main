@@ -11,7 +11,6 @@ import {
 } from "@/constants/marketing-pages";
 import { PLATFORM_BLUEPRINT } from "@/constants/page-blueprints";
 import { ROUTES } from "@/constants/routes";
-import { SERVICE_PILLARS } from "@/constants/service-pillars";
 import { HOME, PILLAR_ORDER, PLATFORM } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(PLATFORM_BLUEPRINT);
@@ -30,7 +29,7 @@ export default function Page() {
         className="night-hero on-night bg-[var(--night)] text-white"
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
             {PLATFORM.title}
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -44,7 +43,7 @@ export default function Page() {
               {PLATFORM.body}
             </p>
           </div>
-          <div className="mt-10 lg:mt-12">
+          <div className="mt-8 lg:mt-0">
             <PlatformLayersInteractive labelledBy={TITLE_ID} />
           </div>
         </Container>
@@ -73,10 +72,7 @@ export default function Page() {
                       aria-hidden="true"
                       className="home-row-fill absolute inset-0 bg-[var(--night)] dark:bg-white/[0.06]"
                     />
-                    <span className="relative font-mono text-xs tracking-[0.12em] text-muted-foreground transition-colors duration-[280ms] group-hover:text-[var(--brand-on-night)] group-focus-visible:text-[var(--brand-on-night)] sm:col-span-1 sm:pl-3">
-                      {SERVICE_PILLARS[slug].code}
-                    </span>
-                    <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-5">
+                    <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-6 sm:pl-3">
                       {page.title}
                     </span>
                     <span className="relative text-muted-foreground transition-colors duration-[280ms] group-hover:text-white/75 group-focus-visible:text-white/75 sm:col-span-5">
@@ -100,7 +96,7 @@ export default function Page() {
         className="on-night scroll-mt-28 bg-[var(--night)] text-white"
       >
         <Container className="py-16 lg:py-24">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
             How We Work
           </p>
           <h2
@@ -109,8 +105,8 @@ export default function Page() {
           >
             {HOME.delivery.title}
           </h2>
-          <ol className="relative mt-14 grid gap-y-10 border-l border-white/20 pl-7 xl:mt-20 xl:grid-cols-5 xl:gap-x-6 xl:border-l-0 xl:pl-0 xl:before:absolute xl:before:inset-x-0 xl:before:top-0 xl:before:h-0.5 xl:before:bg-gradient-to-r xl:before:from-[var(--brand-on-night)] xl:before:via-white/20 xl:before:to-white/20">
-            <span aria-hidden="true" className="rail-run hidden xl:block" />
+          <ol className="relative mt-14 grid gap-y-10 border-l border-white/20 pl-7 xl:mt-20 xl:grid-cols-5 xl:gap-x-6 xl:border-l-0 xl:pl-0 xl:before:absolute xl:before:inset-x-0 xl:before:top-0 xl:before:h-0.5 xl:before:bg-white/20">
+            <span aria-hidden="true" className="rail-fill hidden xl:block" />
             {HOME.delivery.steps.map((step, index) => (
               <li
                 key={step.key}

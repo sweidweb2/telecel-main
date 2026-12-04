@@ -10,7 +10,7 @@ import {
   type JSX,
   type KeyboardEvent,
 } from "react";
-import { ArrowRightIcon, LayersIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
 import {
   PLATFORM_LAYERS,
@@ -52,7 +52,7 @@ const COMPACT: Geometry = {
   clearance: 78,
   packGap: 50,
   fanGap: 66,
-  labelPx: 8.5,
+  labelPx: 10,
 };
 
 const WIDE: Geometry = {
@@ -63,7 +63,7 @@ const WIDE: Geometry = {
   clearance: 68,
   packGap: 28,
   fanGap: 82,
-  labelPx: 10,
+  labelPx: 11.5,
 };
 
 function derived(g: Geometry) {
@@ -140,9 +140,9 @@ const STYLES = `
   --plx-ease: ${EASE};
   --plx-face: #151517;
   --plx-face-lit: #222226;
-  --plx-side-r: #111113;
-  --plx-side-l: #0d0d0f;
-  --plx-edge: rgba(255, 255, 255, 0.15);
+  --plx-side-r: #1b1b1e;
+  --plx-side-l: #141416;
+  --plx-edge: rgba(255, 255, 255, 0.3);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,7 +211,7 @@ const STYLES = `
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
 }
 .plx-side-r b { font-weight: 400; color: rgba(255, 255, 255, 0.35); margin-right: 0.75em; }
 .plx-side-l {
@@ -391,9 +391,21 @@ const STYLES = `
 @media (min-width: 1024px) { .plx-row { min-height: 52px; } }
 .plx-row:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
 .plx-row[aria-pressed="true"] {
+  position: relative;
   background: rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
   color: #fff;
+}
+/* a straight red bar ties the selected row to the plate's red edge */
+.plx-row[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #e32526;
 }
 .plx-row-num { color: rgba(255, 255, 255, 0.4); flex-shrink: 0; }
 .plx-row[aria-pressed="true"] .plx-row-num { color: var(--brand-on-night); }
@@ -896,10 +908,8 @@ export function PlatformLayersInteractive({
                 }}
               >
                 <span className="plx-side-l" />
-                <span className="plx-side-r">
-                  <b>{String(index + 1).padStart(2, "0")}</b>
-                  {layer.shortName}
-                </span>
+                {/* the list carries the names */}
+                <span className="plx-side-r" />
                 <span className="plx-top">
                   {isActive ? (
                     <svg
@@ -958,23 +968,6 @@ export function PlatformLayersInteractive({
       </div>
 
       <div className="plx-panel">
-        <div className="plx-toolbar">
-          <p className="plx-mono" style={{ color: "rgba(255,255,255,0.55)" }}>
-            Layer {String(activeIndex + 1).padStart(2, "0")} / 0{LAYER_COUNT}
-          </p>
-          <button
-            type="button"
-            className="plx-explode plx-mono"
-            aria-pressed={exploded}
-            aria-keyshortcuts="E"
-            onClick={toggleExploded}
-          >
-            <LayersIcon aria-hidden className="size-4" strokeWidth={1.5} />
-            {exploded ? "Close stack" : "Explode"}
-            <kbd aria-hidden>E</kbd>
-          </button>
-        </div>
-
         <div role="group" aria-labelledby={labelledBy} className="plx-list">
           <ul>
             {PLATFORM_LAYERS.map((layer, index) => {
@@ -993,11 +986,7 @@ export function PlatformLayersInteractive({
                     onKeyDown={(event) => onRowKeyDown(event, index)}
                     className="plx-row"
                   >
-                    <span aria-hidden className="plx-row-num plx-mono">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <span className="plx-row-title">{layer.title}</span>
-                    <span className="plx-row-tag">{layer.tag}</span>
                   </button>
                 </li>
               );

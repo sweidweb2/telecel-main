@@ -16,7 +16,6 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import {
-  SERVICE_PILLARS,
   pillarContactHref,
   type ServicePillar,
 } from "@/constants/service-pillars";
@@ -92,7 +91,7 @@ export function ServicePillarPage({
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
               <li>
                 <Link
                   href={ROUTES.services}
@@ -103,7 +102,7 @@ export function ServicePillarPage({
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-white/80">
-                {pillar.code} · {title}
+                {title}
               </li>
             </ol>
           </nav>
@@ -265,11 +264,8 @@ export function ServicePillarPage({
                     href={marketingChildPath(ROUTES.services, page.slug)}
                     className="group flex min-h-16 items-center justify-between gap-4 px-1 py-4 sm:px-4"
                   >
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-xs tracking-[0.12em] text-muted-foreground group-hover:text-brand">
-                        {SERVICE_PILLARS[page.slug].code}
-                      </span>
-                      <span className="font-medium">{page.title}</span>
+                    <span className="font-medium transition-colors group-hover:text-brand">
+                      {page.title}
                     </span>
                     <ArrowRightIcon
                       aria-hidden="true"

@@ -3,11 +3,10 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRightIcon, MenuIcon } from "lucide-react";
+import { ChevronDownIcon, MenuIcon } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
 import {
   Sheet,
   SheetContent,
@@ -40,12 +39,24 @@ export function SiteMobileNav({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const pendingJump = useRef(false);
+  // the current section starts expanded
+  const [expanded, setExpanded] = useState<string | null>(
+    () => items.find((item) => isNavActive(pathname, item.href))?.href ?? null,
+  );
 
   return (
     <div className="ml-auto min-[75rem]:hidden">
       <Sheet
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={(next) => {
+          // reopen on the section you are in
+          if (next)
+            setExpanded(
+              items.find((item) => isNavActive(pathname, item.href))?.href ??
+                null,
+            );
+          setOpen(next);
+        }}
         onOpenChangeComplete={(isOpen) => {
           if (isOpen || !pendingJump.current) return;
           pendingJump.current = false;
@@ -72,7 +83,7 @@ export function SiteMobileNav({
         <SheetContent
           side="right"
           className={cn(
-            "w-full gap-0 p-0 sm:max-w-md",
+            "mobile-sheet on-night !w-full gap-0 p-0 sm:!max-w-none",
             pathname === ROUTES.home &&
               "[--brand-hover:#b5121b] [--primary:#e32526]",
           )}
@@ -84,54 +95,85 @@ export function SiteMobileNav({
               onClick={() => setOpen(false)}
               className="inline-flex shrink-0 items-center"
             >
-              <Logo size="md" />
+              <Logo size="md" variant="reversed" />
             </Link>
-            <SheetTitle className="type-notation text-muted-foreground">
-              Menu
-            </SheetTitle>
+            <SheetTitle className="sr-only">Menu</SheetTitle>
           </SheetHeader>
           <nav
             aria-label="Primary"
             className="flex flex-1 flex-col overflow-y-auto px-5"
           >
-            {items.map((item) => (
-              <div key={item.href} className="border-b">
-                <Link
-                  href={item.href}
-                  prefetch={false}
-                  onClick={() => setOpen(false)}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  data-active={
-                    isNavActive(pathname, item.href) ? "true" : undefined
-                  }
-                  className="flex min-h-16 items-center justify-between text-ink data-active:text-brand"
-                >
-                  <Heading level="subtitle" as="span" className="text-xl">
-                    {item.label}
-                  </Heading>
-                  <ArrowRightIcon className="size-5 text-muted-foreground" />
-                </Link>
-                {item.children?.length ? (
-                  <ul className="mb-4 space-y-1 pb-2 pl-1">
-                    {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          prefetch={false}
-                          onClick={() => setOpen(false)}
-                          aria-current={
-                            pathname === child.href ? "page" : undefined
-                          }
-                          className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-brand"
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            ))}
+            {items.map((item) => {
+              const isExpanded = expanded === item.href;
+              const panelId = `m-${item.href.replace(/W+/g, "")}`;
+              return (
+                <div key={item.href} className="border-b">
+                  {item.children?.length ? (
+                    <>
+                      {/* the whole row opens the section */}
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-controls={panelId}
+                        onClick={() =>
+                          setExpanded(isExpanded ? null : item.href)
+                        }
+                        data-active={
+                          isNavActive(pathname, item.href) ? "true" : undefined
+                        }
+                        className="flex min-h-14 w-full items-center justify-between text-left font-heading text-[22px] font-medium tracking-[-0.01em] text-ink data-active:text-brand"
+                      >
+                        {item.label}
+                        <ChevronDownIcon
+                          aria-hidden="true"
+                          className={cn(
+                            "size-5 text-muted-foreground transition-transform duration-200",
+                            isExpanded && "rotate-180",
+                          )}
+                        />
+                      </button>
+                      <ul
+                        id={panelId}
+                        hidden={!isExpanded}
+                        className="pb-4 pl-4"
+                      >
+                        {[
+                          // the section's own page first, unless a child already is it
+                          ...(item.children.some((c) => c.href === item.href)
+                            ? []
+                            : [{ href: item.href, label: item.label }]),
+                          ...item.children,
+                        ].map((child) => (
+                          <li key={child.href + child.label}>
+                            <Link
+                              href={child.href}
+                              prefetch={false}
+                              onClick={() => setOpen(false)}
+                              aria-current={
+                                pathname === child.href ? "page" : undefined
+                              }
+                              className="flex min-h-11 items-center text-base text-ink/75 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-brand"
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      prefetch={false}
+                      onClick={() => setOpen(false)}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      className="flex min-h-14 items-center font-heading text-[22px] font-medium tracking-[-0.01em] text-ink aria-[current=page]:text-brand"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </nav>
           <div className="grid gap-3 border-t p-5">
             {pathname === ROUTES.home ? (

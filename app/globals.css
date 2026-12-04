@@ -1043,32 +1043,201 @@ body:has(.home-hero, .night-hero) .site-header .site-logo-rev {
 
 /* ——— One managed relationship: signals along the paths ——— */
 .one-rel-run {
-  stroke-dasharray: 8 92;
-  stroke-dashoffset: 100;
-  opacity: 0;
-  animation: one-rel-run 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  /* complete, quiet red paths: the default and the reduced-motion state */
+  opacity: 0.7;
 }
-@keyframes one-rel-run {
-  0% {
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* drawn once, outward from the hub, as the diagram scrolls into view */
+    .one-rel-run {
+      stroke-dasharray: 100;
+      animation: one-rel-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 55%;
+    }
+  }
+}
+@keyframes one-rel-draw {
+  from {
     stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ——— Globe flight: the hub disc gives way as the hero globe lands ——— */
+.one-rel-hub {
+  /* stays whole until the flying globe has all but arrived, then gives way */
+  opacity: calc((1 - var(--globe-landed, 0)) * 20);
+  /* a still of the same globe: the fallback when the flight does not run */
+  background:
+    url("/fx/globe-still.png") center / cover no-repeat,
+    var(--night);
+  box-shadow: 0 0 0 1px rgb(227 37 38 / 0.35);
+}
+
+/* ——— Scroll-driven depth (CSS scroll timelines; static where unsupported
+   or when reduced motion is requested) ——— */
+.rail-fill {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--brand-on-night);
+  transform-origin: left;
+}
+.pillar-deck {
+  perspective: 1400px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-exit {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 70%;
+    }
+    .scroll-rise {
+      animation: scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 3%) cover
+        calc(18% + var(--i, 0) * 3%);
+    }
+    .pillar-rise {
+      transform-origin: 50% 100%;
+      animation: pillar-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 5%) cover
+        calc(28% + var(--i, 0) * 5%);
+    }
+    .pillar-rise .glyph-settle {
+      animation: glyph-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+    .rail-fill {
+      animation: rail-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 55%;
+    }
+  }
+}
+@keyframes hero-exit {
+  to {
+    transform: translateY(-72px);
+    opacity: 0.15;
+  }
+}
+@keyframes scroll-rise {
+  from {
+    transform: translateY(28px);
     opacity: 0;
   }
-  10% {
-    opacity: 1;
-  }
-  60% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  70%,
-  100% {
-    stroke-dashoffset: 0;
+}
+@keyframes pillar-rise {
+  from {
+    transform: translateY(64px) rotateX(10deg);
     opacity: 0;
   }
+}
+@keyframes glyph-settle {
+  from {
+    transform: translateY(24px) rotateX(14deg);
+  }
+}
+@keyframes rail-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ——— Navigation panels: fade and settle in; hidden panels are not focusable ——— */
+.nav-panel {
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.nav-panel[data-open="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 120ms ease-in,
+    transform 120ms ease-in,
+    visibility 0s 120ms;
+}
+.nav-scrim {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.nav-scrim[data-open="true"] {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .one-rel-run {
-    animation: none;
-    opacity: 0;
+  .nav-panel,
+  .nav-panel[data-open="false"] {
+    transform: none;
+    transition: none;
   }
+}
+.rule-fill {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule-fill {
+      animation: rule-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% exit 60%;
+    }
+  }
+}
+@keyframes rule-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* phones: the hub is the still globe, no flight */
+.one-rel-hub-still {
+  background:
+    url("/fx/globe-still.png") center / cover no-repeat,
+    var(--night);
+}
+
+/* Mobile menu: the same night ground as the header */
+.mobile-sheet {
+  --background: var(--night);
+  --foreground: #f5f5f3;
+  --ink: #f5f5f3;
+  --muted-foreground: #a3a3a0;
+  --border: rgb(255 255 255 / 0.12);
+  --primary: #e32526;
+  background-color: var(--night);
+  color: #f5f5f3;
+}
+/* in flight mode the travelling globe is the hub (it stops turning on
+   touchdown); the still is only the phone / reduced-motion stand-in */
+html[data-globe-flight] .one-rel-hub {
+  opacity: 0;
+}
+/* the close mirrors the Menu opener: a 44px bordered button */
+.mobile-sheet [data-slot="sheet-close"] {
+  top: 14px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+}
+.mobile-sheet [data-slot="sheet-close"] svg {
+  width: 18px;
+  height: 18px;
+}
+/* in flight mode the connectors draw at touchdown, driven by the flight */
+html[data-globe-flight] .one-rel-run {
+  animation: none;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--globe-draw, 0) * 100);
 }

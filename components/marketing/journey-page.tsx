@@ -68,7 +68,7 @@ export function JourneyPage({
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
               <li>
                 <Link
                   href={hub.href}
@@ -165,7 +165,7 @@ export function JourneyPage({
             </ul>
             {related.length > 0 ? (
               <div className="mt-8">
-                <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
+                <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
                   {relatedLabel}
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -194,10 +194,7 @@ export function JourneyPage({
                     aria-hidden="true"
                     className="home-row-fill absolute inset-0 bg-[var(--night)] dark:bg-white/[0.06]"
                   />
-                  <span className="relative font-mono text-xs tracking-[0.12em] text-muted-foreground transition-colors duration-[280ms] group-hover:text-[var(--brand-on-night)] group-focus-visible:text-[var(--brand-on-night)] sm:col-span-1 sm:pl-3">
-                    {SERVICE_PILLARS[page.slug].code}
-                  </span>
-                  <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-5">
+                  <span className="relative font-heading text-2xl font-medium tracking-tight transition-colors duration-[280ms] group-hover:text-white group-focus-visible:text-white sm:col-span-6 sm:pl-3">
                     {page.title}
                   </span>
                   <span className="relative text-muted-foreground transition-colors duration-[280ms] group-hover:text-white/75 group-focus-visible:text-white/75 sm:col-span-5">
@@ -269,7 +266,7 @@ export function JourneyIndex({
         className="night-hero on-night bg-[var(--night)] text-white"
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
             {eyebrow}
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">

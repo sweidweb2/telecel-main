@@ -36,7 +36,7 @@ const HELD = new Set(
   ),
 );
 
-/** Sitemap sub-services shown under a pillar; fully held entries hide in production. */
+/** Sitemap sub-services under a pillar; fully held entries hide in production. */
 function sitemapEntries(slug: PillarSlug) {
   return SITEMAP_SERVICES[slug].filter(
     (group) => showHeld || group.services.some((name) => !HELD.has(name)),
@@ -44,12 +44,20 @@ function sitemapEntries(slug: PillarSlug) {
 }
 
 const CLOSE_DELAY = 140;
+const OPEN_DELAY = 150;
+
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+/** The chevron's ring sits inside its own box, clear of the label. */
+const CHEVRON_FOCUS =
+  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 /**
- * Desktop primary navigation (brief §05): seven items, each opening a
- * keyboard-operable mega menu with the approved second level. Hover opens
- * it; the chevron button toggles it (Enter/Space/ArrowDown); Escape closes
- * and returns focus; leaving with Tab closes it.
+ * Desktop primary navigation (brief §05): seven items, each opening the
+ * approved second level. Services opens a full-width mega panel on the page
+ * grid; the others open a compact dropdown under their item. Hover opens;
+ * the chevron button toggles (Enter/Space/ArrowDown); Escape closes and
+ * returns focus; leaving with Tab, clicking outside or scrolling away closes.
  */
 export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
   const pathname = usePathname();
@@ -65,11 +73,19 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
 
   useEffect(() => {
     if (!open) return;
+    const startY = window.scrollY;
     function onPointerDown(event: PointerEvent) {
       if (!navRef.current?.contains(event.target as Node)) setOpen(null);
     }
+    function onScroll() {
+      if (Math.abs(window.scrollY - startY) > 80) setOpen(null);
+    }
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [open]);
 
   function openNow(key: string) {
@@ -77,9 +93,21 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
     setOpen(key);
   }
 
+  /** Hover intent: a short pause before opening, so passing over items
+   * does not flash menus open; once a menu is open, neighbours open at once. */
+  function openSoon(key: string) {
+    window.clearTimeout(closeTimer.current);
+    if (open) return setOpen(key);
+    closeTimer.current = window.setTimeout(() => setOpen(key), OPEN_DELAY);
+  }
+
   function closeSoon() {
     window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpen(null), CLOSE_DELAY);
+    closeTimer.current = window.setTimeout(() => {
+      // keyboard focus inside the menu keeps it open; blur or Escape closes
+      if (navRef.current?.contains(document.activeElement)) return;
+      setOpen(null);
+    }, CLOSE_DELAY);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>, key: string) {
@@ -98,19 +126,34 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
       aria-label="Primary"
       className="hidden flex-1 items-center justify-center gap-1 min-[75rem]:flex"
     >
+      {/* Scrim under an open menu: the page recedes, the panel leads. */}
+      <div
+        aria-hidden="true"
+        data-open={open ? "true" : "false"}
+        className={cn(
+          "nav-scrim pointer-events-none fixed inset-x-0 top-[var(--header-height)] bottom-0 -z-10",
+          // the full panel takes the page; a short list only dims it
+          open === ROUTES.services
+            ? "bg-black/60 backdrop-blur-md"
+            : "bg-black/40 backdrop-blur-[4px]",
+        )}
+      />
       {items.map((item) => {
         const active = isNavActive(pathname, item.href);
         const key = item.href;
         const isOpen = open === key;
-        const panelId = `mega-${key.replace(/\W+/g, "") || "home"}`;
+        const panelId = `menu-${key.replace(/\W+/g, "") || "home"}`;
         const hasMenu = Boolean(item.children?.length);
+        const mega = item.href === ROUTES.services;
+        const alignRight = items.indexOf(item) >= items.length - 2;
+        const lit = open ? isOpen : active;
 
         return (
           <div
             key={key}
-            className="flex items-center"
+            className={cn("flex items-center", !mega && "relative")}
             onPointerEnter={(e) => {
-              if (e.pointerType === "mouse" && hasMenu) openNow(key);
+              if (e.pointerType === "mouse" && hasMenu) openSoon(key);
             }}
             onPointerLeave={(e) => {
               if (e.pointerType === "mouse") closeSoon();
@@ -126,11 +169,10 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative py-2 pl-2.5 text-[15px] font-medium text-ink/80 transition-colors duration-150 hover:text-ink",
-                !hasMenu && "pr-2.5",
-                "after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-150",
-                "hover:after:scale-x-100",
-                (active || isOpen) && "text-ink after:scale-x-100",
+                "relative py-2 pl-2 text-sm font-medium whitespace-nowrap text-ink/75 min-[84rem]:pl-2.5 min-[84rem]:text-[15px] transition-colors duration-150 hover:text-ink",
+                !hasMenu && "pr-2 min-[84rem]:pr-2.5",
+                "after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-200",
+                lit && "text-ink after:scale-x-100",
               )}
             >
               {item.label}
@@ -154,7 +196,10 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
                     );
                   }
                 }}
-                className="grid size-7 place-items-center rounded-sm text-ink/60 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
+                className={cn(
+                  "ml-0.5 grid size-7 shrink-0 place-items-center min-[84rem]:ml-1 rounded-sm text-ink/55 transition-colors hover:text-ink",
+                  CHEVRON_FOCUS,
+                )}
               >
                 <ChevronDownIcon
                   aria-hidden="true"
@@ -168,13 +213,26 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
             {hasMenu ? (
               <div
                 id={panelId}
-                hidden={!isOpen}
+                data-open={isOpen ? "true" : "false"}
                 onClick={(e) => {
                   if ((e.target as Element).closest("a")) setOpen(null);
                 }}
-                className="mega-panel absolute inset-x-0 top-full border-t border-b bg-background text-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.45)]"
+                className={cn(
+                  "nav-panel absolute bg-background text-foreground",
+                  mega
+                    ? "inset-x-0 top-full border-t border-b"
+                    : cn(
+                        "top-[calc(100%+26px)] w-[min(22rem,calc(100vw-40px))] rounded-b-2xl",
+                        alignRight ? "-right-3" : "-left-3",
+                      ) +
+                        "  border border-t-0 shadow-[0_24px_48px_-20px_rgb(0_0_0/0.55)] before:absolute before:inset-x-0 before:-top-[26px] before:h-[26px] before:content-['']",
+                )}
               >
-                <MegaPanel item={item} />
+                {mega ? (
+                  <ServicesPanel item={item} />
+                ) : (
+                  <ListPanel item={item} />
+                )}
               </div>
             ) : null}
           </div>
@@ -184,71 +242,106 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
   );
 }
 
-function MegaPanel({ item }: { item: SiteNavSection }) {
+function ServicesPanel({ item }: { item: SiteNavSection }) {
   const children = item.children ?? [];
-  const isServices = item.href === ROUTES.services;
-
   return (
-    <div className="mx-auto grid w-full max-w-[90rem] gap-10 px-6 py-8 lg:grid-cols-12 xl:px-10">
-      <div className="lg:col-span-3">
+    <div className="container-site max-h-[calc(100dvh-var(--header-height)-16px)] overflow-y-auto overscroll-contain py-8">
+      <Link
+        href={item.href}
+        className={cn(
+          "group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+          FOCUS,
+        )}
+      >
+        {item.label}
+        <ArrowRightIcon
+          aria-hidden="true"
+          className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+        />
+      </Link>
+      <ul className="mt-6 grid grid-cols-5 gap-6">
+        {PILLAR_ORDER.map((slug) => {
+          const pillar = children.find((c) => c.href.endsWith(`/${slug}`));
+          if (!pillar) return null;
+          return (
+            <li key={slug}>
+              <Link
+                href={pillar.href}
+                className={cn(
+                  "group flex min-h-14 items-start border-b pb-3",
+                  FOCUS,
+                )}
+              >
+                <span className="text-base leading-snug font-semibold tracking-[-0.01em] text-foreground transition-colors group-hover:text-brand">
+                  {pillar.label}
+                </span>
+              </Link>
+              <ul className="mt-2 grid">
+                {sitemapEntries(slug).map((group) => (
+                  <li key={group.name}>
+                    <Link
+                      href={`${pillar.href}#${anchorId(group.name)}`}
+                      className={cn(
+                        "block py-1.5 text-[15px] leading-[1.35] text-foreground/75 transition-colors hover:text-foreground",
+                        FOCUS,
+                      )}
+                    >
+                      {group.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function ListPanel({ item }: { item: SiteNavSection }) {
+  const children = item.children ?? [];
+  // the section's own page leads, styled as an overview (like the Services
+  // panel), unless one of the children already is that page
+  const overview = children.some((c) => c.href === item.href)
+    ? null
+    : { href: item.href, label: item.label };
+  return (
+    <div className="p-2">
+      {overview ? (
         <Link
-          href={item.href}
-          className="group inline-flex items-center gap-2 font-heading text-2xl font-medium tracking-tight hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={overview.href}
+          className={cn(
+            "group mx-3 mb-2 flex min-h-11 items-center gap-2 border-b text-sm text-muted-foreground transition-colors hover:text-foreground",
+            FOCUS,
+          )}
         >
-          {item.label}
+          {overview.label}
           <ArrowRightIcon
             aria-hidden="true"
-            className="size-5 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+            className="size-3.5 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
           />
         </Link>
-      </div>
-      {isServices ? (
-        <ul className="grid gap-x-6 gap-y-8 lg:col-span-9 lg:grid-cols-5">
-          {PILLAR_ORDER.map((slug) => {
-            const pillar = children.find((c) => c.href.endsWith(`/${slug}`));
-            if (!pillar) return null;
-            return (
-              <li key={slug}>
-                <Link
-                  href={pillar.href}
-                  className="block border-t border-ink pt-3 text-sm font-semibold leading-snug hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                >
-                  {pillar.label}
-                </Link>
-                <ul className="mt-3 grid gap-1.5">
-                  {sitemapEntries(slug).map((group) => (
-                    <li key={group.name}>
-                      <Link
-                        href={`${pillar.href}#${anchorId(group.name)}`}
-                        className="text-[13px] leading-snug text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                      >
-                        {group.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <ul className="grid content-start gap-x-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
-          {children.map((child) => (
-            <li key={child.href + child.label}>
-              <Link
-                href={child.href}
-                className="group flex min-h-12 items-center justify-between gap-4 border-t py-3 text-[15px] font-medium transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                {child.label}
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:text-brand motion-safe:group-hover:translate-x-0.5"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      ) : null}
+      <ul>
+        {children.map((child) => (
+          <li key={child.href + child.label}>
+            <Link
+              href={child.href}
+              className={cn(
+                "group flex min-h-12 items-center justify-between gap-4 rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-accent",
+                FOCUS,
+              )}
+            >
+              {child.label}
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="size-4 shrink-0 text-brand opacity-0 transition-[opacity,translate] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:group-hover:translate-x-0.5"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

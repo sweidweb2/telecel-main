@@ -478,7 +478,7 @@ export function ContactForm({
 
       <Button
         type="submit"
-        className="h-12 w-full text-[15px] sm:w-auto sm:min-w-44"
+        className="h-12 w-full text-[15px] disabled:bg-[#706f6f] disabled:text-white disabled:opacity-60 sm:w-auto sm:min-w-44"
         disabled={isPending || !TURNSTILE_ENABLED}
       >
         {isPending ? (

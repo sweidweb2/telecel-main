@@ -7,8 +7,8 @@ import { BlogArticlesPanel } from "@/components/marketing/blog-articles-panel";
 import { BlogCard } from "@/components/marketing/blog-card";
 import type { BlogLabels } from "@/components/marketing/blog-labels";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { TalkToSalesSection } from "@/components/marketing/talk-to-sales-section";
 import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
 import { insightPath } from "@/constants/routes";
 import type { ArticleListItem } from "@/types/article";
 
@@ -138,23 +138,30 @@ function FeaturedPost({
 export function BlogSection({ labels, articles, featured }: BlogSectionProps) {
   return (
     <main>
-      <section className="py-10 sm:py-14 lg:py-16">
-        <Container>
-          <div className="flex w-full max-w-3xl flex-col">
-            <span className="text-sm font-semibold text-primary">
-              {labels.eyebrow}
-            </span>
-            <Heading level="display" as="h1" className="mt-3">
-              {labels.title}
-            </Heading>
-            <Text variant="lead" className="mt-4 sm:mt-6">
+      {/* Night hero, as on every inner page. */}
+      <section
+        aria-labelledby="insights-title"
+        className="night-hero on-night bg-[var(--night)] text-white"
+      >
+        <Container className="pt-12 pb-14 sm:pt-16 lg:pt-24 lg:pb-20">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
+            {labels.eyebrow}
+          </p>
+          <h1
+            id="insights-title"
+            className="mt-6 font-heading text-[length:clamp(2.5rem,6vw,5rem)] leading-[1.0] font-medium tracking-[-0.03em]"
+          >
+            {labels.title}
+          </h1>
+          {labels.description ? (
+            <p className="mt-6 max-w-[52ch] text-lg leading-8 text-white/70">
               {labels.description}
-            </Text>
-          </div>
+            </p>
+          ) : null}
         </Container>
       </section>
 
-      <Container className="flex flex-col gap-12 pb-16 md:gap-16 lg:pb-24">
+      <Container className="flex flex-col gap-12 py-14 md:gap-16 lg:py-20">
         {featured ? <FeaturedPost labels={labels} article={featured} /> : null}
 
         <BlogArticlesPanel
@@ -163,6 +170,7 @@ export function BlogSection({ labels, articles, featured }: BlogSectionProps) {
           featuredId={featured?.id}
         />
       </Container>
+      <TalkToSalesSection />
     </main>
   );
 }

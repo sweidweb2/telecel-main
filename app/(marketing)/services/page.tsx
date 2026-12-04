@@ -15,7 +15,7 @@ export default function Page() {
         className="night-hero on-night bg-[var(--night)] text-white"
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
             {SERVICES_HUB_BLUEPRINT.eyebrow}
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -25,7 +25,7 @@ export default function Page() {
             >
               {SERVICES_HUB_BLUEPRINT.title}
             </h1>
-            <p className="max-w-[48ch] font-mono text-xs leading-6 tracking-[0.08em] text-white/60 lg:col-span-5">
+            <p className="max-w-[52ch] leading-7 text-white/70 lg:col-span-5">
               {SERVICES_HUB_BLUEPRINT.description}
             </p>
           </div>

@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -47,19 +48,21 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
         aria-labelledby="why-title"
         className="night-hero on-night bg-[var(--night)] text-white"
       >
-        <Container className="pt-12 pb-12 sm:pt-16 lg:pt-20">
-          <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+        <Container className="pt-12 pb-16 sm:pt-16 lg:pt-24 lg:pb-24">
+          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
             {config.eyebrow ?? "Why Telecel Global"}
           </p>
-          <h1
-            id="why-title"
-            className="mt-6 max-w-[20ch] font-heading text-[length:clamp(2.25rem,5vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.02em] text-balance"
-          >
-            {WHY.hero}
-          </h1>
-          <p className="mt-6 max-w-[60ch] text-lg leading-8 text-white/70">
-            {WHY.intro}
-          </p>
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h1
+              id="why-title"
+              className="max-w-[18ch] font-heading text-[length:clamp(2.25rem,5vw,4.75rem)] leading-[1.02] font-medium tracking-[-0.025em] text-balance lg:col-span-8"
+            >
+              {WHY.hero}
+            </h1>
+            <p className="max-w-[48ch] text-lg leading-8 text-white/70 lg:col-span-4">
+              {WHY.intro}
+            </p>
+          </div>
         </Container>
         {showHeld ? (
           <div className="border-t border-white/10">
@@ -75,32 +78,41 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
         aria-labelledby="why-approach"
         className="scroll-mt-28 border-b"
       >
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
+        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <h2
               id="why-approach"
-              className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl"
+              className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl lg:sticky lg:top-32"
             >
               Our Approach
             </h2>
           </div>
           <div className="lg:col-span-8">
-            <ol className="border-t border-ink">
-              {WHY.items.map((item) => (
+            <ol className="relative border-l border-ink/15 pl-8 sm:pl-12">
+              <span
+                aria-hidden="true"
+                className="rule-fill absolute top-0 -left-px h-full w-0.5 bg-brand"
+              />
+              {WHY.items.map((item, i) => (
                 <li
                   key={item.title}
-                  className="grid gap-1 border-b py-6 sm:grid-cols-12 sm:gap-6"
+                  className="scroll-rise relative pb-14 last:pb-0"
+                  style={{ "--i": i } as React.CSSProperties}
                 >
-                  <h3 className="font-heading text-2xl font-medium tracking-tight sm:col-span-5">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 -left-[37px] size-2.5 rounded-full bg-brand ring-4 ring-background sm:-left-[53px]"
+                  />
+                  <h3 className="font-heading text-2xl font-medium tracking-[-0.02em] sm:text-[2rem] sm:leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-muted-foreground sm:col-span-7">
+                  <p className="mt-3 max-w-[52ch] text-lg leading-8 text-muted-foreground">
                     {item.copy}
                   </p>
                 </li>
               ))}
             </ol>
-            <p className="mt-10 max-w-[30ch] font-heading text-2xl leading-snug font-medium tracking-tight text-brand sm:text-3xl">
+            <p className="mt-16 max-w-[24ch] font-heading text-3xl leading-[1.15] font-medium tracking-[-0.02em] text-brand sm:text-[2.75rem]">
               {WHY.closing}
             </p>
           </div>
@@ -119,7 +131,7 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
           >
             About Telecel Global
           </h2>
-          <p className="max-w-[64ch] text-lg leading-8 text-muted-foreground lg:col-span-8">
+          <p className="max-w-[46ch] font-heading text-xl leading-[1.5] font-normal tracking-[-0.005em] text-foreground/85 sm:text-2xl sm:leading-[1.5] lg:col-span-8">
             {WHY.about}
           </p>
         </Container>

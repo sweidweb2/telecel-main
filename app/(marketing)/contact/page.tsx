@@ -38,7 +38,7 @@ export default async function ContactPage({
       <section className="night-hero border-b bg-surface lg:bg-[linear-gradient(90deg,var(--night)_0_41.66%,var(--surface)_41.66%)]">
         <Container className="grid lg:grid-cols-12">
           <div className="on-night -mx-5 bg-[var(--night)] px-5 py-12 text-white sm:-mx-6 sm:px-6 lg:col-span-5 lg:mx-0 lg:bg-transparent lg:py-20 lg:pr-12 lg:pl-0">
-            <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-white/55 uppercase">
+            <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
               Contact
             </p>
             <h1 className="mt-6 max-w-[16ch] font-heading text-[length:clamp(2.125rem,4vw,3.5rem)] leading-[1.04] font-medium tracking-[-0.02em] text-balance">

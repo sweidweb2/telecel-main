@@ -1,10 +1,7 @@
 import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 
-import { SignalMotif } from "@/components/brand/signal-motif";
-import { Section } from "@/components/layout/section";
-import { buttonVariants } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Text } from "@/components/ui/text";
+import { Container } from "@/components/layout/container";
 import { SITE_CTAS } from "@/constants/site-nav";
 import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
@@ -13,76 +10,76 @@ type TalkToSalesSectionProps = {
   id?: string;
   title?: string;
   description?: string;
+  /** Kept for call sites; the band is always the red close. */
   tone?: "default" | "surface";
   className?: string;
-  /** Show Request a Demo beside Talk to Sales (home conversion band). */
+  /** Show Request a Demo beside Talk to Sales. */
   showRequestDemo?: boolean;
-  /** Decorative signal motif beside the copy (home conversion band). */
+  /** Kept for call sites; no longer drawn. */
   showMotif?: boolean;
 };
 
-/** Shared conversion band used on hub and home pages. */
+const ON_RED =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
+/**
+ * The page close: one red band with the approved final headline and the two
+ * contact routes, straight into the night footer.
+ */
 export function TalkToSalesSection({
   id = "cta",
   title = HOME.final.headline,
   description = HOME.final.body,
-  tone = "surface",
   className,
   showRequestDemo = true,
-  showMotif = false,
 }: TalkToSalesSectionProps) {
   return (
-    <Section id={id} tone={tone} className={className}>
-      <div className={cn("flex items-stretch gap-8", showMotif && "lg:gap-16")}>
-        {showMotif ? (
-          <SignalMotif rows={6} className="hidden h-48 w-auto sm:block" />
-        ) : null}
-        <div
-          className={cn(
-            "flex flex-1 flex-col justify-center gap-6",
-            showMotif
-              ? "sm:gap-8 lg:flex-row lg:items-end lg:justify-between"
-              : "sm:flex-row sm:items-center sm:justify-between",
-          )}
-        >
-          <div>
-            <Heading level={showMotif ? "section" : "title"} as="h2">
-              {title}
-            </Heading>
-            <Text
-              variant={showMotif ? "lead" : "muted"}
-              className={cn(
-                "mt-2 max-w-[42ch]",
-                showMotif && "mt-4 max-w-[52ch]",
-              )}
-            >
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("bg-brand text-white", className)}
+    >
+      <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+        <div className="lg:col-span-8">
+          <h2
+            id={`${id}-title`}
+            className="max-w-[18ch] font-heading text-[length:clamp(2.25rem,4.6vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.03em]"
+          >
+            {title}
+          </h2>
+          {description ? (
+            <p className="mt-6 max-w-[52ch] text-lg leading-8 text-white/85">
               {description}
-            </Text>
-          </div>
-          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            </p>
+          ) : null}
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-self-end">
+          <Link
+            href={SITE_CTAS.talkToSales.href}
+            className={cn(
+              "group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 font-medium text-[var(--night)] transition-colors duration-200 hover:bg-[var(--night)] hover:text-white",
+              ON_RED,
+            )}
+          >
+            {SITE_CTAS.talkToSales.label}
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+            />
+          </Link>
+          {showRequestDemo ? (
             <Link
-              href={SITE_CTAS.talkToSales.href}
+              href={SITE_CTAS.requestDemo.href}
               className={cn(
-                buttonVariants({ size: "cta" }),
-                "w-full rounded-full sm:w-auto",
+                "inline-flex h-12 items-center justify-center rounded-full border border-white/60 px-6 font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-brand",
+                ON_RED,
               )}
             >
-              {SITE_CTAS.talkToSales.label}
+              {SITE_CTAS.requestDemo.label}
             </Link>
-            {showRequestDemo ? (
-              <Link
-                href={SITE_CTAS.requestDemo.href}
-                className={cn(
-                  buttonVariants({ size: "cta", variant: "ink-outline" }),
-                  "w-full rounded-full bg-background sm:w-auto",
-                )}
-              >
-                {SITE_CTAS.requestDemo.label}
-              </Link>
-            ) : null}
-          </div>
+          ) : null}
         </div>
-      </div>
-    </Section>
+      </Container>
+    </section>
   );
 }

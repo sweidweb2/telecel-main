@@ -17,8 +17,9 @@ export type BlogLabels = {
 /** English-only for Phase 1; keep copy here so i18n can be added later. */
 export const BLOG_LABELS: BlogLabels = {
   eyebrow: "Insights",
-  title: "News and insights",
-  description: "Announcements and perspectives from Telecel Global.",
+  // approved sitemap: Insights → News; no descriptive copy in the pack
+  title: "News",
+  description: "",
   writtenBy: "Written by",
   publishedOn: "Published on",
   fileUnder: "File under",

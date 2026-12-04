@@ -2,116 +2,172 @@ import {
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
 } from "@/constants/marketing-pages";
-import { PILLAR_ORDER } from "@/constants/text-pack";
+import { HOME, PILLAR_ORDER } from "@/constants/text-pack";
 
 /**
  * "One managed relationship": the five service pillars converge into one
- * Telecel Global node, which reaches each of the four buyer types. Red
- * signals run along the paths (CSS, off under reduced motion). Decorative;
- * the section copy carries the meaning.
+ * Telecel Global hub, which reaches each of the four buyer types. On wide
+ * screens the hero globe flies into the hub as you scroll (hero-globe.tsx);
+ * the hub's own dark disc is the fallback and fades as the globe lands.
+ * Decorative; the section copy carries the meaning.
  */
 
-const W = 900;
-const H = 360;
-const HUB = { x: 450, y: 180 };
-const LX = 312;
-const RX = 590;
+const W = 1184;
+const H = 420;
+const HUB = { x: 592, y: 210, r: 64 };
+const LX = 360;
+const RX = 824;
 
-const left = PILLAR_ORDER.map((slug, i) => ({
-  label: SERVICE_PILLAR_PAGES.find((p) => p.slug === slug)!.title,
-  y: 40 + i * 70,
-}));
-const right = SOLUTION_PAGES.map((page, i) => ({
-  label: page.title,
-  y: 60 + i * 80,
-}));
+const pillars = PILLAR_ORDER.map(
+  (slug) => SERVICE_PILLAR_PAGES.find((p) => p.slug === slug)!.title,
+);
+const audiences = SOLUTION_PAGES.map((page) => page.title);
+
+const left = pillars.map((label, i) => ({ label, y: 50 + i * 80 }));
+const right = audiences.map((label, i) => ({ label, y: 75 + i * 90 }));
+
+const RING = HUB.r + 14;
 
 function inPath(y: number) {
-  return `M ${LX} ${y} C ${LX + 80} ${y}, ${HUB.x - 70} ${HUB.y}, ${HUB.x - 34} ${HUB.y}`;
+  // drawn from the hub outward, so the draw-in starts at the centre
+  return `M ${HUB.x - RING} ${HUB.y} C ${HUB.x - RING - 110} ${HUB.y}, ${LX + 120} ${y}, ${LX} ${y}`;
 }
 function outPath(y: number) {
-  return `M ${HUB.x + 34} ${HUB.y} C ${HUB.x + 70} ${HUB.y}, ${RX - 80} ${y}, ${RX} ${y}`;
+  return `M ${HUB.x + RING} ${HUB.y} C ${HUB.x + RING + 110} ${HUB.y}, ${RX - 120} ${y}, ${RX} ${y}`;
 }
+
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 export function OneRelationship() {
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      aria-hidden="true"
-      className="one-rel h-auto w-full"
-      fill="none"
-    >
-      {left.map((n, i) => (
-        <g key={n.label}>
-          <path d={inPath(n.y)} className="stroke-ink/20" strokeWidth="1.25" />
-          <path
-            d={inPath(n.y)}
-            className="one-rel-run stroke-brand"
-            strokeWidth="2"
-            pathLength={100}
-            style={{ animationDelay: `${i * 0.45}s` }}
-          />
+    <>
+      <div className="relative hidden md:block" aria-hidden="true">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="one-rel h-auto w-full overflow-visible"
+          fill="none"
+        >
+          {left.map((n) => (
+            <g key={n.label}>
+              <path
+                d={inPath(n.y)}
+                className="stroke-ink/15"
+                strokeWidth="1.5"
+              />
+              <path
+                d={inPath(n.y)}
+                className="one-rel-run stroke-brand"
+                strokeWidth="2"
+                pathLength={100}
+              />
+              <circle
+                cx={LX}
+                cy={n.y}
+                r="4.5"
+                className="fill-background stroke-ink"
+                strokeWidth="1.5"
+              />
+              <text
+                x={LX - 16}
+                y={n.y}
+                textAnchor="end"
+                dominantBaseline="middle"
+                className="fill-foreground text-[17px] font-medium"
+              >
+                {n.label}
+              </text>
+            </g>
+          ))}
+          {right.map((n) => (
+            <g key={n.label}>
+              <path
+                d={outPath(n.y)}
+                className="stroke-ink/15"
+                strokeWidth="1.5"
+              />
+              <path
+                d={outPath(n.y)}
+                className="one-rel-run stroke-brand"
+                strokeWidth="2"
+                pathLength={100}
+              />
+              <circle
+                cx={RX}
+                cy={n.y}
+                r="4.5"
+                className="fill-background stroke-ink"
+                strokeWidth="1.5"
+              />
+              <text
+                x={RX + 16}
+                y={n.y}
+                dominantBaseline="middle"
+                className="fill-foreground text-[17px] font-medium"
+              >
+                {n.label}
+              </text>
+            </g>
+          ))}
           <circle
-            cx={LX}
-            cy={n.y}
-            r="4"
-            className="fill-background stroke-ink"
+            cx={HUB.x}
+            cy={HUB.y}
+            r={RING}
+            className="stroke-brand"
+            strokeWidth="1.5"
+            strokeDasharray="2 5"
           />
           <text
-            x={LX - 12}
-            y={n.y}
-            textAnchor="end"
-            dominantBaseline="middle"
-            className="fill-foreground text-[17px] font-medium"
+            x={HUB.x}
+            y={HUB.y + RING + 28}
+            textAnchor="middle"
+            className="fill-foreground text-[12px] font-semibold tracking-[0.22em]"
           >
-            {n.label}
+            {HOME.hero.eyebrow}
           </text>
-        </g>
-      ))}
-      {right.map((n, i) => (
-        <g key={n.label}>
-          <path d={outPath(n.y)} className="stroke-ink/20" strokeWidth="1.25" />
-          <path
-            d={outPath(n.y)}
-            className="one-rel-run stroke-brand"
-            strokeWidth="2"
-            pathLength={100}
-            style={{ animationDelay: `${1.2 + i * 0.45}s` }}
-          />
-          <circle
-            cx={RX}
-            cy={n.y}
-            r="4"
-            className="fill-background stroke-ink"
-          />
-          <text
-            x={RX + 12}
-            y={n.y}
-            dominantBaseline="middle"
-            className="fill-foreground text-[17px] font-medium"
-          >
-            {n.label}
-          </text>
-        </g>
-      ))}
-      <circle cx={HUB.x} cy={HUB.y} r="52" className="fill-brand/10" />
-      <circle cx={HUB.x} cy={HUB.y} r="34" className="fill-brand" />
-      <text
-        x={HUB.x}
-        y={HUB.y - 5}
-        textAnchor="middle"
-        className="fill-white text-[11px] font-semibold tracking-[0.08em]"
-      >
-        TELECEL
-      </text>
-      <text
-        x={HUB.x}
-        y={HUB.y + 10}
-        textAnchor="middle"
-        className="fill-white text-[11px] font-semibold tracking-[0.08em]"
-      >
-        GLOBAL
-      </text>
-    </svg>
+        </svg>
+        {/* The landing pad: the globe arrives here; its disc is the fallback. */}
+        <div
+          data-globe-hub
+          className="one-rel-hub absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--night)]"
+          style={{
+            left: pct(HUB.x, W),
+            top: pct(HUB.y, H),
+            width: pct(HUB.r * 2, W),
+          }}
+        />
+      </div>
+
+      {/* Phones: the same idea, stacked. */}
+      <div className="md:hidden" aria-hidden="true">
+        <ul className="grid gap-2">
+          {pillars.map((label) => (
+            <li
+              key={label}
+              className="flex items-center gap-3 text-[15px] font-medium"
+            >
+              <span className="size-2 rounded-full border-[1.5px] border-ink" />
+              {label}
+            </li>
+          ))}
+        </ul>
+        <div className="my-5 flex items-center gap-4 pl-[3px]">
+          <span className="one-rel-hub-still size-[72px] rounded-full ring-1 ring-brand/60 ring-offset-4 ring-offset-background" />
+          <span className="text-[12px] font-semibold tracking-[0.22em]">
+            {HOME.hero.eyebrow}
+          </span>
+        </div>
+        <ul className="grid gap-2">
+          {audiences.map((label) => (
+            <li
+              key={label}
+              className="flex items-center gap-3 text-[15px] font-medium"
+            >
+              <span className="size-2 rounded-full bg-brand" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

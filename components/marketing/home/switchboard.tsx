@@ -12,7 +12,6 @@ import {
 import { SOLUTION_JOURNEYS } from "@/constants/journeys";
 import { ROUTES } from "@/constants/routes";
 import { AUDIENCE_SHORT, HOME, PILLAR_SHORT } from "@/constants/text-pack";
-import { SERVICE_PILLARS } from "@/constants/service-pillars";
 import { cn } from "@/lib/utils";
 
 /**
@@ -175,7 +174,7 @@ export function Switchboard({
                         key={`${b.slug}-${l.slug}`}
                         d={cable(box, i, j)}
                         fill="none"
-                        className="stroke-white/10"
+                        className="stroke-white/[0.05]"
                         strokeWidth="1"
                       />
                     ) : null,
@@ -221,19 +220,21 @@ export function Switchboard({
                     "flex min-h-12 items-center gap-3 rounded-2xl border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4",
                     lit[j]
                       ? "border-white/30 text-white"
-                      : "border-white/10 text-white/45 hover:text-white/80",
+                      : "border-white/15 text-white/70 hover:text-white",
                   )}
                 >
                   <Jack on={lit[j]} />
-                  <span className="font-mono text-[0.6875rem] tracking-[0.14em] uppercase">
-                    {SERVICE_PILLARS[l.slug].code}
-                  </span>
                   <span className="text-xs leading-snug sm:hidden">
                     {SHORT_LINE[l.slug]}
                   </span>
                   <span className="hidden text-sm leading-snug sm:inline">
                     {l.title}
                   </span>
+                  {/* a persistent cue that each service row is a link */}
+                  <ArrowRightIcon
+                    aria-hidden="true"
+                    className="ml-auto size-3 shrink-0 opacity-70"
+                  />
                 </Link>
               </li>
             ))}
@@ -241,8 +242,8 @@ export function Switchboard({
         </div>
       </div>
 
-      {/* the buyer card: approved audience copy, its lines and CTA */}
-      <div className="lg:col-span-4">
+      {/* the buyer card: approved audience copy and CTA */}
+      <div className="lg:col-span-4 lg:self-center">
         <p
           aria-live="polite"
           className="font-heading text-3xl font-medium tracking-tight text-white sm:text-4xl"
@@ -252,23 +253,6 @@ export function Switchboard({
         <p className="mt-4 leading-7 text-white/75">
           {HOME.solutions.items[active.slug].copy}
         </p>
-        <ul className="mt-6 border-t border-white/15">
-          {LINES.map((l, j) =>
-            lit[j] ? (
-              <li
-                key={l.slug}
-                className="flex items-baseline gap-4 border-b border-white/15 py-3"
-              >
-                <span className="w-9 shrink-0 font-mono text-[0.6875rem] tracking-[0.14em] text-[var(--brand-on-night)]">
-                  {SERVICE_PILLARS[l.slug].code}
-                </span>
-                <span className="text-sm leading-6 text-white/80">
-                  {l.title}
-                </span>
-              </li>
-            ) : null,
-          )}
-        </ul>
         {active.slug === initialBuyer ? null : (
           <Link
             href={marketingChildPath(ROUTES.solutions, active.slug)}
