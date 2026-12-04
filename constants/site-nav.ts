@@ -57,8 +57,13 @@ function navLinksFromPaths(
   }));
 }
 
-/** Approved top navigation (brief §02): Home is reached through the logo. */
+/** Approved top navigation (brief §02), with Home as an explicit first item. */
 export const SITE_NAV: readonly SiteNavSection[] = [
+  {
+    label: "Home",
+    href: ROUTES.home,
+    live: true,
+  },
   {
     label: "Platform",
     href: PLATFORM_PAGE.path,
@@ -137,10 +142,6 @@ export const SITE_NAV: readonly SiteNavSection[] = [
     label: "Contact",
     href: ROUTES.contact,
     live: true,
-    children: [
-      { label: CONTACT.cta, href: `${ROUTES.contact}?intent=sales` },
-      { label: CONTACT.secondaryCta, href: `${ROUTES.contact}?intent=demo` },
-    ],
   },
 ];
 

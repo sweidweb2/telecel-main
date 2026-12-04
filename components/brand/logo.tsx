@@ -7,9 +7,8 @@ const HAS_BRAND_LOGO = process.env.NEXT_PUBLIC_HAS_BRAND_LOGO === "true";
 /** Rendered heights in px; source artwork is 1003×274 (mark + wordmark). */
 const HEIGHTS = { sm: 32, md: 42, lg: 56, header: 0 } as const;
 
-/** Header lockup: large enough that "Global Services" stays legible
- * (≈11px cap height at 44px, ≈13px at 52px). */
-const HEADER_CLASS = "h-11 min-[75rem]:h-[52px]";
+/** Header lockup: sits inside the 72 / 88px bar without dominating it. */
+const HEADER_CLASS = "h-9 min-[75rem]:h-11";
 
 type LogoProps = {
   className?: string;
