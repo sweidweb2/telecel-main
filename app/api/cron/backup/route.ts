@@ -4,6 +4,7 @@ import { recordActivity, recordAppError } from "@/actions/observability";
 import { BACKUP_EXPORT_TABLES } from "@/constants/backup-tables";
 import { iterateTablePages } from "@/lib/backup-data";
 import { getBackupStorage } from "@/lib/backup-storage";
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   type BackupPart,
   buildRunStamp,
@@ -26,6 +27,9 @@ import {
 export const maxDuration = 300;
 
 const SOURCE = "api.cron.backup";
+
+/** app_errors is fed by unauthenticated paths; keep it bounded. */
+const APP_ERROR_RETENTION_DAYS = 90;
 const JSON_TYPE = "application/json";
 
 /**
@@ -165,6 +169,26 @@ export async function GET(request: NextRequest) {
         error instanceof Error ? error.message : String(error)
       }`,
       context: { storage: storage.name, retentionDays },
+    });
+  }
+
+  // After the backup, so pruned rows are already captured in today's export.
+  try {
+    const cutoff = new Date(
+      startedAt.getTime() - APP_ERROR_RETENTION_DAYS * 86_400_000,
+    ).toISOString();
+    const { error } = await createAdminClient()
+      .from("app_errors")
+      .delete()
+      .lt("created_at", cutoff);
+    if (error) throw error;
+  } catch (error) {
+    await recordAppError({
+      severity: "warning",
+      source: SOURCE,
+      message: `app_errors pruning failed: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
     });
   }
 

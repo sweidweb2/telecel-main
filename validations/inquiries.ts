@@ -93,6 +93,7 @@ export const submitInquirySchema = z.object({
     .string()
     .trim()
     .max(SOURCE_PATH_MAX)
+    .regex(/^\/[^\s]*$/, "Invalid source path")
     .optional()
     .nullable(),
 });
@@ -104,7 +105,9 @@ export const updateInquiryStatusSchema = z.object({
   status: z.enum(statusValues, { error: "Choose a status" }),
 });
 
-export type UpdateInquiryStatusInput = z.infer<typeof updateInquiryStatusSchema>;
+export type UpdateInquiryStatusInput = z.infer<
+  typeof updateInquiryStatusSchema
+>;
 
 /** Default inquiries page size (overridable via URL `limit`: 10 | 20 | 50). */
 export const INQUIRY_PAGE_SIZE = ADMIN_LIST_PAGE_SIZE;

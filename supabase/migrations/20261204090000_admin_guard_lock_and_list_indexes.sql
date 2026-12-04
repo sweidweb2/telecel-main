@@ -38,13 +38,4 @@ grant execute on function public.assert_not_last_active_admin(uuid) to service_r
 --    (status, created_at) index cannot serve that sort.
 create index if not exists blogs_created_at_idx
   on public.blogs (created_at desc, id);
-
--- 3) Title/slug/author search uses ilike '%term%', which btree cannot serve.
-create extension if not exists pg_trgm with schema extensions;
-
-create index if not exists blogs_title_trgm_idx
-  on public.blogs using gin (title extensions.gin_trgm_ops);
-create index if not exists blogs_slug_trgm_idx
-  on public.blogs using gin (slug extensions.gin_trgm_ops);
-create index if not exists blogs_author_name_trgm_idx
-  on public.blogs using gin (author_name extensions.gin_trgm_ops);
+-- (Trigram search indexes on blogs already exist: 20261027250000.)
