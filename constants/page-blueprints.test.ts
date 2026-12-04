@@ -23,7 +23,6 @@ import {
 import { PLATFORM_LAYERS } from "@/constants/platform-layers";
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_OFFERS } from "@/constants/service-offers";
-import { SERVICES_PROVIDE_CARDS } from "@/constants/services-provide";
 
 describe("page blueprint registry", () => {
   it("indexes every blueprint by unique path", () => {
@@ -109,15 +108,9 @@ describe("page blueprint registry", () => {
 });
 
 describe("shared service offers", () => {
-  it("keeps platform layers and provide cards on one catalog", () => {
+  it("keeps platform layers on the shared catalog", () => {
     expect(PLATFORM_LAYERS.map((layer) => layer.title)).toEqual(
       SERVICE_OFFERS.map((offer) => offer.title),
     );
-    expect(
-      SERVICES_PROVIDE_CARDS.slice(0, SERVICE_OFFERS.length).map(
-        (card) => card.title,
-      ),
-    ).toEqual(SERVICE_OFFERS.map((offer) => offer.title));
-    expect(SERVICES_PROVIDE_CARDS).toHaveLength(SERVICE_OFFERS.length + 1);
   });
 });

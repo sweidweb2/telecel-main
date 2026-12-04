@@ -59,7 +59,7 @@ shadcn **Base Nova** (`@base-ui/react`). Add with `npx shadcn@latest add <name>`
 | Auth shell | `components/auth/auth-shell.tsx` |
 | CMS header / sidebar | `dashboard-header`, `app-sidebar` |
 | Portal page header | `portal-page-header` |
-| Errors | `error-screen`, `route-error`, `access-denied`, `unauthorized`, `bad-request`, `maintenance-screen` |
+| Errors | `error-screen`, `route-error`, `access-denied`, `maintenance-screen` |
 | Route loading | `RouteSkeleton` + colocated `loading.tsx` |
 
 Flex/grid spacing: Tailwind utilities only — no `Stack` / `Grid` React wrappers.

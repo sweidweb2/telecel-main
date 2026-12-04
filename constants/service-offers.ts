@@ -14,7 +14,7 @@ export type ServiceOfferIcon =
   "globe" | "message" | "cloud" | "chip" | "shield";
 
 export type ServiceOfferIllustration =
-  "wholesale" | "messaging" | "cloud" | "iot" | "cyber" | "analytics";
+  "wholesale" | "messaging" | "cloud" | "iot" | "cyber";
 
 type PillarSlug = (typeof SERVICE_PILLAR_PAGES)[number]["slug"];
 
@@ -24,7 +24,7 @@ export type ServiceOffer = {
   tag: string;
   description: string;
   icon: ServiceOfferIcon;
-  illustration: Exclude<ServiceOfferIllustration, "analytics">;
+  illustration: ServiceOfferIllustration;
   pillarSlug: PillarSlug;
 };
 
@@ -82,13 +82,3 @@ export const SERVICE_OFFERS = [
     pillarSlug: "interactions-voice-messaging",
   },
 ] as const satisfies readonly ServiceOffer[];
-
-/** Sixth provide-grid card — not a platform layer plate. */
-export const SERVICES_PROVIDE_EXTRA = {
-  key: "analytics",
-  title: "Voice & Digital Services",
-  description:
-    "International voice plus analytics that surface quality, usage and performance across every route.",
-  illustration: "analytics" as const satisfies ServiceOfferIllustration,
-  pillarSlug: "interactions-voice-messaging" as const satisfies PillarSlug,
-};
