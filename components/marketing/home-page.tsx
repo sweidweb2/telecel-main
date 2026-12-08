@@ -29,8 +29,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Homepage, in the approved text pack order: hero, customer challenge, five
- * service pillars, outcomes, buyer pathways, delivery model, proof, Why
- * Telecel Global, final CTA and inquiry form. Every string comes from
+ * service pillars, outcomes, buyer pathways, delivery model, Why Telecel
+ * Global, proof, final CTA and inquiry form. Every string comes from
  * constants/text-pack.ts.
  */
 
@@ -304,7 +304,44 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
         </Container>
       </section>
 
-      {/* 7 · Proof and differentiation: a light dotted globe rising behind
+      {/* 7 · Why Telecel Global: light field, five open columns. */}
+      <section
+        aria-labelledby="home-why"
+        className="border-b bg-surface text-foreground"
+      >
+        <Container className="py-16 lg:py-20">
+          <div className="flex items-end justify-between gap-6">
+            <h2 id="home-why" className={H2}>
+              {home.why.title}
+            </h2>
+            <Link
+              href={ROUTES.whyTelecelGlobal}
+              aria-label={home.why.title}
+              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              <ArrowRightIcon aria-hidden="true" className="size-5" />
+            </Link>
+          </div>
+          <ul className="mt-12 grid border-t border-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
+            {home.why.items.map((item, i) => (
+              <li
+                key={item.title}
+                className="scroll-rise border-b border-hairline py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
+                style={vars({ "--i": i })}
+              >
+                <h3 className="font-heading text-xl leading-tight font-semibold tracking-[-0.01em] lg:text-[1.375rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 leading-7 text-muted-foreground">
+                  {item.copy}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* 8 · Proof and differentiation: a light dotted globe rising behind
           the statement, the approved proof labels as floating cards.
           Approved claims (RFQ §4.3) take the stat slots only once cleared;
           until then the approved body copy stands there. */}
@@ -378,43 +415,6 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
               })}
             </ul>
           </div>
-        </Container>
-      </section>
-
-      {/* 8 · Why Telecel Global: light field, five open columns. */}
-      <section
-        aria-labelledby="home-why"
-        className="border-b bg-surface text-foreground"
-      >
-        <Container className="py-16 lg:py-20">
-          <div className="flex items-end justify-between gap-6">
-            <h2 id="home-why" className={H2}>
-              {home.why.title}
-            </h2>
-            <Link
-              href={ROUTES.whyTelecelGlobal}
-              aria-label={home.why.title}
-              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              <ArrowRightIcon aria-hidden="true" className="size-5" />
-            </Link>
-          </div>
-          <ul className="mt-12 grid border-t border-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
-            {home.why.items.map((item, i) => (
-              <li
-                key={item.title}
-                className="scroll-rise border-b border-hairline py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
-                style={vars({ "--i": i })}
-              >
-                <h3 className="font-heading text-xl leading-tight font-semibold tracking-[-0.01em] lg:text-[1.375rem]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 leading-7 text-muted-foreground">
-                  {item.copy}
-                </p>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 

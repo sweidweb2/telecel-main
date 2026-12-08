@@ -68,7 +68,7 @@ export function PillarCards({
                 // the lead's art sits on a white plate so its grey and red read on the red ground
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-20 right-8 hidden w-36 md:block lg:top-1/2 lg:right-10 lg:w-[min(34%,16rem)] lg:-translate-y-[60%]"
+                  className="pointer-events-none absolute top-14 right-8 hidden w-36 md:block lg:top-1/2 lg:right-10 lg:w-[min(34%,16rem)] lg:-translate-y-[72%]"
                 >
                   <span className="glyph-settle block aspect-square rounded-full bg-white p-[4%] shadow-[0_20px_40px_-28px_rgb(0_0_0/0.35)]">
                     <LineGlyph slug={slug} className="size-full" />
