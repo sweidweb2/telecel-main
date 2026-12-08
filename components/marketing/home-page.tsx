@@ -1,13 +1,22 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BuildingIcon,
+  CloudIcon,
+  GlobeIcon,
+  HandshakeIcon,
+  WebhookIcon,
+} from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { ContactForm } from "@/components/marketing/contact-form";
+import { CapabilityTabs } from "@/components/marketing/home/capability-tabs";
+import { DeliveryRail } from "@/components/marketing/home/delivery-rail";
 import { HeroFilm } from "@/components/marketing/home/hero-film";
 import { HeroGlobe } from "@/components/marketing/home/hero-globe";
 import { OneRelationship } from "@/components/marketing/home/one-relationship";
+import { ProofGlobe } from "@/components/marketing/home/proof-globe";
 import { Switchboard } from "@/components/marketing/home/switchboard";
 import { PillarCards } from "@/components/marketing/pillar-cards";
 import { approvedClaims } from "@/constants/evidence";
@@ -15,7 +24,7 @@ import { HERO_FILM_ENABLED } from "@/constants/hero-film";
 import { marketingChildPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import type { HomeContent } from "@/constants/page-content";
-import { HOME } from "@/constants/text-pack";
+import { HOME, PLATFORM } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 /**
@@ -40,6 +49,20 @@ const OUTCOME_LINKS = [
   "modernize-customer-engagement",
 ] as const;
 
+/** "More ways to grow revenue. One managed relationship." on two lines. */
+const OPERATOR_LINES = PLATFORM.lines.operator
+  .split(/(?<=\.)\s+/)
+  .filter(Boolean);
+
+/** One icon per approved proof label, in the labels' order. */
+const PROOF_ICONS = [
+  BuildingIcon,
+  GlobeIcon,
+  WebhookIcon,
+  CloudIcon,
+  HandshakeIcon,
+];
+
 function vars(v: Record<string, number | string>) {
   return v as CSSProperties;
 }
@@ -51,6 +74,10 @@ const H2 =
 export function HomePage({ home = HOME }: { home?: HomeContent }) {
   const HERO_WORDS = home.hero.headline.split(" ");
   const claims = approvedClaims();
+  /** Proof headline with its last two words in red. */
+  const PROOF_WORDS = home.proof.headline.split(" ");
+  const PROOF_HEAD = PROOF_WORDS.slice(0, -2).join(" ") + " ";
+  const PROOF_TAIL = PROOF_WORDS.slice(-2).join(" ");
 
   return (
     <main>
@@ -226,6 +253,23 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
         </Container>
       </section>
 
+      {/* 4b · Capability explorer: Services / Solutions toggle, each with
+          its own sub-tabs and a related use case. */}
+      <section
+        aria-labelledby="home-capabilities"
+        className="border-b bg-background"
+      >
+        <Container className="py-16 lg:py-24">
+          <h2
+            id="home-capabilities"
+            className={cn(H2, "mx-auto mb-12 max-w-[22ch] text-center")}
+          >
+            {PLATFORM.lines.commercial}
+          </h2>
+          <CapabilityTabs />
+        </Container>
+      </section>
+
       {/* 5 · Buyer pathways — the patch panel, approved audience copy. */}
       <section
         aria-labelledby="home-switch"
@@ -241,7 +285,7 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
         </Container>
       </section>
 
-      {/* 6 · Delivery model — five steps on one line, a signal running it. */}
+      {/* 6 · Delivery model: the relay rail, a pulse lighting each step. */}
       <section aria-labelledby="home-delivery" className="border-b bg-surface">
         <Container className="py-16 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -256,87 +300,84 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
               <ArrowRightIcon aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <ol
-            role="list"
-            className="relative mt-14 grid gap-y-10 border-l border-ink/15 pl-7 xl:mt-20 xl:grid-cols-5 xl:gap-x-6 xl:border-l-0 xl:pl-0 xl:before:absolute xl:before:inset-x-0 xl:before:top-0 xl:before:h-0.5 xl:before:bg-ink/15"
-          >
-            <span
-              aria-hidden="true"
-              className="rail-fill hidden !bg-brand xl:block"
-            />
-            {home.delivery.steps.map((step, index) => (
-              <li key={step.key} className="relative xl:pt-7">
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute top-1.5 -left-[33px] size-2.5 rounded-full xl:-top-[5px] xl:left-0 xl:size-3",
-                    index === 0 ? "bg-brand" : "bg-ink",
-                  )}
-                />
-                <h3 className="font-heading text-2xl font-medium tracking-tight xl:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-[32ch] leading-7 text-muted-foreground">
-                  {step.copy}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <DeliveryRail steps={home.delivery.steps} />
         </Container>
       </section>
 
-      {/* 7 · Proof and differentiation — non-numeric labels; approved
-          claims (RFQ §4.3) appear only once cleared. */}
-      <section aria-labelledby="home-proof" className="border-b">
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
-          <div className="lg:col-span-6">
-            <h2
-              id="home-proof"
-              className="max-w-[22ch] font-heading text-[length:clamp(2rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.025em]"
-            >
-              {home.proof.headline}
-            </h2>
-            <p className="mt-6 max-w-[60ch] text-lg leading-8 text-muted-foreground">
-              {home.proof.body}
-            </p>
+      {/* 7 · Proof and differentiation: a light dotted globe rising behind
+          the statement, the approved proof labels as floating cards.
+          Approved claims (RFQ §4.3) take the stat slots only once cleared;
+          until then the approved body copy stands there. */}
+      <section
+        aria-labelledby="home-proof"
+        className="relative isolate overflow-hidden border-b bg-background"
+      >
+        <ProofGlobe className="absolute inset-0 -z-10" />
+        <Container className="flex flex-col py-16 lg:min-h-[52rem] lg:py-24">
+          <h2
+            id="home-proof"
+            className="mx-auto max-w-[24ch] text-center font-heading text-[length:clamp(2rem,4vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.025em]"
+          >
+            {PROOF_HEAD}
+            <span className="text-brand">{PROOF_TAIL}</span>
+          </h2>
+          <div className="mt-[18rem] grid gap-12 sm:mt-[22rem] lg:mt-auto lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-24">
+            {/* a soft white glow keeps the copy legible over the dots */}
+            <div className="relative lg:col-span-5 before:pointer-events-none before:absolute before:-inset-x-16 before:-inset-y-12 before:-z-10 before:bg-[radial-gradient(closest-side,#fff_55%,transparent)]">
+              <p className="font-heading text-3xl leading-[1.15] font-medium tracking-[-0.02em] sm:text-[2.5rem]">
+                {OPERATOR_LINES.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+              {claims.length > 0 ? (
+                <dl className="mt-8 grid grid-cols-2 gap-6">
+                  {claims.map((claim) => (
+                    <div
+                      key={claim.id}
+                      className="border-l-2 border-brand pl-5"
+                    >
+                      <dd className="font-heading text-4xl font-semibold text-brand">
+                        {claim.value}
+                      </dd>
+                      <dt className="mt-2 text-sm leading-6 text-muted-foreground">
+                        {claim.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="mt-6 max-w-[48ch] border-l-2 border-brand pl-5 leading-7 text-muted-foreground">
+                  {home.proof.body}
+                </p>
+              )}
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+              {home.proof.labels.map((label, i) => {
+                const Icon = PROOF_ICONS[i % PROOF_ICONS.length];
+                return (
+                  <li
+                    key={label}
+                    className={cn(
+                      "scroll-rise flex flex-col gap-6 rounded-[18px] border border-ink/10 bg-white/75 p-5 shadow-[0_12px_40px_-24px_rgb(23_23_23/0.35)] backdrop-blur-md sm:p-6",
+                      i % 2 === 1 && "sm:translate-y-8",
+                      i === home.proof.labels.length - 1 &&
+                        "sm:col-span-2 sm:w-[calc(50%-0.375rem)] sm:justify-self-start",
+                    )}
+                    style={vars({ "--i": i })}
+                  >
+                    <span className="flex size-11 items-center justify-center rounded-full border border-brand/30 text-brand">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </span>
+                    <span className="font-heading text-lg leading-snug font-medium">
+                      {label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          {/* Decorative: offices, data centre, dish and tower around one globe. */}
-          <div className="scroll-rise relative mx-auto aspect-[16/9] w-full max-w-xl lg:col-span-6 lg:max-w-none">
-            <Image
-              src="/illustrations/global-connectivity-diorama.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain"
-            />
-          </div>
-          <ul className="grid border-t border-ink lg:col-span-12 lg:mt-4 lg:grid-cols-5 lg:border-t-0">
-            {home.proof.labels.map((label, i) => (
-              <li
-                key={label}
-                className="scroll-rise flex items-start gap-3 border-b py-4 text-lg leading-snug font-medium lg:border-t lg:border-b-0 lg:border-ink lg:pt-5 lg:pr-6"
-                style={vars({ "--i": i })}
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-2.5 size-1.5 shrink-0 bg-brand"
-                />
-                {label}
-              </li>
-            ))}
-          </ul>
-          {claims.length > 0 ? (
-            <dl className="grid grid-cols-2 gap-6 lg:col-span-12 lg:grid-cols-4">
-              {claims.map((claim) => (
-                <div key={claim.id}>
-                  <dt className="font-mono text-xs tracking-wide text-muted-foreground uppercase">
-                    {claim.label}
-                  </dt>
-                  <dd className="mt-1 font-heading text-4xl">{claim.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
         </Container>
       </section>
 

@@ -15,8 +15,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * The five service pillars in the approved order, with the approved homepage
- * copy and "Explore …" CTAs. The lead card is the red ground; the other four
- * carry isometric art. Each card lists its approved sub-services.
+ * copy and "Explore …" CTAs. The lead card is a plain red ground; the other
+ * four carry isometric
+ * application illustrations above the title. Each card lists its approved
+ * sub-services.
  */
 /** Sub-services listed per card; the pillar page lists them all. */
 const MAX_LISTED = 5;
@@ -109,51 +111,55 @@ export function PillarCards({
               </span>
               <span
                 className={cn(
-                  "relative z-10 mt-auto grid gap-x-6 pt-8",
-                  lead && "sm:grid-cols-2",
+                  "relative z-10 mt-auto flex flex-col",
+                  lead && "-translate-y-4 sm:-translate-y-5",
                 )}
               >
-                {pillar.subServices.slice(0, MAX_LISTED).map((sub) => (
+                <span
+                  className={cn("grid gap-x-6 pt-8", lead && "sm:grid-cols-2")}
+                >
+                  {pillar.subServices.slice(0, MAX_LISTED).map((sub) => (
+                    <span
+                      key={sub.name}
+                      className={cn(
+                        "flex items-center gap-2.5 border-t py-2 text-sm",
+                        lead
+                          ? "border-white/25 text-white"
+                          : "border-border text-foreground/80",
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-1.5 shrink-0",
+                          lead ? "bg-white" : "bg-brand",
+                        )}
+                      />
+                      {sub.name}
+                    </span>
+                  ))}
+                </span>
+                {pillar.subServices.length > MAX_LISTED ? (
                   <span
-                    key={sub.name}
                     className={cn(
-                      "flex items-center gap-2.5 border-t py-2 text-sm",
+                      "border-t py-2 text-sm",
                       lead
-                        ? "border-white/25 text-white"
-                        : "border-border text-foreground/80",
+                        ? "border-white/25 text-white/75"
+                        : "border-border text-muted-foreground",
                     )}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-1.5 shrink-0",
-                        lead ? "bg-white" : "bg-brand",
-                      )}
-                    />
-                    {sub.name}
+                    + {pillar.subServices.length - MAX_LISTED} more
                   </span>
-                ))}
-              </span>
-              {pillar.subServices.length > MAX_LISTED ? (
+                ) : null}
                 <span
                   className={cn(
-                    "relative z-10 border-t py-2 text-sm",
-                    lead
-                      ? "border-white/25 text-white/75"
-                      : "border-border text-muted-foreground",
+                    "mt-6 inline-flex items-center gap-2 font-medium",
+                    lead ? "text-white" : "text-foreground",
                   )}
                 >
-                  + {pillar.subServices.length - MAX_LISTED} more
+                  {home.cta}
+                  <ArrowRightIcon aria-hidden="true" className="size-4" />
                 </span>
-              ) : null}
-              <span
-                className={cn(
-                  "relative z-10 mt-6 inline-flex items-center gap-2 font-medium",
-                  lead ? "text-white" : "text-foreground",
-                )}
-              >
-                {home.cta}
-                <ArrowRightIcon aria-hidden="true" className="size-4" />
               </span>
             </Link>
           </li>

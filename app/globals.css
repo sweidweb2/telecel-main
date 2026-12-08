@@ -1078,14 +1078,6 @@ body:has(.home-hero, .night-hero) .site-header .site-logo-rev {
 
 /* ——— Scroll-driven depth (CSS scroll timelines; static where unsupported
    or when reduced motion is requested) ——— */
-.rail-fill {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 2px;
-  background: var(--brand-on-night);
-  transform-origin: left;
-}
 .pillar-deck {
   perspective: 1400px;
 }
@@ -1114,11 +1106,6 @@ body:has(.home-hero, .night-hero) .site-header .site-logo-rev {
       animation-timeline: view();
       animation-range: entry 20% cover 50%;
     }
-    .rail-fill {
-      animation: rail-fill linear both;
-      animation-timeline: view();
-      animation-range: entry 70% cover 55%;
-    }
   }
 }
 @keyframes hero-exit {
@@ -1144,9 +1131,91 @@ body:has(.home-hero, .night-hero) .site-header .site-logo-rev {
     transform: translateY(24px) rotateX(14deg);
   }
 }
-@keyframes rail-fill {
+
+/* ——— Use Cases hub: Bauhaus shapes ——— */
+.bauhaus-col .bauhaus-art {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bauhaus-col:hover .bauhaus-art,
+  .bauhaus-col:focus-within .bauhaus-art {
+    transform: rotate(-8deg) scale(1.04);
+  }
+}
+
+/* ——— Services hub CTA: Pulse rings ——— */
+@keyframes pulse-rings {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+}
+.pulse-rings-ring {
+  transform: translate(-50%, -50%) scale(0.45);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-rings-ring {
+    animation: pulse-rings 4.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+}
+
+/* ——— Platform How We Work: Process D cable line ——— */
+@keyframes cable-line-spark {
   from {
-    transform: scaleX(0);
+    stroke-dashoffset: 2400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cable-line-ping {
+  0% {
+    r: 30;
+    opacity: 0.7;
+  }
+  100% {
+    r: 60;
+    opacity: 0;
+  }
+}
+@keyframes cable-line-spark-vert {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+@media (min-width: 1024px) {
+  .cable-line-step {
+    left: var(--cable-left);
+    top: var(--cable-top);
+    bottom: var(--cable-bottom);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cable-line-spark {
+    animation: cable-line-spark 5s linear infinite;
+  }
+  .cable-line-ping {
+    animation: cable-line-ping 2s ease-out infinite;
+  }
+  .cable-line-spark-vert {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--ink) 40%,
+      var(--ink) 60%,
+      transparent 100%
+    );
+    background-size: 100% 40%;
+    background-repeat: no-repeat;
+    animation: cable-line-spark-vert 2.4s linear infinite;
   }
 }
 
@@ -1239,4 +1308,17 @@ html[data-globe-flight] .one-rel-run {
   animation: none;
   stroke-dasharray: 100;
   stroke-dashoffset: calc(100 - var(--globe-draw, 0) * 100);
+}
+
+/* Home capability tabs: each panel rises in when its tab opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .cap-panel {
+    animation: cap-panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes cap-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }

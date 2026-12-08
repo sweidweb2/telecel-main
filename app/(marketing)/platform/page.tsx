@@ -3,15 +3,16 @@ import { ArrowRightIcon } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
+import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import { PlatformLayersInteractive } from "@/components/marketing/platform-layers-interactive";
-import { TalkToSalesSection } from "@/components/marketing/talk-to-sales-section";
+import { SignalRidgelinesCta } from "@/components/marketing/signal-ridgelines-cta";
 import {
   SERVICE_PILLAR_PAGES,
   marketingChildPath,
 } from "@/constants/marketing-pages";
 import { PLATFORM_BLUEPRINT } from "@/constants/page-blueprints";
 import { ROUTES } from "@/constants/routes";
-import { HOME, PILLAR_ORDER, PLATFORM } from "@/constants/text-pack";
+import { PILLAR_ORDER, PLATFORM } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(PLATFORM_BLUEPRINT);
 
@@ -26,10 +27,10 @@ export default function Page() {
     <main>
       <section
         aria-labelledby={TITLE_ID}
-        className="night-hero on-night bg-[var(--night)] text-white"
+        className="border-b bg-background text-ink"
       >
         <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
+          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
             {PLATFORM.title}
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -39,7 +40,7 @@ export default function Page() {
             >
               {PLATFORM.headline}
             </h1>
-            <p className="max-w-[52ch] leading-7 text-white/70 lg:col-span-5">
+            <p className="max-w-[52ch] leading-7 text-muted-foreground lg:col-span-5">
               {PLATFORM.body}
             </p>
           </div>
@@ -66,7 +67,7 @@ export default function Page() {
                 <li key={slug} className="border-b">
                   <Link
                     href={marketingChildPath(ROUTES.services, slug)}
-                    className="group relative grid gap-2 overflow-hidden py-6 focus-visible:-outline-offset-4 focus-visible:outline-white sm:grid-cols-12 sm:items-center sm:gap-6"
+                    className="group relative grid gap-2 overflow-hidden py-6 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:grid-cols-12 sm:items-center sm:gap-6"
                   >
                     <span
                       aria-hidden="true"
@@ -90,50 +91,9 @@ export default function Page() {
         </Container>
       </section>
 
-      <section
-        id="how-we-work"
-        aria-labelledby="platform-how"
-        className="on-night scroll-mt-28 bg-[var(--night)] text-white"
-      >
-        <Container className="py-16 lg:py-24">
-          <p className="text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
-            How We Work
-          </p>
-          <h2
-            id="platform-how"
-            className="mt-6 max-w-[16ch] font-heading text-4xl leading-[1.05] font-medium tracking-tight sm:text-6xl"
-          >
-            {HOME.delivery.title}
-          </h2>
-          <ol className="relative mt-14 grid gap-y-10 border-l border-white/20 pl-7 xl:mt-20 xl:grid-cols-5 xl:gap-x-6 xl:border-l-0 xl:pl-0 xl:before:absolute xl:before:inset-x-0 xl:before:top-0 xl:before:h-0.5 xl:before:bg-white/20">
-            <span aria-hidden="true" className="rail-fill hidden xl:block" />
-            {HOME.delivery.steps.map((step, index) => (
-              <li
-                key={step.key}
-                id={step.key}
-                className="relative scroll-mt-28 xl:pt-7"
-              >
-                <span
-                  aria-hidden="true"
-                  className={
-                    index === 0
-                      ? "absolute top-1.5 -left-[33px] size-2.5 rounded-full bg-[var(--brand-on-night)] xl:-top-[5px] xl:left-0 xl:size-3"
-                      : "absolute top-1.5 -left-[33px] size-2.5 rounded-full bg-white xl:-top-[5px] xl:left-0 xl:size-3"
-                  }
-                />
-                <h3 className="font-heading text-2xl font-medium tracking-tight xl:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-[32ch] leading-7 text-white/75">
-                  {step.copy}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <CableLineProcess />
 
-      <TalkToSalesSection />
+      <SignalRidgelinesCta />
     </main>
   );
 }

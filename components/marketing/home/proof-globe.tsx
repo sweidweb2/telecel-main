@@ -1,0 +1,80 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+/**
+ * Light dotted globe for the homepage proof section: the same vendored
+ * "dotted-globe" effect as the hero (public/fx), drawn as ink dots on white
+ * with red routes. calmY < 0.5 puts the text above, so the globe rises
+ * from the bottom edge and is cut by it. The effect pauses itself offscreen and holds a still
+ * frame under reduced motion. Decorative.
+ */
+
+type FxController = { destroy(): void };
+type FxModule = {
+  default: {
+    mount(
+      el: HTMLElement,
+      id: string,
+      opts: { palette: Record<string, string>; params: Record<string, number> },
+    ): Promise<FxController>;
+  };
+};
+
+// Runtime URL import, kept out of the bundler's module graph on purpose.
+const importFx = new Function("u", "return import(u)") as (
+  url: string,
+) => Promise<FxModule>;
+
+export function ProofGlobe({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let gone = false;
+    let ctrl: FxController | null = null;
+    importFx("/fx/fx.js")
+      .then((fx) => {
+        if (gone) return Promise.reject(new Error("unmounted"));
+        return fx.default.mount(el, "dotted-globe", {
+          palette: { bg: "#ffffff", ink: "#171717", accent: "#e32526" },
+          params: {
+            size: 1.1,
+            speed: 2,
+            spacing: 6.5,
+            dot: 1.9,
+            sea: 0.16,
+            back: 0.12,
+            arcs: 4,
+            glow: 0.4,
+            tilt: 14,
+            calm: 0,
+            calmX: 0.5,
+            calmY: 0.15,
+          },
+        });
+      })
+      .then((c) => {
+        if (gone) return c.destroy();
+        ctrl = c;
+      })
+      .catch(() => {
+        /* no globe: the white ground stands on its own */
+      });
+    return () => {
+      gone = true;
+      ctrl?.destroy();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn("pointer-events-none", className)}
+    />
+  );
+}

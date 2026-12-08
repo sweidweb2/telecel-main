@@ -1,7 +1,7 @@
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { PillarCards } from "@/components/marketing/pillar-cards";
-import { TalkToSalesSection } from "@/components/marketing/talk-to-sales-section";
+import { PulseRingsCta } from "@/components/marketing/pulse-rings-cta";
 import { SERVICES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
 
 export const metadata = marketingPageMetadata(SERVICES_HUB_BLUEPRINT);
@@ -36,7 +36,7 @@ export default function Page() {
           <PillarCards />
         </Container>
       </section>
-      <TalkToSalesSection />
+      <PulseRingsCta />
     </main>
   );
 }

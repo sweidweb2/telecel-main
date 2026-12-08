@@ -3,8 +3,8 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Isometric art for each service pillar card. Decorative; card copy carries
- * meaning. Assets live in /public/illustrations/pillars.
+ * Isometric application illustrations for each service pillar card.
+ * Decorative; card copy carries meaning. Assets in /public/illustrations/pillars.
  */
 
 type Slug =

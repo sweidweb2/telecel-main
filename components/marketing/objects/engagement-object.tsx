@@ -81,11 +81,11 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
  * Tailwind utilities, so sizing never depends on class generation.
  */
 const STYLES = `
-.eng-root { position: relative; width: 100%; background: var(--night); color: #fff; }
+.eng-root { position: relative; width: 100%; background: transparent; color: var(--ink); }
 .eng-root *, .eng-root *::before, .eng-root *::after { box-sizing: border-box; }
 .eng-mono { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.14em; }
-.eng-dim { color: rgb(255 255 255 / 0.55); }
-.eng-faint { color: rgb(255 255 255 / 0.4); }
+.eng-dim { color: var(--muted-foreground); }
+.eng-faint { color: color-mix(in oklab, var(--ink) 40%, transparent); }
 
 .eng-desk { display: none; }
 .eng-phone { display: block; }
@@ -97,12 +97,12 @@ const STYLES = `
 .eng-head { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.75rem; }
 
 /* ---- Horizontal strip ---- */
-.eng-strip { display: flex; border: 1px solid rgb(255 255 255 / 0.15); border-radius: 6px; background: rgb(255 255 255 / 0.025); }
+.eng-strip { display: flex; border: 1px solid var(--hairline); border-radius: 6px; background: var(--background); }
 .eng-cell { position: relative; flex: 1 1 0; min-width: 0; }
-.eng-perf { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; border-left: 1px dashed rgb(255 255 255 / 0.25); pointer-events: none; }
+.eng-perf { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; border-left: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent); pointer-events: none; }
 .eng-perf::before, .eng-perf::after {
   content: ""; position: absolute; left: 0; width: 18px; height: 18px; border-radius: 9999px;
-  background: var(--night); border: 1px solid rgb(255 255 255 / 0.15); transform: translateX(-50%);
+  background: var(--surface); border: 1px solid var(--hairline); transform: translateX(-50%);
 }
 .eng-perf::before { top: -10px; }
 .eng-perf::after { bottom: -10px; }
@@ -111,7 +111,7 @@ const STYLES = `
   display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit;
   font: inherit; text-align: left; cursor: pointer; perspective: 1200px;
 }
-.eng-card:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.eng-card:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 
 .eng-flip { position: relative; height: 25rem; transform-style: preserve-3d; transition: transform 600ms ${EASE}; }
 .eng-flip[data-flipped="true"] { transform: rotateY(180deg); }
@@ -124,35 +124,35 @@ const STYLES = `
 }
 @media (min-width: 1024px) { .eng-face { padding: 1.5rem 1.5rem 1.25rem; } }
 .eng-front { transition: background-color 300ms ${EASE}; }
-.eng-front[data-active="true"] { background: rgb(255 255 255 / 0.06); }
-.eng-card:hover .eng-front[data-active="false"] { background: rgb(255 255 255 / 0.03); }
-.eng-back { transform: rotateY(180deg); background: #141416; }
+.eng-front[data-active="true"] { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.eng-card:hover .eng-front[data-active="false"] { background: color-mix(in oklab, var(--ink) 2.5%, transparent); }
+.eng-back { transform: rotateY(180deg); background: var(--surface); }
 
 .eng-static { display: flex; flex-direction: column; }
 .eng-static .eng-face { position: static; }
-.eng-static .eng-back { transform: none; border-top: 1px dashed rgb(255 255 255 / 0.25); background: transparent; }
+.eng-static .eng-back { transform: none; border-top: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent); background: transparent; }
 
 .eng-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .eng-num {
   display: block; margin-top: 1.75rem; font-family: var(--font-heading); font-weight: 400;
-  font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: 0.9; letter-spacing: -0.02em; color: rgb(255 255 255 / 0.22);
+  font-size: clamp(3rem, 6.4vw, 6.5rem); line-height: 0.9; letter-spacing: -0.02em; color: color-mix(in oklab, var(--ink) 22%, transparent);
   transition: color 300ms ${EASE};
 }
-.eng-front[data-active="true"] .eng-num { color: #fff; }
+.eng-front[data-active="true"] .eng-num { color: var(--ink); }
 .eng-name {
   display: block; margin-top: 1rem; font-family: var(--font-heading); font-weight: 500;
   font-size: clamp(1.0625rem, 1.75vw, 1.625rem); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere;
 }
 .eng-slot { display: flex; align-items: center; min-height: 2.5rem; margin-top: 1rem; }
 .eng-stamp {
-  display: inline-block; padding: 0.25rem 0.5rem; border: 2px solid var(--brand); color: var(--brand-on-night);
+  display: inline-block; padding: 0.25rem 0.5rem; border: 2px solid var(--brand); color: var(--brand);
   white-space: nowrap; transform-origin: left center;
   transition: opacity 260ms ${EASE}, transform 360ms ${EASE};
 }
 .eng-stamp[data-on="true"] { opacity: 1; transform: rotate(-6deg) scale(1); }
 .eng-stamp[data-on="false"] { opacity: 0; transform: rotate(-6deg) scale(1.35); }
 
-.eng-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.eng-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--hairline); }
 .eng-static .eng-foot { margin-top: 1.5rem; }
 .eng-owner { display: block; margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.3; }
 .eng-hint { display: flex; align-items: center; gap: 0.375rem; margin-top: 0.875rem; }
@@ -166,25 +166,25 @@ const STYLES = `
 }
 
 /* ---- Panel below the strip ---- */
-.eng-panel { display: grid; gap: 1.75rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.eng-panel { display: grid; gap: 1.75rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--hairline); }
 @media (min-width: 1024px) { .eng-panel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; margin-top: 2.5rem; } }
 .eng-ptitle { margin: 0.75rem 0 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
-.eng-pbody { margin: 1rem 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.75; color: rgb(255 255 255 / 0.75); }
+.eng-pbody { margin: 1rem 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.75; color: var(--muted-foreground); }
 .eng-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; row-gap: 0.75rem; margin: 0; }
 .eng-dl dt { padding-top: 0.2rem; }
 .eng-dl dd { margin: 0; font-size: 1rem; line-height: 1.4; }
-.eng-caption { margin: 1.5rem 0 0; min-height: 3rem; color: rgb(255 255 255 / 0.6); }
-.eng-keys { margin: 0.5rem 0 0; font-size: 0.75rem; color: rgb(255 255 255 / 0.45); }
+.eng-caption { margin: 1.5rem 0 0; min-height: 3rem; color: var(--muted-foreground); }
+.eng-keys { margin: 0.5rem 0 0; font-size: 0.75rem; color: color-mix(in oklab, var(--ink) 45%, transparent); }
 @media (max-width: 639px) { .eng-keys { display: none; } }
 
 /* ---- Phone: vertical ticket stub ---- */
 .eng-ticks { display: block; width: 100%; height: auto; margin-bottom: 1.25rem; }
-.eng-stub { margin: 0; padding: 0; list-style: none; border: 1px solid rgb(255 255 255 / 0.15); border-radius: 6px; background: rgb(255 255 255 / 0.025); }
+.eng-stub { margin: 0; padding: 0; list-style: none; border: 1px solid var(--hairline); border-radius: 6px; background: var(--background); }
 .eng-li { position: relative; }
-.eng-perf-h { position: absolute; left: 0; right: 0; top: 0; z-index: 2; border-top: 1px dashed rgb(255 255 255 / 0.25); pointer-events: none; }
+.eng-perf-h { position: absolute; left: 0; right: 0; top: 0; z-index: 2; border-top: 1px dashed color-mix(in oklab, var(--ink) 22%, transparent); pointer-events: none; }
 .eng-perf-h::before, .eng-perf-h::after {
   content: ""; position: absolute; top: 0; width: 16px; height: 16px; border-radius: 9999px;
-  background: var(--night); border: 1px solid rgb(255 255 255 / 0.15); transform: translateY(-50%);
+  background: var(--surface); border: 1px solid var(--hairline); transform: translateY(-50%);
 }
 .eng-perf-h::before { left: -9px; }
 .eng-perf-h::after { right: -9px; }
@@ -195,15 +195,15 @@ const STYLES = `
   position: absolute; inset: 0; display: flex; align-items: center; gap: 0.875rem; padding: 0.875rem 1rem;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.eng-sface.eng-front[data-active="true"] { background: rgb(255 255 255 / 0.06); }
-.eng-sback { transform: rotateX(180deg); background: #141416; }
+.eng-sface.eng-front[data-active="true"] { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+.eng-sback { transform: rotateX(180deg); background: var(--surface); }
 .eng-sstatic .eng-sface { position: static; }
-.eng-sstatic .eng-sback { transform: none; background: transparent; border-top: 1px dashed rgb(255 255 255 / 0.15); padding-left: 4.625rem; }
-.eng-snum { width: 2.75rem; flex-shrink: 0; font-family: var(--font-heading); font-size: 2rem; line-height: 1; color: rgb(255 255 255 / 0.3); }
-.eng-sface.eng-front[data-active="true"] .eng-snum { color: #fff; }
+.eng-sstatic .eng-sback { transform: none; background: transparent; border-top: 1px dashed color-mix(in oklab, var(--ink) 18%, transparent); padding-left: 4.625rem; }
+.eng-snum { width: 2.75rem; flex-shrink: 0; font-family: var(--font-heading); font-size: 2rem; line-height: 1; color: color-mix(in oklab, var(--ink) 30%, transparent); }
+.eng-sface.eng-front[data-active="true"] .eng-snum { color: var(--ink); }
 .eng-stext { flex: 1 1 auto; min-width: 0; }
 .eng-sname { display: block; margin-top: 0.25rem; font-family: var(--font-heading); font-weight: 500; font-size: 1.125rem; line-height: 1.2; }
-.eng-sowner { display: block; margin-top: 0.125rem; font-size: 0.875rem; color: rgb(255 255 255 / 0.65); }
+.eng-sowner { display: block; margin-top: 0.125rem; font-size: 0.875rem; color: var(--muted-foreground); }
 .eng-sdoc { display: block; margin-top: 0.25rem; font-size: 1rem; line-height: 1.3; }
 .eng-sglyph { width: 2.5rem; height: auto; flex-shrink: 0; }
 .eng-sstamp { flex-shrink: 0; }
@@ -278,14 +278,14 @@ function DocGlyph({
     <svg aria-hidden viewBox="0 0 96 120" className={className}>
       <path
         d="M6 4h62l22 22v90H6z"
-        fill="rgb(255 255 255 / 0.04)"
-        stroke="rgb(255 255 255 / 0.45)"
+        fill="color-mix(in oklab, var(--ink) 3%, transparent)"
+        stroke="color-mix(in oklab, var(--ink) 40%, transparent)"
         strokeWidth={1.25}
       />
       <path
         d="M68 4v22h22"
         fill="none"
-        stroke="rgb(255 255 255 / 0.45)"
+        stroke="color-mix(in oklab, var(--ink) 40%, transparent)"
         strokeWidth={1.25}
       />
       <rect x={14} y={14} width={30} height={4} fill="var(--brand)" />
@@ -294,7 +294,7 @@ function DocGlyph({
           <text
             x={14}
             y={42 + i * 22}
-            fill="rgb(255 255 255 / 0.55)"
+            fill="var(--muted-foreground)"
             fontFamily="var(--font-mono)"
             fontSize={7}
             letterSpacing="0.14em"
@@ -306,7 +306,7 @@ function DocGlyph({
             x2={82}
             y1={48 + i * 22}
             y2={48 + i * 22}
-            stroke="rgb(255 255 255 / 0.18)"
+            stroke="color-mix(in oklab, var(--ink) 18%, transparent)"
             strokeDasharray="2 3"
           />
         </g>
@@ -514,7 +514,7 @@ export function EngagementObject({ className }: EngagementObjectProps) {
             x2={304}
             y1={14}
             y2={14}
-            stroke="rgb(255 255 255 / 0.25)"
+            stroke="color-mix(in oklab, var(--ink) 22%, transparent)"
             strokeDasharray="3 4"
           />
           {STAGES.map((stage, index) => {
@@ -527,14 +527,18 @@ export function EngagementObject({ className }: EngagementObjectProps) {
                   y={7}
                   width={14}
                   height={14}
-                  fill={isActive ? "var(--brand)" : "var(--night)"}
-                  stroke={isActive ? "var(--brand)" : "rgb(255 255 255 / 0.45)"}
+                  fill={isActive ? "var(--brand)" : "var(--background)"}
+                  stroke={
+                    isActive
+                      ? "var(--brand)"
+                      : "color-mix(in oklab, var(--ink) 40%, transparent)"
+                  }
                 />
                 <text
                   x={cx}
                   y={36}
                   textAnchor="middle"
-                  fill="rgb(255 255 255 / 0.5)"
+                  fill="var(--muted-foreground)"
                   fontFamily="var(--font-mono)"
                   fontSize={9}
                   letterSpacing="0.14em"
