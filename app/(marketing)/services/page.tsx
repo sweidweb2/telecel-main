@@ -1,12 +1,10 @@
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
-import { PillarCards } from "@/components/marketing/pillar-cards";
-import { PulseRingsCta } from "@/components/marketing/pulse-rings-cta";
 import { SERVICES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
 
 export const metadata = marketingPageMetadata(SERVICES_HUB_BLUEPRINT);
 
-/** Services hub: the five approved pillars, each opening its landing page. */
+/** Services hub: hero only for now; sections are being redesigned. */
 export default function Page() {
   return (
     <main>
@@ -31,12 +29,6 @@ export default function Page() {
           </div>
         </Container>
       </section>
-      <section aria-label="Service pillars" className="border-b">
-        <Container className="py-16 lg:py-24">
-          <PillarCards />
-        </Container>
-      </section>
-      <PulseRingsCta />
     </main>
   );
 }
