@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
+import { WhatsNextSection } from "@/components/marketing/whats-next-section";
 import { SERVICES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
 
 export const metadata = marketingPageMetadata(SERVICES_HUB_BLUEPRINT);
@@ -29,6 +30,9 @@ export default function Page() {
           </div>
         </Container>
       </section>
+
+      {/* Keep last: closing band right before the footer. */}
+      <WhatsNextSection />
     </main>
   );
 }
