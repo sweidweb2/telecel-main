@@ -1,11 +1,13 @@
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
+import { ServicesCarousel } from "@/components/marketing/services-carousel";
 import { WhatsNextSection } from "@/components/marketing/whats-next-section";
 import { SERVICES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
+import { HOME } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(SERVICES_HUB_BLUEPRINT);
 
-/** Services hub: hero only for now; sections are being redesigned. */
+/** Services hub: hero, then the five pillars as a carousel. */
 export default function Page() {
   return (
     <main>
@@ -29,6 +31,22 @@ export default function Page() {
             </p>
           </div>
         </Container>
+      </section>
+
+      {/* 2 · The five service pillars as an endless horizontal carousel. */}
+      <section
+        aria-labelledby="services-pillars"
+        className="overflow-x-clip border-b bg-background"
+      >
+        <Container className="pt-16 lg:pt-24">
+          <h2
+            id="services-pillars"
+            className="max-w-[20ch] font-heading text-4xl leading-[1.02] font-semibold tracking-[-0.03em] sm:text-5xl"
+          >
+            {HOME.pillars.title}
+          </h2>
+        </Container>
+        <ServicesCarousel className="mt-10 pb-16 lg:mt-14 lg:pb-24" />
       </section>
 
       {/* Keep last: closing band right before the footer. */}
