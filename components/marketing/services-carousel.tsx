@@ -4,12 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  PauseIcon,
-  PlayIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import {
   SERVICE_PILLAR_PAGES,
@@ -25,7 +20,7 @@ import { cn } from "@/lib/utils";
  * (photo on one side, approved copy on the other) in an endless carousel.
  * The active card sits centred with its neighbours peeking either side;
  * arrows move one card, and it advances by itself every 5 seconds unless
- * hovered, focused, paused, hidden or under reduced motion.
+ * hovered, focused, hidden or under reduced motion.
  *
  * Endless loop: two clones of each end sit either side of the real cards.
  * Moving onto a clone animates normally, then the track jumps (without a
@@ -112,7 +107,6 @@ export function ServicesCarousel({ className }: { className?: string }) {
   /** Index into the real slides; may sit one step past either end mid-move. */
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -176,7 +170,7 @@ export function ServicesCarousel({ className }: { className?: string }) {
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
 
-  const autoplay = !paused && !hovered && !focused && !hidden && !reduced;
+  const autoplay = !hovered && !focused && !hidden && !reduced;
   useEffect(() => {
     if (!autoplay) return;
     const id = window.setInterval(() => go(1), INTERVAL_MS);
@@ -328,36 +322,17 @@ export function ServicesCarousel({ className }: { className?: string }) {
         </button>
       </div>
 
-      {/* Position dots and the autoplay pause. */}
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" aria-hidden="true">
-          {SLIDES.map((slide, i) => (
-            <span
-              key={slide.slug}
-              className={cn(
-                "h-1.5 rounded-full transition-[width,background-color] duration-500",
-                i === active ? "w-8 bg-brand" : "w-1.5 bg-ink/20",
-              )}
-            />
-          ))}
-        </div>
-        {reduced ? null : (
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Play carousel" : "Pause carousel"}
+      {/* Position dots. */}
+      <div className="mt-8 flex items-center gap-2" aria-hidden="true">
+        {SLIDES.map((slide, i) => (
+          <span
+            key={slide.slug}
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full text-ink/70 transition-colors hover:text-ink",
-              FOCUS_RING,
+              "h-1.5 rounded-full transition-[width,background-color] duration-500",
+              i === active ? "w-8 bg-brand" : "w-1.5 bg-ink/20",
             )}
-          >
-            {paused ? (
-              <PlayIcon aria-hidden="true" className="size-4" />
-            ) : (
-              <PauseIcon aria-hidden="true" className="size-4" />
-            )}
-          </button>
-        )}
+          />
+        ))}
       </div>
     </div>
   );

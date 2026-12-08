@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { ServicesCarousel } from "@/components/marketing/services-carousel";
+import { ServicesConnected } from "@/components/marketing/services/services-connected";
 import { ServicesDeliver } from "@/components/marketing/services/services-deliver";
 import { ServicesHero } from "@/components/marketing/services/services-hero";
 import { WhatsNextSection } from "@/components/marketing/whats-next-section";
@@ -23,10 +24,14 @@ export default function Page() {
         </div>
       </div>
 
-      {/* 5 · The five service pillars as an endless horizontal carousel. */}
+      {/* 5 · Photo + red offer card, then the pillars as tiles. */}
+      <ServicesConnected />
+
+      {/* 6 · The five service pillars as an endless horizontal carousel,
+          on the same grey as the editorial frame above. */}
       <section
         aria-labelledby="services-pillars"
-        className="overflow-x-clip border-b bg-background"
+        className="overflow-x-clip border-b bg-ink/[0.07]"
       >
         <Container className="pt-16 lg:pt-24">
           <h2

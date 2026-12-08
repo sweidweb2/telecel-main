@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { BauhausShape } from "@/components/marketing/bauhaus-shapes";
@@ -8,6 +9,8 @@ type BauhausUseCasesProps = {
   eyebrow: string;
   title: string;
   items: readonly { href: string; title: string; summary?: string }[];
+  /** Extra sections between the use-case grid and the closing CTA. */
+  children?: ReactNode;
 };
 
 /**
@@ -18,6 +21,7 @@ export function BauhausUseCases({
   eyebrow,
   title,
   items,
+  children,
 }: BauhausUseCasesProps) {
   return (
     <main>
@@ -91,6 +95,8 @@ export function BauhausUseCases({
           </ul>
         </div>
       </section>
+
+      {children}
 
       <CtaSection />
     </main>
