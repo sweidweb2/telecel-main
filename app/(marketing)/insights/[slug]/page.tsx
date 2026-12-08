@@ -1,10 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { BLOG_LABELS } from "@/components/marketing/blog-labels";
-import {
-  InsightDetailPage,
-  insightDetailLabelsFor,
-} from "@/components/marketing/insight-detail-page";
+import { InsightArticle } from "@/components/marketing/insights/insight-article";
 import { insightPath } from "@/constants/routes";
 import {
   getInsightBySlug,
@@ -53,10 +50,6 @@ export default async function InsightDetailRoute({
   if (!article) notFound();
 
   return (
-    <InsightDetailPage
-      article={article}
-      related={related}
-      labels={insightDetailLabelsFor(BLOG_LABELS)}
-    />
+    <InsightArticle article={article} related={related} labels={BLOG_LABELS} />
   );
 }

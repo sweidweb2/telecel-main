@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
+import { BLOG_LABELS } from "@/components/marketing/blog-labels";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { CapabilityTabs } from "@/components/marketing/home/capability-tabs";
 import { DeliveryRail } from "@/components/marketing/home/delivery-rail";
@@ -18,6 +19,7 @@ import { HeroGlobe } from "@/components/marketing/home/hero-globe";
 import { OneRelationship } from "@/components/marketing/home/one-relationship";
 import { ProofGlobe } from "@/components/marketing/home/proof-globe";
 import { Switchboard } from "@/components/marketing/home/switchboard";
+import { InsightCard } from "@/components/marketing/insights/insight-card";
 import { PillarCards } from "@/components/marketing/pillar-cards";
 import { approvedClaims } from "@/constants/evidence";
 import { HERO_FILM_ENABLED } from "@/constants/hero-film";
@@ -26,11 +28,12 @@ import { ROUTES } from "@/constants/routes";
 import type { HomeContent } from "@/constants/page-content";
 import { HOME, PLATFORM } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
+import type { ArticleListItem } from "@/types/article";
 
 /**
  * Homepage, in the approved text pack order: hero, customer challenge, five
- * service pillars, outcomes, buyer pathways, delivery model, Why Telecel
- * Global, proof, final CTA and inquiry form. Every string comes from
+ * service pillars, outcomes, buyer pathways, delivery model, latest
+ * insights, proof, final CTA and inquiry form. Every string comes from
  * constants/text-pack.ts.
  */
 
@@ -71,7 +74,14 @@ const H2 =
   "font-heading text-4xl leading-[1.02] font-semibold tracking-[-0.03em] sm:text-6xl";
 
 /** `home` is the approved text with any CMS changes (data/page-content). */
-export function HomePage({ home = HOME }: { home?: HomeContent }) {
+export function HomePage({
+  home = HOME,
+  insights = [],
+}: {
+  home?: HomeContent;
+  /** Newest published insights for the insights section. */
+  insights?: ArticleListItem[];
+}) {
   const HERO_WORDS = home.hero.headline.split(" ");
   const claims = approvedClaims();
   /** Proof headline with its last two words in red. */
@@ -304,42 +314,40 @@ export function HomePage({ home = HOME }: { home?: HomeContent }) {
         </Container>
       </section>
 
-      {/* 7 · Why Telecel Global: light field, five open columns. */}
-      <section
-        aria-labelledby="home-why"
-        className="border-b bg-surface text-foreground"
-      >
-        <Container className="py-16 lg:py-20">
-          <div className="flex items-end justify-between gap-6">
-            <h2 id="home-why" className={H2}>
-              {home.why.title}
-            </h2>
-            <Link
-              href={ROUTES.whyTelecelGlobal}
-              aria-label={home.why.title}
-              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              <ArrowRightIcon aria-hidden="true" className="size-5" />
-            </Link>
-          </div>
-          <ul className="mt-12 grid border-t border-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
-            {home.why.items.map((item, i) => (
-              <li
-                key={item.title}
-                className="scroll-rise border-b border-hairline py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
-                style={vars({ "--i": i })}
+      {/* 7 · Latest insights: the three newest articles; hidden when the
+          CMS has none (or is unreachable). */}
+      {insights.length > 0 ? (
+        <section
+          aria-labelledby="home-insights"
+          className="border-b bg-surface text-foreground"
+        >
+          <Container className="py-16 lg:py-20">
+            <div className="flex items-end justify-between gap-6">
+              <h2 id="home-insights" className={H2}>
+                {BLOG_LABELS.latestInsights}
+              </h2>
+              <Link
+                href={ROUTES.insights}
+                aria-label={BLOG_LABELS.allInsights}
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
-                <h3 className="font-heading text-xl leading-tight font-semibold tracking-[-0.01em] lg:text-[1.375rem]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 leading-7 text-muted-foreground">
-                  {item.copy}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+                <ArrowRightIcon aria-hidden="true" className="size-5" />
+              </Link>
+            </div>
+            <ul className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+              {insights.map((article, i) => (
+                <li
+                  key={article.id}
+                  className="scroll-rise"
+                  style={vars({ "--i": i })}
+                >
+                  <InsightCard article={article} />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
 
       {/* 8 · Proof and differentiation: a light dotted globe rising behind
           the statement, the approved proof labels as floating cards.

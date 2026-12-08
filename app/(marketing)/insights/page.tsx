@@ -1,7 +1,5 @@
-import { Suspense } from "react";
-
 import { BLOG_LABELS } from "@/components/marketing/blog-labels";
-import { BlogSection } from "@/components/marketing/blog-section";
+import { InsightsListing } from "@/components/marketing/insights/insights-listing";
 import { ROUTES } from "@/constants/routes";
 import { getAllInsights, getFeaturedInsight } from "@/data/insights";
 import { buildMarketingMetadata } from "@/lib/seo/marketing-metadata";
@@ -12,7 +10,7 @@ export const revalidate = 300;
 export const metadata = buildMarketingMetadata({
   path: ROUTES.insights,
   title: "Insights",
-  description: "News from Telecel Global.",
+  description: BLOG_LABELS.description,
 });
 
 export default async function InsightsPage() {
@@ -24,12 +22,10 @@ export default async function InsightsPage() {
   ]);
 
   return (
-    <Suspense fallback={null}>
-      <BlogSection
-        labels={BLOG_LABELS}
-        articles={articles}
-        featured={featured}
-      />
-    </Suspense>
+    <InsightsListing
+      labels={BLOG_LABELS}
+      articles={articles}
+      featured={featured}
+    />
   );
 }

@@ -35,8 +35,9 @@ export type ContentModule = {
   fields: ContentField[];
 };
 
-/** Sections not edited here: SEO stays with page metadata. */
-const SKIP_SECTIONS = new Set(["seo"]);
+/** Sections not edited here: SEO stays with page metadata; the homepage
+ * no longer shows "Why Telecel Global" (insights cards took its place). */
+const SKIP_SECTIONS = new Set(["seo", "why"]);
 /** Approved strings the homepage does not render from this content
  * (the closing form has its own buttons and confirmation). */
 const SKIP_PATHS = new Set([

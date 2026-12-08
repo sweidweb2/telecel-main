@@ -21,6 +21,7 @@
     "brand:pack": "node scripts/brand-from-pack.mjs",
     "db:migrate:remote": "supabase db push",
     "db:types": "supabase gen types typescript --linked > types/database.ts",
+    "db:seed:insights": "node --env-file=.env scripts/seed-insights.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

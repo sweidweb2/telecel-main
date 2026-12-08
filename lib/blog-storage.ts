@@ -1,6 +1,7 @@
 import "server-only";
 
-export const COVER_BUCKET = "blogs";
+/** Covers moved to their own public bucket (migration 20261208110000). */
+export const COVER_BUCKET = "insights";
 export const AUTHOR_BUCKET = "authors";
 export const COVER_MAX_BYTES = 5 * 1024 * 1024;
 export const AUTHOR_MAX_BYTES = 2 * 1024 * 1024;

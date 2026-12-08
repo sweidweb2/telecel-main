@@ -9,10 +9,11 @@ import {
 import { HOME } from "@/constants/text-pack";
 
 describe("HOME_MODULES", () => {
-  it("covers every homepage section except SEO, in approved order", () => {
+  it("covers every rendered homepage section, in approved order", () => {
+    // SEO lives in page metadata; "why" is no longer on the homepage.
     expect(HOME_MODULES.map((m) => m.key)).toEqual(
       Object.keys(HOME)
-        .filter((k) => k !== "seo")
+        .filter((k) => k !== "seo" && k !== "why")
         .map((k) => `home.${k}`),
     );
   });
