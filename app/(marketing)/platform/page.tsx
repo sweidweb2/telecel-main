@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { CableLineProcess } from "@/components/marketing/cable-line-process";
+import { PlatformHero } from "@/components/marketing/platform-hero";
 import { PlatformLayersInteractive } from "@/components/marketing/platform-layers-interactive";
 import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import {
@@ -25,28 +26,14 @@ const TITLE_ID = "platform-title";
 export default function Page() {
   return (
     <main>
+      <PlatformHero titleId={TITLE_ID} />
+
       <section
-        aria-labelledby={TITLE_ID}
+        aria-label="The five platform layers"
         className="border-b bg-background text-ink"
       >
-        <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            {PLATFORM.title}
-          </p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-            <h1
-              id={TITLE_ID}
-              className="max-w-[18ch] font-heading text-[length:clamp(2.125rem,4.2vw,3.75rem)] leading-[1.03] font-medium tracking-[-0.02em] text-balance lg:col-span-7"
-            >
-              {PLATFORM.headline}
-            </h1>
-            <p className="max-w-[52ch] leading-7 text-muted-foreground lg:col-span-5">
-              {PLATFORM.body}
-            </p>
-          </div>
-          <div className="mt-8 lg:mt-0">
-            <PlatformLayersInteractive labelledBy={TITLE_ID} />
-          </div>
+        <Container className="py-12 lg:py-16">
+          <PlatformLayersInteractive labelledBy={TITLE_ID} />
         </Container>
       </section>
 
