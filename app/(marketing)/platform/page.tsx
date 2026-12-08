@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import { PlatformLayersInteractive } from "@/components/marketing/platform-layers-interactive";
-import { SignalRidgelinesCta } from "@/components/marketing/signal-ridgelines-cta";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import {
   SERVICE_PILLAR_PAGES,
   marketingChildPath,
@@ -93,7 +93,7 @@ export default function Page() {
 
       <CableLineProcess />
 
-      <SignalRidgelinesCta />
+      <DarkBandCta />
     </main>
   );
 }

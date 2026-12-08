@@ -218,17 +218,6 @@ export function CableLineProcess({
             preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
-            <defs>
-              <pattern
-                id="cable-grid"
-                width="40"
-                height="40"
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M40 0H0V40" fill="none" stroke="var(--hairline)" />
-              </pattern>
-            </defs>
-            <rect width={VIEW_W} height={VIEW_H} fill="url(#cable-grid)" />
             <path
               d={CABLE}
               transform="translate(0 14)"
