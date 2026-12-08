@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
 import { recordActivity, recordAppError } from "@/actions/observability";
 import { ACTION_GENERIC_ERROR } from "@/constants/action-messages";
@@ -12,6 +13,7 @@ import {
   MAINTENANCE_ACTION_BLOCKED,
 } from "@/data/auth";
 import { clientIp } from "@/lib/client-ip";
+import { sendInquiryEmail } from "@/lib/inquiry-email";
 import { consumeRateLimit, isRateLimited } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -163,6 +165,34 @@ export async function submitInquiry(
       intent: parsed.data.intent,
       sourcePath: parsed.data.sourcePath ?? ROUTES.contact,
     },
+  });
+
+  // Route the lead to its team after the response; a mail failure never
+  // fails the submission (the inquiry is already saved for the dashboard).
+  const inquiryId = data.id as string;
+  const lead = parsed.data;
+  after(async () => {
+    const sent = await sendInquiryEmail({
+      id: inquiryId,
+      intent: lead.intent,
+      fullName: lead.fullName,
+      company: lead.company,
+      jobRole: lead.jobRole,
+      email: lead.email,
+      countryCode: lead.countryCode,
+      areaOfInterest: lead.areaOfInterest,
+      businessNeed: lead.businessNeed,
+      preferredContactMethod: lead.preferredContactMethod,
+      sourcePath: lead.sourcePath ?? ROUTES.contact,
+    });
+    if (!sent.ok && sent.reason === "failed") {
+      await recordAppError({
+        severity: "error",
+        source: "actions.inquiries.submitInquiry.email",
+        message: "Inquiry saved but the team email failed.",
+        context: { inquiryId, detail: sent.detail ?? null },
+      });
+    }
   });
 
   revalidatePath(ROUTES.inquiries);

@@ -11,6 +11,7 @@ import {
 } from "@/constants/marketing-pages";
 import { SOLUTION_JOURNEYS } from "@/constants/journeys";
 import { ROUTES } from "@/constants/routes";
+import type { HomeContent } from "@/constants/page-content";
 import { AUDIENCE_SHORT, HOME, PILLAR_SHORT } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
@@ -55,11 +56,14 @@ function cable(box: Box, from: number, to: number) {
 export function Switchboard({
   initialBuyer,
   variant = "night",
+  items = HOME.solutions.items,
 }: {
   /** Start plugged into this buyer (solution pages). */
   initialBuyer?: (typeof BUYERS)[number]["slug"];
   /** Night for solution heroes; light for the home white section. */
   variant?: "night" | "light";
+  /** Audience copy and CTAs; defaults to the approved text. */
+  items?: HomeContent["solutions"]["items"];
 } = {}) {
   const isLight = variant === "light";
   const [buyer, setBuyer] = useState(() =>
@@ -122,7 +126,7 @@ export function Switchboard({
       {/* the panel */}
       <div
         className={cn(
-          "relative rounded-[28px] border p-4 sm:p-6 lg:col-span-8",
+          "relative rounded-[28px] border p-3 sm:p-6 lg:col-span-8",
           isLight
             ? "border-hairline bg-background"
             : "border-white/12 bg-white/[0.02]",
@@ -242,7 +246,7 @@ export function Switchboard({
                   onFocus={() => setProbe(j)}
                   onBlur={() => setProbe(null)}
                   className={cn(
-                    "flex min-h-12 items-center gap-3 rounded-2xl border px-3 py-1.5 text-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-4",
+                    "flex min-h-12 items-center gap-2 rounded-2xl border px-2.5 py-1.5 text-sm sm:gap-3 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-4",
                     isLight
                       ? cn(
                           "focus-visible:outline-ring",
@@ -268,7 +272,7 @@ export function Switchboard({
                   {/* a persistent cue that each service row is a link */}
                   <ArrowRightIcon
                     aria-hidden="true"
-                    className="ml-auto size-3 shrink-0 opacity-70"
+                    className="ml-auto hidden size-3 shrink-0 opacity-70 sm:block"
                   />
                 </Link>
               </li>
@@ -287,6 +291,13 @@ export function Switchboard({
           )}
         >
           {active.title}
+          {/* the connected services, for screen readers (approved labels) */}
+          <span className="sr-only">
+            :{" "}
+            {LINES.filter((_, j) => lit[j])
+              .map((l) => l.title)
+              .join(", ")}
+          </span>
         </p>
         <p
           className={cn(
@@ -294,7 +305,7 @@ export function Switchboard({
             isLight ? "text-muted-foreground" : "text-white/75",
           )}
         >
-          {HOME.solutions.items[active.slug].copy}
+          {items[active.slug].copy}
         </p>
         {active.slug === initialBuyer ? null : (
           <Link
@@ -306,7 +317,7 @@ export function Switchboard({
                 : "text-white focus-visible:outline-white",
             )}
           >
-            {HOME.solutions.items[active.slug].cta}
+            {items[active.slug].cta}
             <ArrowRightIcon aria-hidden="true" className="size-4" />
           </Link>
         )}

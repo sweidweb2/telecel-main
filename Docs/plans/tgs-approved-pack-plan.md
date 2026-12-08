@@ -97,6 +97,21 @@ Council review (Claude Opus, Claude Sonnet, Codex), 9 rounds, overall score per 
 - Mega menu (Services panel + compact dropdowns), full-screen night mobile menu, four-column footer, one red closing band on every inner page.
 - Mono labels and pillar codes removed; Insights, Why and Platform on the shared inner-page system.
 
+## Post-merge pass (8 Dec 2026)
+
+After merging the teammate's raster service art and hide-on-scroll header, two more council rounds:
+
+| Reviewer | R10 | R11 |
+| --- | --- | --- |
+| Claude Opus | 9.0 | 9.2 |
+| Claude Sonnet | 9.2 | 9.4 |
+| Codex | 8.8 | 9.1 |
+
+- Cloud lead card shows its art on a white disc; section backgrounds alternate again; the proof section pairs the copy with the connectivity diorama.
+- Header: menu scrim restored (no `will-change` on the header); it never hides while holding keyboard focus.
+- Switchboard fits at 390px and announces the connected services; card links are named by their titles; Cloud body text at 4.61:1.
+- Open: Turnstile keys in deployment before launch.
+
 ## Blocked claims and content register
 
 | Item | Source control | Status in build |

@@ -260,7 +260,17 @@ export function HeroGlobe({ hubSelector }: { hubSelector?: string } = {}) {
     const el = ref.current;
     if (!el) return;
     let gone = false;
-    importFx("/fx/fx.js")
+    // Load the globe once the page is idle, so its script never competes
+    // with the first paint and early taps (LCP/INP, brief §05).
+    const idle = new Promise<void>((resolve) => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(() => resolve(), { timeout: 2500 });
+      } else {
+        setTimeout(resolve, 600);
+      }
+    });
+    idle
+      .then(() => importFx("/fx/fx.js"))
       .then((fx) => {
         // a cleanup that ran while the module loaded (Strict Mode's double
         // effect) must not mount; the next effect run owns the element

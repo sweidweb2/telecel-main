@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -13,6 +14,7 @@ import { approvedClaims } from "@/constants/evidence";
 import { HERO_FILM_ENABLED } from "@/constants/hero-film";
 import { marketingChildPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
+import type { HomeContent } from "@/constants/page-content";
 import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +30,6 @@ const ON_NIGHT_LINK =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-white";
 
 /** Headline split so each word can rise in on its own beat. */
-const HERO_WORDS = HOME.hero.headline.split(" ");
 
 /** Each outcome opens its matching use-case page. */
 const OUTCOME_LINKS = [
@@ -46,7 +47,9 @@ function vars(v: Record<string, number | string>) {
 const H2 =
   "font-heading text-4xl leading-[1.02] font-semibold tracking-[-0.03em] sm:text-6xl";
 
-export function HomePage() {
+/** `home` is the approved text with any CMS changes (data/page-content). */
+export function HomePage({ home = HOME }: { home?: HomeContent }) {
+  const HERO_WORDS = home.hero.headline.split(" ");
   const claims = approvedClaims();
 
   return (
@@ -79,13 +82,13 @@ export function HomePage() {
                 contrast while they are still clickable */}
               <div className="hero-exit">
                 <p className="home-fade text-xs font-semibold tracking-[0.2em] text-white/70">
-                  {HOME.hero.eyebrow}
+                  {home.hero.eyebrow}
                 </p>
                 <h1
                   id="home-title"
                   className="mt-6 max-w-[20ch] font-heading text-[length:clamp(2.25rem,min(4.7vw,8svh),4.25rem)] leading-[1.04] font-medium tracking-[-0.025em]"
                 >
-                  <span className="sr-only">{HOME.hero.headline}</span>
+                  <span className="sr-only">{home.hero.headline}</span>
                   {HERO_WORDS.map((word, i) => (
                     <span
                       key={`${word}-${i}`}
@@ -105,10 +108,10 @@ export function HomePage() {
                   ))}
                 </h1>
                 <p className="home-fade mt-6 max-w-[48ch] text-base leading-7 text-white/80 [--d:140ms] sm:text-lg sm:leading-8">
-                  {HOME.hero.subline}
+                  {home.hero.subline}
                 </p>
                 <p className="home-fade mt-5 max-w-[52ch] text-[13px] leading-6 font-medium tracking-[0.06em] text-white/60 uppercase [--d:200ms]">
-                  {HOME.hero.serviceLine}
+                  {home.hero.serviceLine}
                 </p>
               </div>
               <div className="home-fade mt-8 flex flex-col gap-3 [--d:260ms] min-[380px]:flex-row sm:mt-10">
@@ -119,7 +122,7 @@ export function HomePage() {
                     ON_NIGHT_LINK,
                   )}
                 >
-                  {HOME.hero.primaryCta}
+                  {home.hero.primaryCta}
                   <ArrowRightIcon
                     aria-hidden="true"
                     className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
@@ -132,7 +135,7 @@ export function HomePage() {
                     ON_NIGHT_LINK,
                   )}
                 >
-                  {HOME.hero.secondaryCta}
+                  {home.hero.secondaryCta}
                 </a>
               </div>
             </div>
@@ -152,14 +155,14 @@ export function HomePage() {
                 id="home-challenge"
                 className={cn(H2, "max-w-[16ch] lg:col-span-7")}
               >
-                {HOME.challenge.headline}
+                {home.challenge.headline}
               </h2>
               <p className="max-w-[52ch] text-lg leading-8 text-muted-foreground lg:col-span-5">
-                {HOME.challenge.body}
+                {home.challenge.body}
               </p>
             </div>
             <div className="mt-14 lg:mt-20">
-              <OneRelationship />
+              <OneRelationship eyebrow={home.hero.eyebrow} />
             </div>
           </Container>
         </section>
@@ -179,9 +182,9 @@ export function HomePage() {
               "max-w-[20ch] scroll-mt-8 outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink focus-visible:outline-solid",
             )}
           >
-            {HOME.pillars.title}
+            {home.pillars.title}
           </h2>
-          <PillarCards className="mt-12" />
+          <PillarCards className="mt-12" items={home.pillars.items} />
         </Container>
       </section>
 
@@ -189,10 +192,10 @@ export function HomePage() {
       <section aria-labelledby="home-outcomes" className="border-b bg-surface">
         <Container className="py-16 lg:py-20">
           <h2 id="home-outcomes" className={cn(H2, "max-w-[18ch]")}>
-            {HOME.outcomes.title}
+            {home.outcomes.title}
           </h2>
           <ul className="mt-12 border-t border-ink lg:mt-16">
-            {HOME.outcomes.items.map((item, i) => (
+            {home.outcomes.items.map((item, i) => (
               <li
                 key={item.title}
                 className="scroll-rise border-b"
@@ -226,14 +229,14 @@ export function HomePage() {
       {/* 5 · Buyer pathways — the patch panel, approved audience copy. */}
       <section
         aria-labelledby="home-switch"
-        className="border-b bg-surface text-foreground"
+        className="border-b bg-background text-foreground"
       >
         <Container className="py-16 lg:py-20">
           <h2 id="home-switch" className={cn(H2, "max-w-[18ch]")}>
-            {HOME.solutions.title}
+            {home.solutions.title}
           </h2>
           <div className="mt-12">
-            <Switchboard variant="light" />
+            <Switchboard variant="light" items={home.solutions.items} />
           </div>
         </Container>
       </section>
@@ -243,7 +246,7 @@ export function HomePage() {
         <Container className="py-16 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="home-delivery" className={cn(H2, "max-w-[16ch]")}>
-              {HOME.delivery.title}
+              {home.delivery.title}
             </h2>
             <Link
               href={`${ROUTES.platform}#how-we-work`}
@@ -261,7 +264,7 @@ export function HomePage() {
               aria-hidden="true"
               className="rail-fill hidden !bg-brand xl:block"
             />
-            {HOME.delivery.steps.map((step, index) => (
+            {home.delivery.steps.map((step, index) => (
               <li key={step.key} className="relative xl:pt-7">
                 <span
                   aria-hidden="true"
@@ -285,27 +288,38 @@ export function HomePage() {
       {/* 7 · Proof and differentiation — non-numeric labels; approved
           claims (RFQ §4.3) appear only once cleared. */}
       <section aria-labelledby="home-proof" className="border-b">
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-7">
+        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-20">
+          <div className="lg:col-span-6">
             <h2
               id="home-proof"
               className="max-w-[22ch] font-heading text-[length:clamp(2rem,3.4vw,3rem)] leading-[1.06] font-medium tracking-[-0.025em]"
             >
-              {HOME.proof.headline}
+              {home.proof.headline}
             </h2>
             <p className="mt-6 max-w-[60ch] text-lg leading-8 text-muted-foreground">
-              {HOME.proof.body}
+              {home.proof.body}
             </p>
           </div>
-          <ul className="self-end border-t border-ink lg:col-span-5">
-            {HOME.proof.labels.map((label) => (
+          {/* Decorative: offices, data centre, dish and tower around one globe. */}
+          <div className="scroll-rise relative mx-auto aspect-[16/9] w-full max-w-xl lg:col-span-6 lg:max-w-none">
+            <Image
+              src="/illustrations/global-connectivity-diorama.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-contain"
+            />
+          </div>
+          <ul className="grid border-t border-ink lg:col-span-12 lg:mt-4 lg:grid-cols-5 lg:border-t-0">
+            {home.proof.labels.map((label, i) => (
               <li
                 key={label}
-                className="flex items-center gap-3 border-b py-4 text-lg font-medium"
+                className="scroll-rise flex items-start gap-3 border-b py-4 text-lg leading-snug font-medium lg:border-t lg:border-b-0 lg:border-ink lg:pt-5 lg:pr-6"
+                style={vars({ "--i": i })}
               >
                 <span
                   aria-hidden="true"
-                  className="size-1.5 shrink-0 bg-brand"
+                  className="mt-2.5 size-1.5 shrink-0 bg-brand"
                 />
                 {label}
               </li>
@@ -334,18 +348,18 @@ export function HomePage() {
         <Container className="py-16 lg:py-20">
           <div className="flex items-end justify-between gap-6">
             <h2 id="home-why" className={H2}>
-              {HOME.why.title}
+              {home.why.title}
             </h2>
             <Link
               href={ROUTES.whyTelecelGlobal}
-              aria-label={HOME.why.title}
+              aria-label={home.why.title}
               className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               <ArrowRightIcon aria-hidden="true" className="size-5" />
             </Link>
           </div>
           <ul className="mt-12 grid border-t border-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
-            {HOME.why.items.map((item, i) => (
+            {home.why.items.map((item, i) => (
               <li
                 key={item.title}
                 className="scroll-rise border-b border-hairline py-7 sm:pr-8 lg:border-b-0 lg:py-0 lg:pt-8 lg:pr-6 lg:pl-6 lg:not-first:border-l lg:first:pl-0"
@@ -377,10 +391,10 @@ export function HomePage() {
                 tabIndex={-1}
                 className="scroll-mt-6 font-heading text-[length:clamp(2.5rem,4.4vw,4rem)] leading-[1.0] font-medium tracking-[-0.03em] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white focus-visible:outline-solid lg:scroll-mt-[4.5rem]"
               >
-                {HOME.final.headline}
+                {home.final.headline}
               </h2>
               <p className="mt-6 max-w-[40ch] text-lg leading-8 text-white/75">
-                {HOME.final.body}
+                {home.final.body}
               </p>
             </div>
           </div>

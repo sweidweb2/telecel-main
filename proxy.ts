@@ -8,6 +8,7 @@ import {
   isMaintenanceActive,
   MAINTENANCE_REWRITE_HEADER,
 } from "@/lib/maintenance";
+import { STAGING_AUTH_CHALLENGE, stagingAuthPasses } from "@/lib/staging-auth";
 
 /**
  * Optimistic checks only (Next 16 "proxy", formerly middleware):
@@ -119,6 +120,14 @@ function maintenanceRewriteWithCookies(
 }
 
 export async function proxy(request: NextRequest) {
+  // Staging password: everything except cron (own bearer auth) needs it.
+  if (
+    !request.nextUrl.pathname.startsWith("/api/cron/") &&
+    !stagingAuthPasses(request.headers.get("authorization"))
+  ) {
+    return new NextResponse("Authentication required.", STAGING_AUTH_CHALLENGE);
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anonKey) return NextResponse.next({ request });

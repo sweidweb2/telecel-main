@@ -38,7 +38,11 @@ function outPath(y: number) {
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-export function OneRelationship() {
+export function OneRelationship({
+  eyebrow = HOME.hero.eyebrow,
+}: {
+  eyebrow?: string;
+}) {
   return (
     <>
       <div className="relative hidden md:block" aria-hidden="true">
@@ -122,7 +126,7 @@ export function OneRelationship() {
             textAnchor="middle"
             className="fill-foreground text-[12px] font-semibold tracking-[0.22em]"
           >
-            {HOME.hero.eyebrow}
+            {eyebrow}
           </text>
         </svg>
         {/* The landing pad: the globe arrives here; its disc is the fallback. */}
@@ -153,7 +157,7 @@ export function OneRelationship() {
         <div className="my-5 flex items-center gap-4 pl-[3px]">
           <span className="one-rel-hub-still size-[72px] rounded-full ring-1 ring-brand/60 ring-offset-4 ring-offset-background" />
           <span className="text-[12px] font-semibold tracking-[0.22em]">
-            {HOME.hero.eyebrow}
+            {eyebrow}
           </span>
         </div>
         <ul className="grid gap-2">

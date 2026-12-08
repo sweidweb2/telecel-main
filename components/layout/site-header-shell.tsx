@@ -49,7 +49,9 @@ export function SiteHeaderShell({ children }: SiteHeaderShellProps) {
           direction = "down";
           anchorY = lastY;
         }
-        if (y - anchorY > SCROLL_DISTANCE) setHidden(true);
+        // never slide away from a control that holds keyboard focus
+        if (y - anchorY > SCROLL_DISTANCE && !header?.matches(":focus-within"))
+          setHidden(true);
       } else if (y < lastY) {
         if (direction !== "up") {
           direction = "up";
@@ -73,7 +75,7 @@ export function SiteHeaderShell({ children }: SiteHeaderShellProps) {
     <header
       ref={ref}
       data-hidden="false"
-      className="site-header sticky top-0 z-40 border-b bg-background transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none data-[hidden=true]:pointer-events-none data-[hidden=true]:-translate-y-full"
+      className="site-header sticky top-0 z-40 border-b bg-background transition-transform duration-300 ease-out motion-reduce:transition-none data-[hidden=true]:pointer-events-none data-[hidden=true]:-translate-y-full"
     >
       {children}
     </header>

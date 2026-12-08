@@ -21,6 +21,7 @@ export const ROUTES = {
 
   dashboard: "/dashboard",
   blogs: "/dashboard/blogs",
+  pageContent: "/dashboard/page-content",
   inquiries: "/dashboard/inquiries",
   users: "/dashboard/users",
   activityLog: "/dashboard/activity-log",

@@ -3,6 +3,8 @@ import path from "node:path";
 
 import type { NextConfig } from "next";
 
+import { LEGACY_REDIRECTS } from "./constants/redirects";
+
 /**
  * Official Telecel artwork is confidential (RFQ: no publishing brand assets
  * without written approval) and this repo is public, so it is git-ignored.
@@ -38,6 +40,10 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  /** Old-site URLs, kept in constants/redirects.ts. */
+  async redirects() {
+    return LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true }));
+  },
   /**
    * Hashed /_next/static assets already get `immutable` from Next (not
    * overridable). These cover un-hashed public/ files and protected routes.

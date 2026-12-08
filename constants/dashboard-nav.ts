@@ -43,6 +43,13 @@ export const PORTAL_NAV: readonly PortalNavGroup[] = [
         minRole: "editor",
         description: "Insights news articles shown on the public site.",
       },
+      {
+        title: "Page content",
+        href: ROUTES.pageContent,
+        minRole: "editor",
+        description:
+          "Edit the homepage text module by module. Approved copy is the default; reset any field to restore it.",
+      },
     ],
   },
   {

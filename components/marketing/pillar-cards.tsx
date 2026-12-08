@@ -9,6 +9,7 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_PILLARS } from "@/constants/service-pillars";
+import type { HomeContent } from "@/constants/page-content";
 import { HOME, PILLAR_ORDER } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,14 @@ import { cn } from "@/lib/utils";
 /** Sub-services listed per card; the pillar page lists them all. */
 const MAX_LISTED = 5;
 
-export function PillarCards({ className }: { className?: string }) {
+export function PillarCards({
+  className,
+  items = HOME.pillars.items,
+}: {
+  className?: string;
+  /** Card copy and CTAs; defaults to the approved text. */
+  items?: HomeContent["pillars"]["items"];
+}) {
   return (
     <ul
       className={cn(
@@ -31,7 +39,7 @@ export function PillarCards({ className }: { className?: string }) {
       {PILLAR_ORDER.map((slug, i) => {
         const page = SERVICE_PILLAR_PAGES.find((p) => p.slug === slug)!;
         const pillar = SERVICE_PILLARS[slug];
-        const home = HOME.pillars.items[slug];
+        const home = items[slug];
         const lead = i === 0;
         return (
           <li
@@ -46,6 +54,7 @@ export function PillarCards({ className }: { className?: string }) {
               href={marketingChildPath(ROUTES.services, slug)}
               data-track="service_card_click"
               data-track-label={slug}
+              aria-labelledby={`pillar-card-${slug}`}
               className={cn(
                 "group relative flex h-full flex-col overflow-hidden rounded-[22px] border p-6 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-7",
                 lead
@@ -53,6 +62,17 @@ export function PillarCards({ className }: { className?: string }) {
                   : "bg-surface hover:border-ink",
               )}
             >
+              {lead ? (
+                // the lead's art sits on a white plate so its grey and red read on the red ground
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-20 right-8 hidden w-36 md:block lg:top-1/2 lg:right-10 lg:w-[min(34%,16rem)] lg:-translate-y-[60%]"
+                >
+                  <span className="glyph-settle block aspect-square rounded-full bg-white p-[4%] shadow-[0_20px_40px_-28px_rgb(0_0_0/0.35)]">
+                    <LineGlyph slug={slug} className="size-full" />
+                  </span>
+                </span>
+              ) : null}
               <span className="relative z-10 flex items-center justify-end">
                 <ArrowRightIcon
                   aria-hidden="true"
@@ -61,11 +81,12 @@ export function PillarCards({ className }: { className?: string }) {
               </span>
               <span className="relative z-10 flex flex-col">
                 {lead ? null : (
-                  <span className="glyph-settle mx-auto mt-6 block aspect-square w-full max-w-[11.5rem]">
+                  <span className="glyph-settle mx-auto mt-6 block aspect-square w-full max-w-[8rem] sm:max-w-[11.5rem]">
                     <LineGlyph slug={slug} className="size-full" />
                   </span>
                 )}
                 <span
+                  id={`pillar-card-${slug}`}
                   className={cn(
                     "font-heading font-semibold tracking-[-0.02em]",
                     lead
@@ -80,7 +101,7 @@ export function PillarCards({ className }: { className?: string }) {
                     lead
                       ? "mt-4 max-w-[40ch] leading-7"
                       : "mt-4 max-w-[52ch] leading-7",
-                    lead ? "text-white/90" : "text-muted-foreground",
+                    lead ? "text-white" : "text-muted-foreground",
                   )}
                 >
                   {home.copy}
