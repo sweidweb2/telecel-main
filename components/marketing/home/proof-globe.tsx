@@ -28,7 +28,20 @@ const importFx = new Function("u", "return import(u)") as (
   url: string,
 ) => Promise<FxModule>;
 
-export function ProofGlobe({ className }: { className?: string }) {
+type GlobeOptions = {
+  /** Overrides for the default light palette (bg, ink, accent). */
+  palette?: Record<string, string>;
+  /** Overrides for the default globe parameters (size, calmX, ...). */
+  params?: Record<string, number>;
+};
+
+export function ProofGlobe({
+  className,
+  palette,
+  params,
+}: { className?: string } & GlobeOptions) {
+  // read once on mount: the effect is not re-created when options change
+  const options = useRef({ palette, params });
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +53,12 @@ export function ProofGlobe({ className }: { className?: string }) {
       .then((fx) => {
         if (gone) return Promise.reject(new Error("unmounted"));
         return fx.default.mount(el, "dotted-globe", {
-          palette: { bg: "#ffffff", ink: "#171717", accent: "#e32526" },
+          palette: {
+            bg: "#ffffff",
+            ink: "#171717",
+            accent: "#e32526",
+            ...options.current.palette,
+          },
           params: {
             size: 1.1,
             speed: 2,
@@ -54,6 +72,7 @@ export function ProofGlobe({ className }: { className?: string }) {
             calm: 0,
             calmX: 0.5,
             calmY: 0.15,
+            ...options.current.params,
           },
         });
       })

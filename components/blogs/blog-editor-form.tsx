@@ -391,7 +391,7 @@ export function BlogEditorForm({
               <div className="grid gap-2">
                 <FieldLabel
                   htmlFor="blog-title"
-                  hint={`2–${BLOG_TITLE_MAX} chars`}
+                  hint={`2 to ${BLOG_TITLE_MAX} chars`}
                 >
                   Title
                 </FieldLabel>
@@ -416,7 +416,7 @@ export function BlogEditorForm({
               <div className="grid gap-2">
                 <FieldLabel
                   htmlFor="blog-slug"
-                  hint={`2–${BLOG_SLUG_MAX} · a-z 0-9 -`}
+                  hint={`2 to ${BLOG_SLUG_MAX} · a-z 0-9 -`}
                 >
                   Slug
                 </FieldLabel>
@@ -437,7 +437,7 @@ export function BlogEditorForm({
               <div className="grid gap-2 sm:col-span-2 xl:col-span-1">
                 <FieldLabel
                   htmlFor="blog-author"
-                  hint={`2–${BLOG_AUTHOR_NAME_MAX} chars`}
+                  hint={`2 to ${BLOG_AUTHOR_NAME_MAX} chars`}
                 >
                   Author
                 </FieldLabel>
@@ -456,7 +456,7 @@ export function BlogEditorForm({
             <div className="grid gap-2">
               <FieldLabel
                 htmlFor="blog-summary"
-                hint={`2–${BLOG_SUMMARY_MAX} chars`}
+                hint={`2 to ${BLOG_SUMMARY_MAX} chars`}
               >
                 Summary
               </FieldLabel>

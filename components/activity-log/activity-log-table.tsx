@@ -104,7 +104,7 @@ export function ActivityLogTable({
     <>
       {actorsCapped ? (
         <p role="status" className="text-muted-foreground mb-2 text-sm">
-          Too many matching actors — refine the filter.
+          Too many matching actors. Refine the filter.
         </p>
       ) : null}
       <AdminDataTable
@@ -215,7 +215,7 @@ export function ActivityLogTable({
                   onChange={(event) => go({ from: event.currentTarget.value })}
                 />
                 <span aria-hidden className="text-muted-foreground">
-                  –
+                  to
                 </span>
                 <Label htmlFor="activity-to" className="sr-only">
                   To date

@@ -57,7 +57,7 @@ export function ListPagination({
     <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-sm text-muted-foreground">
-          {total === 0 ? "No results" : `Showing ${from}–${to} of ${total}`}
+          {total === 0 ? "No results" : `Showing ${from} to ${to} of ${total}`}
         </p>
         {hrefForPageSize ? (
           <div className="flex items-center gap-2">

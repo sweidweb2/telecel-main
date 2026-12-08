@@ -66,7 +66,7 @@ const SERVICE_PILLAR_SECTIONS: readonly BlueprintSectionConfig[] = [
   {
     id: "sub-services",
     title: "Sub-services",
-    note: "Cards, accordions or anchored modules — wording locked from the text pack.",
+    note: "Cards, accordions or anchored modules. Wording locked from the text pack.",
   },
   { id: "cta", title: "Page CTA", note: "Talk to Sales / specialist routing." },
 ];
@@ -160,7 +160,7 @@ const USE_CASE_SECTIONS: readonly BlueprintSectionConfig[] = [
   {
     id: "relevant-services",
     title: "Relevant services",
-    note: "Named service links — no catalogue dump.",
+    note: "Named service links, no catalogue dump.",
   },
   {
     id: "cta",
@@ -201,7 +201,7 @@ export const WHY_TELECEL_BLUEPRINT: PageBlueprintConfig = {
     {
       id: "partners",
       title: "Partners & Ecosystem",
-      note: "Clearance-gated — no logos or partner marks until approved.",
+      note: "Clearance-gated: no logos or partner marks until approved.",
     },
     { id: "cta", title: "Talk to Sales", note: "Confidence → conversion." },
   ],

@@ -27,11 +27,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getInsightBySlug(slug);
 
-  if (!article) return { title: `Insight not found — ${SITE_NAME}` };
+  if (!article) return { title: `Insight not found | ${SITE_NAME}` };
 
   return buildMarketingMetadata({
     path: insightPath(slug),
-    title: `${article.title} — ${SITE_NAME}`,
+    title: `${article.title} | ${SITE_NAME}`,
     description: article.summary,
     image: article.thumbnailUrl || undefined,
     ogType: "article",
