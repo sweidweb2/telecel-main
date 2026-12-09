@@ -14,7 +14,7 @@ import photo from "@/public/images/marketing/services-connected.webp";
 
 /** All six tiles share one shape: same surface, radius and height. */
 const TILE =
-  "group flex h-full min-h-[148px] flex-col justify-between gap-6 rounded-2xl border border-hairline bg-surface p-5 transition-colors duration-200 hover:border-brand/40 hover:bg-brand/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-6";
+  "group flex h-full min-h-[148px] flex-col justify-between gap-6 rounded-2xl border border-hairline bg-surface p-5 transition-colors duration-200 hover:border-ink/40 hover:bg-ink/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-6";
 
 const TILES = [
   ...SERVICE_PILLAR_PAGES.map((page) => ({
@@ -25,7 +25,7 @@ const TILES = [
 ];
 
 /**
- * Services hub — "Stay connected": a photo with an overlapping brand-red
+ * Services hub — "Stay connected": a photo with an overlapping black
  * offer card, then a tile grid of the five service pillars plus a
  * Talk to Sales tile.
  */
@@ -33,7 +33,7 @@ export function ServicesConnected() {
   return (
     <section
       aria-labelledby="services-connected"
-      className="border-b bg-background text-ink"
+      className="border-b bg-ink/[0.07] text-ink"
     >
       <Container className="py-16 lg:py-24">
         <h2
@@ -55,7 +55,7 @@ export function ServicesConnected() {
               className="object-cover object-[35%_center]"
             />
           </div>
-          <div className="relative -mt-10 mx-3 rounded-2xl bg-brand p-7 text-white sm:mx-8 sm:p-10 lg:mx-0 lg:-ml-[7%] lg:w-[49%] lg:p-10">
+          <div className="relative -mt-10 mx-3 rounded-2xl bg-[#111111] p-7 text-white sm:mx-8 sm:p-10 lg:mx-0 lg:-ml-[7%] lg:w-[49%] lg:p-10">
             <h3 className="font-heading text-[length:clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.02em]">
               One managed relationship
             </h3>
@@ -77,7 +77,7 @@ export function ServicesConnected() {
           {TILES.map((tile) => (
             <li key={tile.href}>
               <Link href={tile.href} className={TILE}>
-                <span className="font-heading text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-brand">
+                <span className="font-heading text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-ink">
                   {tile.title}
                 </span>
                 <ArrowRightIcon

@@ -24,14 +24,15 @@ export default function Page() {
         </div>
       </div>
 
-      {/* 5 · Photo + red offer card, then the pillars as tiles. */}
+      {/* 5 · Photo + red offer card, then the pillars as tiles, on the
+          same grey as the editorial frame above. */}
       <ServicesConnected />
 
       {/* 6 · The five service pillars as an endless horizontal carousel,
-          on the same grey as the editorial frame above. */}
+          on white so it reads apart from the grey band above. */}
       <section
         aria-labelledby="services-pillars"
-        className="overflow-x-clip border-b bg-ink/[0.07]"
+        className="overflow-x-clip border-b bg-background"
       >
         <Container className="pt-16 lg:pt-24">
           <h2
