@@ -50,3 +50,10 @@ export const RECOMMENDED_BLOG_CATEGORIES = INSIGHT_CATEGORIES.map(
 
 export type RecommendedBlogCategory =
   (typeof INSIGHT_CATEGORIES)[number]["label"];
+
+/**
+ * Free category tagging articles written for the Use Cases hub; that page's
+ * insights strip lists these. Not a filter tab. Keep in sync with
+ * scripts/seed-use-case-insights-content.mjs.
+ */
+export const USE_CASE_INSIGHT_CATEGORY = "Use Cases";

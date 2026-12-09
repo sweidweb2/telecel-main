@@ -65,3 +65,11 @@ export async function getRelatedInsights(
   const related = await getRelatedPublishedBlogs(slug, limit);
   return related.map((blog) => toArticleList(blog));
 }
+
+/** Published insights carrying a free category label (no tab needed). */
+export async function getInsightsByCategoryLabel(
+  label: string,
+): Promise<ArticleListItem[]> {
+  const blogs = await getPublishedBlogsByCategory(label);
+  return blogs.map((blog) => toArticleList(blog));
+}

@@ -11,6 +11,8 @@ type BauhausUseCasesProps = {
   items: readonly { href: string; title: string; summary?: string }[];
   /** Extra sections between the use-case grid and the closing CTA. */
   children?: ReactNode;
+  /** Closing CTA override (defaults to the shared CTA section). */
+  cta?: ReactNode;
 };
 
 /**
@@ -22,6 +24,7 @@ export function BauhausUseCases({
   title,
   items,
   children,
+  cta = <CtaSection />,
 }: BauhausUseCasesProps) {
   return (
     <main>
@@ -98,7 +101,7 @@ export function BauhausUseCases({
 
       {children}
 
-      <CtaSection />
+      {cta}
     </main>
   );
 }

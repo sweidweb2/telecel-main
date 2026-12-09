@@ -2,6 +2,8 @@ import { BauhausUseCases } from "@/components/marketing/bauhaus-use-cases";
 import { LatestInsightsSection } from "@/components/marketing/insights/latest-insights-section";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { UseCaseSections } from "@/components/marketing/use-case-sections";
+import { UseCasesCta } from "@/components/marketing/use-cases-cta";
+import { USE_CASE_INSIGHT_CATEGORY } from "@/constants/blog-categories";
 import {
   USE_CASE_PAGES,
   marketingChildPath,
@@ -9,7 +11,7 @@ import {
 import { USE_CASES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
 import { ROUTES } from "@/constants/routes";
 import { USE_CASES } from "@/constants/text-pack";
-import { getAllInsights } from "@/data/insights";
+import { getInsightsByCategoryLabel } from "@/data/insights";
 
 /** ISR backstop; CMS actions expire the "blogs" tag immediately on change. */
 export const revalidate = 300;
@@ -23,14 +25,17 @@ const items = USE_CASE_PAGES.map((page) => ({
 }));
 
 export default async function Page() {
-  // The insights strip is optional: a CMS outage hides it, not the page.
-  const insights = await getAllInsights().catch(() => []);
+  // Articles tagged for the use cases; a CMS outage hides the strip, not the page.
+  const insights = await getInsightsByCategoryLabel(
+    USE_CASE_INSIGHT_CATEGORY,
+  ).catch(() => []);
 
   return (
     <BauhausUseCases
       eyebrow={USE_CASES_HUB_BLUEPRINT.eyebrow ?? ""}
       title={USE_CASES_HUB_BLUEPRINT.title}
       items={items}
+      cta={<UseCasesCta className="bg-surface" />}
     >
       <UseCaseSections
         items={USE_CASE_PAGES.map((page) => ({
@@ -42,7 +47,13 @@ export default async function Page() {
           href: marketingChildPath(ROUTES.useCases, page.slug),
         }))}
       />
-      <LatestInsightsSection articles={insights.slice(0, 3)} />
+      {/* Continues the alternating section tint (last use case is tinted). */}
+      <LatestInsightsSection
+        articles={insights}
+        limit={6}
+        title="Insights on these use cases"
+        className="bg-surface"
+      />
     </BauhausUseCases>
   );
 }

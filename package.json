@@ -22,6 +22,7 @@
     "db:migrate:remote": "supabase db push",
     "db:types": "supabase gen types typescript --linked > types/database.ts",
     "db:seed:insights": "node --env-file=.env scripts/seed-insights.mjs",
+    "db:seed:use-case-insights": "node --env-file=.env scripts/seed-use-case-insights.mjs",
     "prepare": "husky"
   },
   "lint-staged": {

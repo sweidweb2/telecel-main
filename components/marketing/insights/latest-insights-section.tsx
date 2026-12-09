@@ -14,6 +14,10 @@ import type { ArticleListItem } from "@/types/article";
 type LatestInsightsSectionProps = {
   articles: ArticleListItem[];
   id?: string;
+  /** Heading override (defaults to "Latest insights"). */
+  title?: string;
+  /** Maximum cards shown (default 3, one row). */
+  limit?: number;
   className?: string;
 };
 
@@ -25,6 +29,8 @@ type LatestInsightsSectionProps = {
 export function LatestInsightsSection({
   articles,
   id = "latest-insights",
+  title = BLOG_LABELS.latestInsights,
+  limit = 3,
   className,
 }: LatestInsightsSectionProps) {
   if (articles.length === 0) return null;
@@ -46,7 +52,7 @@ export function LatestInsightsSection({
               id={titleId}
               className="font-heading text-[length:clamp(2rem,4vw,3rem)] leading-[1.05] font-medium tracking-[-0.025em]"
             >
-              {BLOG_LABELS.latestInsights}
+              {title}
             </h2>
           </div>
           <Link
@@ -65,7 +71,7 @@ export function LatestInsightsSection({
         </div>
 
         <ul className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-          {articles.slice(0, 3).map((article) => (
+          {articles.slice(0, limit).map((article) => (
             <li key={article.id}>
               <InsightCard article={article} />
             </li>
