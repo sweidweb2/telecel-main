@@ -43,13 +43,13 @@ export function WhyPartners() {
         {/* Placeholder brands until cleared partner marks replace them. */}
         <ul
           aria-label="Partners (placeholder logos)"
-          className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
+          className="mt-14 grid grid-cols-3 gap-x-6 gap-y-10 sm:grid-cols-6 lg:grid-cols-9 lg:gap-y-14"
         >
           {PLACEHOLDER_PARTNERS.map((partner, i) => (
             <li
               key={partner.name}
-              className="scroll-rise flex h-20 items-center justify-center rounded-2xl border border-hairline bg-background px-3 transition-colors duration-200 hover:border-ink/25"
-              style={{ "--i": i % 6 } as React.CSSProperties}
+              className="scroll-rise flex h-16 items-center justify-center px-2"
+              style={{ "--i": i % 9 } as React.CSSProperties}
             >
               <PlaceholderLogo {...partner} />
             </li>
