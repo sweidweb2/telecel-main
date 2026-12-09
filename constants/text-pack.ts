@@ -801,6 +801,14 @@ export type PackUseCase = {
   services: readonly string[];
 };
 
+/** Use Cases hub hero (map hero above the six use-case sections). */
+export const USE_CASES_HERO = {
+  title: "Connect markets, protect traffic and launch what comes next.",
+  body: "Six business outcomes we deliver for mobile operators, enterprises, governments and wholesale providers, combining connectivity, cloud, security, IoT and communications under one international team.",
+  primaryCta: "Contact us",
+  secondaryCta: "Explore the use cases",
+} as const;
+
 export const USE_CASES: Record<UseCaseSlug, PackUseCase> = {
   "grow-international-revenue": {
     headline:

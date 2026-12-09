@@ -1,8 +1,8 @@
-import { BauhausUseCases } from "@/components/marketing/bauhaus-use-cases";
 import { LatestInsightsSection } from "@/components/marketing/insights/latest-insights-section";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { UseCaseSections } from "@/components/marketing/use-case-sections";
 import { UseCasesCta } from "@/components/marketing/use-cases-cta";
+import { UseCasesHero } from "@/components/marketing/use-cases-hero";
 import { USE_CASE_INSIGHT_CATEGORY } from "@/constants/blog-categories";
 import {
   USE_CASE_PAGES,
@@ -18,11 +18,8 @@ export const revalidate = 300;
 
 export const metadata = marketingPageMetadata(USE_CASES_HUB_BLUEPRINT);
 
-const items = USE_CASE_PAGES.map((page) => ({
-  href: marketingChildPath(ROUTES.useCases, page.slug),
-  title: page.title,
-  summary: USE_CASES[page.slug].summary,
-}));
+/** Section tint used on alternate bands down the page. */
+const TINT = "bg-[color-mix(in_oklab,var(--surface),var(--ink)_4%)]";
 
 export default async function Page() {
   // Articles tagged for the use cases; a CMS outage hides the strip, not the page.
@@ -31,12 +28,9 @@ export default async function Page() {
   ).catch(() => []);
 
   return (
-    <BauhausUseCases
-      eyebrow={USE_CASES_HUB_BLUEPRINT.eyebrow ?? ""}
-      title={USE_CASES_HUB_BLUEPRINT.title}
-      items={items}
-      cta={<UseCasesCta className="bg-surface" />}
-    >
+    <main className="bg-surface text-ink">
+      {/* Tinted hero, then sections alternate surface / tint below it. */}
+      <UseCasesHero firstSectionId={USE_CASE_PAGES[0].slug} className={TINT} />
       <UseCaseSections
         items={USE_CASE_PAGES.map((page) => ({
           slug: page.slug,
@@ -47,13 +41,13 @@ export default async function Page() {
           href: marketingChildPath(ROUTES.useCases, page.slug),
         }))}
       />
-      {/* Continues the alternating section tint (last use case is tinted). */}
       <LatestInsightsSection
         articles={insights}
         limit={6}
         title="Insights on these use cases"
         className="bg-surface"
       />
-    </BauhausUseCases>
+      <UseCasesCta className="bg-surface" />
+    </main>
   );
 }
