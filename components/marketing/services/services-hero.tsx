@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  Building2,
+  Landmark,
+  Network,
+  RadioTower,
+  type LucideIcon,
+} from "lucide-react";
 
 import {
   SOLUTION_PAGES,
@@ -8,7 +15,7 @@ import {
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_PILLARS } from "@/constants/service-pillars";
 import { SITE_CTAS } from "@/constants/site-nav";
-import { AUDIENCE_SHORT, HOME, PILLAR_ORDER } from "@/constants/text-pack";
+import { HOME, PILLAR_ORDER, SOLUTIONS } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,6 +23,17 @@ import { cn } from "@/lib/utils";
  * corner notch, then the "who we serve" strip. All copy is approved; the
  * counts are derived from the service catalogue.
  */
+
+/** Who-we-serve card marks, one per audience. */
+const AUDIENCE_ICONS: Record<
+  (typeof SOLUTION_PAGES)[number]["slug"],
+  LucideIcon
+> = {
+  "mobile-operators": RadioTower,
+  enterprises: Building2,
+  "governments-institutions": Landmark,
+  "wholesale-aggregators": Network,
+};
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-ink";
@@ -156,25 +174,40 @@ export function ServicesHero() {
         </p>
       </div>
 
-      {/* 3 · Who we serve: one muted tile per audience, then a rule. */}
+      {/* 3 · Who we serve: one card per audience, then a rule. */}
       <section aria-labelledby="services-audiences" className="px-[6%] pt-16">
         <h2 id="services-audiences" className="sr-only">
           Who we serve
         </h2>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-          {SOLUTION_PAGES.map((page) => (
-            <li key={page.slug}>
-              <Link
-                href={marketingChildPath(ROUTES.solutions, page.slug)}
-                className={cn(
-                  "flex h-14 items-center justify-center rounded-[10px] bg-ink/[0.05] px-4 text-center font-heading text-[15px] font-semibold tracking-[-0.01em] text-ink/55 transition-colors duration-200 hover:bg-ink hover:text-background",
-                  FOCUS_RING,
-                )}
-              >
-                {AUDIENCE_SHORT[page.slug]}
-              </Link>
-            </li>
-          ))}
+        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {SOLUTION_PAGES.map((page) => {
+            const Icon = AUDIENCE_ICONS[page.slug];
+            return (
+              <li key={page.slug}>
+                <Link
+                  href={marketingChildPath(ROUTES.solutions, page.slug)}
+                  className={cn(
+                    "group flex h-full flex-col rounded-xl border border-hairline bg-background p-6 transition-[border-color,box-shadow] duration-200 hover:border-ink/20 hover:shadow-[0_14px_32px_-20px_rgb(23_23_23/0.35)]",
+                    FOCUS_RING,
+                  )}
+                >
+                  {/* Two-tone mark: soft red tile behind a solid one. */}
+                  <span aria-hidden="true" className="relative block size-11">
+                    <span className="absolute top-0 left-0 size-8 rounded-lg bg-brand/20" />
+                    <span className="absolute right-0 bottom-0 flex size-8 items-center justify-center rounded-lg bg-brand text-brand-foreground transition-colors duration-200 group-hover:bg-ink">
+                      <Icon className="size-[18px]" strokeWidth={1.75} />
+                    </span>
+                  </span>
+                  <span className="mt-6 font-heading text-lg leading-tight font-semibold tracking-[-0.01em] text-ink">
+                    {page.title}
+                  </span>
+                  <span className="mt-2 text-[15px] leading-[1.55] text-muted-foreground">
+                    {SOLUTIONS[page.slug].headline}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <div
           aria-hidden="true"
