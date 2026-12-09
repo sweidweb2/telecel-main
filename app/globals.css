@@ -1518,3 +1518,200 @@ html[data-globe-flight] .one-rel-run {
     transform: translateY(8px);
   }
 }
+
+/* ——— Services hub · What we deliver (.wwd) ———
+ * Values from the design reference (What we deliver, Main.dc.html).
+ * Scoped under .wwd so nothing leaks into other sections. */
+.wwd {
+  box-sizing: border-box;
+  background: #f5f5f3;
+  color: #161718;
+  font-family: var(--font-sans);
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 6.4vw, 92px)
+    clamp(48px, 5vw, 72px);
+}
+.wwd-inner {
+  max-width: 1256px;
+  margin: 0 auto;
+}
+.wwd-eyebrow {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: #5c5d5f;
+}
+.wwd-title {
+  margin: 0;
+  max-width: 1120px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(36px, 4.6vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.wwd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+  gap: 32px 40px;
+  margin-top: 40px;
+  align-items: start;
+}
+/* Every panel sits in the same cell: height = the tallest panel. */
+.wwd-detail {
+  display: grid;
+  padding-top: 56px;
+  min-height: 470px;
+  box-sizing: border-box;
+}
+.wwd-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  visibility: hidden;
+}
+.wwd-panel[data-active] {
+  visibility: visible;
+}
+.wwd-name {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.wwd-text {
+  margin: 0 0 24px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #4c4d50;
+  text-wrap: pretty;
+}
+.wwd-points {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  width: 100%;
+}
+.wwd-points li {
+  padding: 11px 0;
+  border-top: 1px solid #dcdcd8;
+  font-size: 16px;
+  line-height: 24px;
+}
+.wwd-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 4px;
+  background: #161718;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.wwd-cta:hover {
+  background: #c9181b;
+  color: #fff;
+}
+.wwd-stage {
+  position: relative;
+}
+.wwd-art {
+  display: block;
+  width: 74%;
+  height: auto;
+  overflow: visible;
+}
+.wwd-slab {
+  cursor: pointer;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wwd-nav {
+  position: absolute;
+  left: 74%;
+  top: 16.95%;
+  width: 26%;
+  height: 54.24%;
+  display: flex;
+  flex-direction: column;
+}
+.wwd-svc {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 0 0 0 14px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(18px, 1.8vw, 25px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #646568;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wwd-svc[aria-selected="true"] {
+  font-weight: 500;
+  color: #d11c1f;
+}
+.wwd-svc:hover {
+  color: #161718;
+}
+/* Reserve the selected (500) width so names never re-wrap on switch. */
+.wwd-svc::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 500;
+}
+.wwd a:focus-visible,
+.wwd button:focus-visible {
+  outline: 2px solid #e42527;
+  outline-offset: 4px;
+}
+@media (max-width: 899px) {
+  .wwd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wwd-stage {
+    order: -1;
+  }
+  .wwd-art {
+    width: 100%;
+  }
+  .wwd-lead {
+    display: none;
+  }
+  .wwd-nav {
+    position: static;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 24px;
+    margin-top: 8px;
+  }
+  .wwd-svc {
+    flex: none;
+    min-height: 48px;
+    font-size: 20px;
+  }
+  .wwd-detail {
+    padding-top: 0;
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wwd-slab,
+  .wwd-cta {
+    transition: none;
+  }
+}
