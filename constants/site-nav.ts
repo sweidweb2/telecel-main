@@ -9,6 +9,7 @@ import {
   USE_CASE_PAGES,
   WHY_TELECEL_PAGE,
   marketingChildPath,
+  marketingSectionPath,
   type MarketingChildPage,
   type MarketingPathPage,
 } from "@/constants/marketing-pages";
@@ -96,7 +97,12 @@ export const SITE_NAV: readonly SiteNavSection[] = [
     label: "Use Cases",
     href: ROUTES.useCases,
     live: true,
-    children: navLinksFromChildren(ROUTES.useCases, USE_CASE_PAGES, true),
+    // One page now: each use case is a section (anchor) on the hub.
+    children: USE_CASE_PAGES.map((page) => ({
+      label: page.title,
+      href: marketingSectionPath(ROUTES.useCases, page.slug),
+      live: true as const,
+    })),
   },
   {
     label: WHY_TELECEL_PAGE.title,

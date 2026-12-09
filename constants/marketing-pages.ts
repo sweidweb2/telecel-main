@@ -96,6 +96,11 @@ export const LEGAL_PAGES = [
   { path: ROUTES.terms, title: "Terms of Use" },
 ] as const satisfies readonly MarketingPathPage[];
 
+/** In-page section on a hub, e.g. `/use-cases` + `#scale-across-markets`. */
+export function marketingSectionPath(hubPath: string, slug: string): string {
+  return `${hubPath}#${slug}`;
+}
+
 /** Hub child path, e.g. `/services` + `cybersecurity`. */
 export function marketingChildPath(hubPath: string, slug: string): string {
   return `${hubPath}/${slug}`;

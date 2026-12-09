@@ -69,46 +69,6 @@ export const SOLUTION_JOURNEYS: Record<
   },
 };
 
-export const USE_CASE_JOURNEYS: Record<
-  UseCaseSlug,
-  Journey & { related: readonly SolutionSlug[] }
-> = {
-  "grow-international-revenue": {
-    pillars: ["interactions-voice-messaging", "iot-digital-services"],
-    ctaLabel: "Talk to Sales",
-    related: ["mobile-operators", "wholesale-aggregators"],
-  },
-  "modernize-customer-engagement": {
-    pillars: ["interactions-voice-messaging"],
-    ctaLabel: "Talk to Sales",
-    related: ["enterprises", "mobile-operators"],
-  },
-  "secure-messaging-traffic": {
-    pillars: ["interactions-voice-messaging"],
-    ctaLabel: "Talk to Sales",
-    related: ["mobile-operators", "wholesale-aggregators"],
-  },
-  "scale-across-markets": {
-    pillars: ["network-enterprise-connectivity", "cloud-data-centre"],
-    ctaLabel: "Talk to Sales",
-    related: ["enterprises", "governments-institutions"],
-  },
-  "build-resilient-infrastructure": {
-    pillars: [
-      "cloud-data-centre",
-      "cybersecurity",
-      "network-enterprise-connectivity",
-    ],
-    ctaLabel: "Talk to Sales",
-    related: ["enterprises", "governments-institutions"],
-  },
-  "launch-new-digital-services": {
-    pillars: ["iot-digital-services"],
-    ctaLabel: "Talk to Sales",
-    related: ["mobile-operators", "enterprises"],
-  },
-};
-
 export function contactHref(
   area?: PillarSlug,
   intent: "sales" | "demo" = "sales",

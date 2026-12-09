@@ -5,19 +5,11 @@ import {
   PLATFORM_PAGE,
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
-  USE_CASE_PAGES,
   WHY_TELECEL_PAGE,
   marketingChildPath,
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
-import {
-  HOME,
-  PILLARS,
-  PLATFORM,
-  SOLUTIONS,
-  USE_CASES,
-  WHY,
-} from "@/constants/text-pack";
+import { HOME, PILLARS, PLATFORM, SOLUTIONS, WHY } from "@/constants/text-pack";
 import type {
   BlueprintSectionConfig,
   PageBlueprintConfig,
@@ -154,32 +146,6 @@ export const USE_CASES_HUB_BLUEPRINT: PageBlueprintConfig = {
   ],
 };
 
-const USE_CASE_SECTIONS: readonly BlueprintSectionConfig[] = [
-  { id: "hero", title: "Hero", note: "Outcome headline from the text pack." },
-  { id: "summary", title: "Summary", note: "Approved use-case narrative." },
-  {
-    id: "relevant-services",
-    title: "Relevant services",
-    note: "Named service links, no catalogue dump.",
-  },
-  {
-    id: "cta",
-    title: "Page CTA",
-    note: "Continue to Talk to Sales or Request a Demo.",
-  },
-];
-
-export const USE_CASE_BLUEPRINTS: readonly PageBlueprintConfig[] =
-  USE_CASE_PAGES.map((page) => ({
-    path: marketingChildPath(ROUTES.useCases, page.slug),
-    eyebrow: "Use Cases",
-    title: page.title,
-    description: USE_CASES[page.slug].headline,
-    metaTitle: `${page.title} | Telecel Global`,
-    metaDescription: USE_CASES[page.slug].summary,
-    sections: USE_CASE_SECTIONS,
-  }));
-
 export const WHY_TELECEL_BLUEPRINT: PageBlueprintConfig = {
   path: WHY_TELECEL_PAGE.path,
   eyebrow: WHY_TELECEL_PAGE.title,
@@ -291,7 +257,6 @@ export const ALL_PAGE_BLUEPRINTS: readonly PageBlueprintConfig[] = [
   SOLUTIONS_HUB_BLUEPRINT,
   ...SOLUTION_BLUEPRINTS,
   USE_CASES_HUB_BLUEPRINT,
-  ...USE_CASE_BLUEPRINTS,
   WHY_TELECEL_BLUEPRINT,
   LEADERSHIP_BLUEPRINT,
   CASE_STUDIES_BLUEPRINT,

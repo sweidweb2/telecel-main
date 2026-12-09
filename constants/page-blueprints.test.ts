@@ -4,7 +4,6 @@ import {
   LEGAL_PAGES,
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
-  USE_CASE_PAGES,
   marketingChildPath,
 } from "@/constants/marketing-pages";
 import {
@@ -14,7 +13,6 @@ import {
   SERVICE_PILLAR_BLUEPRINTS,
   SERVICES_HUB_BLUEPRINT,
   SOLUTION_BLUEPRINTS,
-  USE_CASE_BLUEPRINTS,
   blueprintSlug,
   blueprintStaticParams,
   getBlueprintByPath,
@@ -71,18 +69,6 @@ describe("page blueprint registry", () => {
     ).toEqual(
       SOLUTION_PAGES.map((page) => ({
         path: marketingChildPath(ROUTES.solutions, page.slug),
-        title: page.title,
-      })),
-    );
-
-    expect(
-      USE_CASE_BLUEPRINTS.map((blueprint) => ({
-        path: blueprint.path,
-        title: blueprint.title,
-      })),
-    ).toEqual(
-      USE_CASE_PAGES.map((page) => ({
-        path: marketingChildPath(ROUTES.useCases, page.slug),
         title: page.title,
       })),
     );

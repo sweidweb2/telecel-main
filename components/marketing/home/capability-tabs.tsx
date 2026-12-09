@@ -11,6 +11,7 @@ import {
   SOLUTION_PAGES,
   USE_CASE_PAGES,
   marketingChildPath,
+  marketingSectionPath,
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_PILLARS } from "@/constants/service-pillars";
@@ -261,7 +262,7 @@ function UseCaseCard({
   const chips = routes ?? data.services;
   return (
     <Link
-      href={marketingChildPath(ROUTES.useCases, useCase)}
+      href={marketingSectionPath(ROUTES.useCases, useCase)}
       className={cn(
         "group flex flex-col rounded-[22px] border border-ink/10 bg-background p-5 transition-colors duration-200 hover:border-brand sm:p-6 lg:col-span-5",
         FOCUS_RING,

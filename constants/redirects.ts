@@ -7,4 +7,31 @@
  */
 export type SiteRedirect = { source: string; destination: string };
 
-export const LEGACY_REDIRECTS: readonly SiteRedirect[] = [];
+export const LEGACY_REDIRECTS: readonly SiteRedirect[] = [
+  // Use cases became sections of one page; old detail URLs scroll to theirs.
+  // Literal paths: next.config.ts loads this file without the "@/" alias.
+  {
+    source: "/use-cases/grow-international-revenue",
+    destination: "/use-cases#grow-international-revenue",
+  },
+  {
+    source: "/use-cases/modernize-customer-engagement",
+    destination: "/use-cases#modernize-customer-engagement",
+  },
+  {
+    source: "/use-cases/secure-messaging-traffic",
+    destination: "/use-cases#secure-messaging-traffic",
+  },
+  {
+    source: "/use-cases/scale-across-markets",
+    destination: "/use-cases#scale-across-markets",
+  },
+  {
+    source: "/use-cases/build-resilient-infrastructure",
+    destination: "/use-cases#build-resilient-infrastructure",
+  },
+  {
+    source: "/use-cases/launch-new-digital-services",
+    destination: "/use-cases#launch-new-digital-services",
+  },
+];

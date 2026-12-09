@@ -8,6 +8,7 @@ import {
   SOLUTION_PAGES,
   USE_CASE_PAGES,
   marketingChildPath,
+  marketingSectionPath,
 } from "@/constants/marketing-pages";
 import {
   HOME_BLUEPRINT,
@@ -93,7 +94,9 @@ describe("marketing catalog sync", () => {
       ROUTES.solutions,
       ...children(ROUTES.solutions, SOLUTION_PAGES),
       ROUTES.useCases,
-      ...children(ROUTES.useCases, USE_CASE_PAGES),
+      ...USE_CASE_PAGES.map((page) =>
+        marketingSectionPath(ROUTES.useCases, page.slug),
+      ),
       ROUTES.whyTelecelGlobal,
       ROUTES.insights,
       ROUTES.insights,

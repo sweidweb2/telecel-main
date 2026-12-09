@@ -4,12 +4,8 @@ import { UseCaseSections } from "@/components/marketing/use-case-sections";
 import { UseCasesCta } from "@/components/marketing/use-cases-cta";
 import { UseCasesHero } from "@/components/marketing/use-cases-hero";
 import { USE_CASE_INSIGHT_CATEGORY } from "@/constants/blog-categories";
-import {
-  USE_CASE_PAGES,
-  marketingChildPath,
-} from "@/constants/marketing-pages";
+import { USE_CASE_PAGES } from "@/constants/marketing-pages";
 import { USE_CASES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
-import { ROUTES } from "@/constants/routes";
 import { USE_CASES } from "@/constants/text-pack";
 import { getInsightsByCategoryLabel } from "@/data/insights";
 
@@ -38,7 +34,6 @@ export default async function Page() {
           headline: USE_CASES[page.slug].headline,
           summary: USE_CASES[page.slug].summary,
           services: USE_CASES[page.slug].services,
-          href: marketingChildPath(ROUTES.useCases, page.slug),
         }))}
       />
       <LatestInsightsSection

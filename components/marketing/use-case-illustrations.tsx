@@ -32,7 +32,7 @@ import {
   type LucideProps,
 } from "lucide-react";
 
-import type { UseCaseSlug } from "@/components/marketing/objects/wiring-object";
+import type { UseCaseSlug } from "@/constants/text-pack";
 
 /**
  * Use-case section illustrations: a dashed brand frame, white icon tiles

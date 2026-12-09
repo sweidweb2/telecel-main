@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { UseCaseIllustration } from "@/components/marketing/use-case-illustrations";
-import type { UseCaseSlug } from "@/components/marketing/objects/wiring-object";
+import type { UseCaseSlug } from "@/constants/text-pack";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +12,6 @@ type UseCaseSectionItem = {
   headline: string;
   summary: string;
   services: readonly string[];
-  /** Existing per-slug detail page, kept live during the single-page move. */
-  href: string;
 };
 
 /**
@@ -88,12 +86,6 @@ export function UseCaseSections({
                   >
                     Contact an expert
                     <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
-                  <Link
-                    href={item.href}
-                    className="text-sm font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
-                  >
-                    Explore the use case
                   </Link>
                 </div>
               </div>

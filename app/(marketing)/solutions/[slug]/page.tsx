@@ -9,6 +9,7 @@ import { HOME, SOLUTIONS, SOLUTIONS_CTA } from "@/constants/text-pack";
 import {
   USE_CASE_PAGES,
   marketingChildPath,
+  marketingSectionPath,
 } from "@/constants/marketing-pages";
 import {
   SOLUTION_BLUEPRINTS,
@@ -39,7 +40,7 @@ export default async function Page({ params }: PageProps<"/solutions/[slug]">) {
   if (!config || !journey) notFound();
   const pack = SOLUTIONS[slug as keyof typeof SOLUTIONS];
   const related = journey.related.map((relatedSlug) => ({
-    href: marketingChildPath(ROUTES.useCases, relatedSlug),
+    href: marketingSectionPath(ROUTES.useCases, relatedSlug),
     title:
       USE_CASE_PAGES.find((page) => page.slug === relatedSlug)?.title ??
       relatedSlug,

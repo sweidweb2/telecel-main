@@ -5,7 +5,6 @@ import { Container } from "@/components/layout/container";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import { PlatformHero } from "@/components/marketing/platform-hero";
-import { PlatformLayersInteractive } from "@/components/marketing/platform-layers-interactive";
 import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import {
   SERVICE_PILLAR_PAGES,
@@ -20,24 +19,21 @@ export const metadata = marketingPageMetadata(PLATFORM_BLUEPRINT);
 const TITLE_ID = "platform-title";
 
 /**
- * Platform (approved text pack): One Global B2B Platform with the five
- * layers as one interconnected model, the layer table, and How We Work.
+ * Platform (approved text pack): One Global B2B Platform hero, How We Work,
+ * then the layer table.
  */
 export default function Page() {
   return (
     <main>
       <PlatformHero titleId={TITLE_ID} />
 
-      <section
-        aria-label="The five platform layers"
-        className="border-b bg-background text-ink"
-      >
-        <Container className="py-12 lg:py-16">
-          <PlatformLayersInteractive labelledBy={TITLE_ID} />
-        </Container>
-      </section>
+      <CableLineProcess />
 
-      <section aria-labelledby="platform-lines" className="border-b">
+      {/* Same warm gradient as the hero above. */}
+      <section
+        aria-labelledby="platform-lines"
+        className="border-b bg-gradient-to-b from-[#f2efee] to-white text-[#171717]"
+      >
         <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-4">
             <h2
@@ -77,8 +73,6 @@ export default function Page() {
           </ol>
         </Container>
       </section>
-
-      <CableLineProcess />
 
       <DarkBandCta />
     </main>

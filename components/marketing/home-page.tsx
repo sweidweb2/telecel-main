@@ -23,7 +23,7 @@ import { InsightCard } from "@/components/marketing/insights/insight-card";
 import { PillarCards } from "@/components/marketing/pillar-cards";
 import { approvedClaims } from "@/constants/evidence";
 import { HERO_FILM_ENABLED } from "@/constants/hero-film";
-import { marketingChildPath } from "@/constants/marketing-pages";
+import { marketingSectionPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import type { HomeContent } from "@/constants/page-content";
 import { HOME, PLATFORM } from "@/constants/text-pack";
@@ -239,7 +239,7 @@ export function HomePage({
                 style={vars({ "--i": i })}
               >
                 <Link
-                  href={marketingChildPath(ROUTES.useCases, OUTCOME_LINKS[i])}
+                  href={marketingSectionPath(ROUTES.useCases, OUTCOME_LINKS[i])}
                   className="group relative grid gap-2 overflow-hidden py-7 focus-visible:-outline-offset-4 focus-visible:outline-ink sm:grid-cols-12 sm:items-center sm:gap-8 lg:py-9"
                 >
                   <span
