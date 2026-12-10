@@ -103,9 +103,6 @@ export function CoverageMatrix({ className }: { className?: string }) {
               Solutions by customer
             </h2>
           </div>
-          <p className="m-0 mb-2 text-[17px] text-[#5c5c59] dark:text-muted-foreground">
-            Numbers show priority order.
-          </p>
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] items-start gap-x-5 gap-y-10">

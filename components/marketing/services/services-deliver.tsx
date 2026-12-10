@@ -3,9 +3,19 @@
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
-import { marketingChildPath } from "@/constants/marketing-pages";
+import {
+  SERVICE_PILLAR_PAGES,
+  marketingChildPath,
+} from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
-import { PLATFORM, type PillarSlug } from "@/constants/text-pack";
+import { SERVICE_PILLARS } from "@/constants/service-pillars";
+import {
+  HOME,
+  PILLAR_ORDER,
+  PILLAR_SHORT,
+  PLATFORM,
+  type PillarSlug,
+} from "@/constants/text-pack";
 
 /**
  * Services hub, "What we deliver" (design reference: What we deliver,
@@ -17,85 +27,28 @@ import { PLATFORM, type PillarSlug } from "@/constants/text-pack";
 type Service = {
   slug: PillarSlug;
   name: string;
+  /** Short name for the layer labels (from the approved Explore CTAs). */
+  short: string;
   description: string;
   bullets: readonly string[];
   href: string;
+  cta: string;
 };
 
-const href = (slug: PillarSlug) => marketingChildPath(ROUTES.services, slug);
-
-/** One list for the five services, in layer order (top layer first). */
-const SERVICES: readonly Service[] = [
-  {
-    slug: "cloud-data-centre",
-    name: "Cloud",
-    description:
-      "Modernize infrastructure through managed cloud, professional services, public and private cloud, colocation and data centre solutions.",
-    bullets: [
-      "Cloud Managed Services",
-      "Cloud Professional Services",
-      "Public & Private Cloud",
-      "Colocation",
-    ],
-    href: href("cloud-data-centre"),
-  },
-  {
-    slug: "cybersecurity",
-    name: "Cybersecurity",
-    // DRAFT COPY: description and bullets from the design reference.
-    description:
-      "Protect users, networks and data with managed monitoring, threat response and expert guidance.",
-    bullets: [
-      "Managed Detection & Response",
-      "Network Security",
-      "Identity & Access",
-      "Security Assessment",
-    ],
-    href: href("cybersecurity"),
-  },
-  {
-    slug: "iot-digital-services",
-    name: "Digital Services",
-    // DRAFT COPY: description and bullets from the design reference.
-    description:
-      "Move everyday operations online with digital tools that are built, integrated and run for you.",
-    bullets: [
-      "Application Development",
-      "Systems Integration",
-      "Workplace Tools",
-      "Data & Analytics",
-    ],
-    href: href("iot-digital-services"),
-  },
-  {
-    slug: "network-enterprise-connectivity",
-    name: "Connectivity",
-    // DRAFT COPY: description and bullets from the design reference.
-    description:
-      "Link offices, carriers and data centres across borders on one managed network.",
-    bullets: [
-      "International Private Lines",
-      "Dedicated Internet Access",
-      "SD-WAN",
-      "IP Transit",
-    ],
-    href: href("network-enterprise-connectivity"),
-  },
-  {
-    slug: "interactions-voice-messaging",
-    name: "Interactions",
-    // DRAFT COPY: description and bullets from the design reference.
-    description:
-      "Reach customers on the channels they already use, from voice to messaging.",
-    bullets: [
-      "Contact Centre",
-      "Business Messaging",
-      "Voice Services",
-      "Conversational Assistants",
-    ],
-    href: href("interactions-voice-messaging"),
-  },
-];
+/**
+ * One entry per pillar, in the approved order (top layer first), built only
+ * from approved copy: the pillar name, its homepage pillar copy and CTA,
+ * and its approved sitemap sub-services (held items are dropped).
+ */
+const SERVICES: readonly Service[] = PILLAR_ORDER.map((slug) => ({
+  slug,
+  name: SERVICE_PILLAR_PAGES.find((page) => page.slug === slug)!.title,
+  short: PILLAR_SHORT[slug],
+  description: HOME.pillars.items[slug].copy,
+  bullets: SERVICE_PILLARS[slug].groups.map((group) => group.name),
+  href: marketingChildPath(ROUTES.services, slug),
+  cta: HOME.pillars.items[slug].cta,
+}));
 
 /** Same slab, 12 copies stepped down 2px to build its side faces. */
 const SIDE_OFFSETS = [24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2];
@@ -257,7 +210,7 @@ export function ServicesDeliver() {
                   ))}
                 </ul>
                 <Link href={service.href} className="wwd-cta">
-                  Explore {service.name}
+                  {service.cta}
                 </Link>
               </div>
             ))}
@@ -373,11 +326,11 @@ export function ServicesDeliver() {
                   aria-controls={`wwd-panel-${i}`}
                   tabIndex={i === active ? 0 : -1}
                   className="wwd-svc"
-                  data-label={service.name}
+                  data-label={service.short}
                   onClick={() => select(i)}
                   onKeyDown={(event) => onKeyDown(event, i)}
                 >
-                  {service.name}
+                  {service.short}
                 </button>
               ))}
             </div>

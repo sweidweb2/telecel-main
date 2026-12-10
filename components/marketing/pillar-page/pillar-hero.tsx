@@ -64,19 +64,17 @@ const CARD_GROUPS = 4;
 
 /**
  * Pillar hero: breadcrumb, pillar pill, approved headline and intro, the
- * CTA, and a facts row derived from the catalogue. On the right, the
+ * CTA. On the right, the
  * pillar photo with a floating "included" card that jumps to each group.
  */
 export function PillarHero({
   pillar,
   title,
-  audiences,
   contactHref,
   servicesId,
 }: {
   pillar: ServicePillar;
   title: string;
-  audiences: number;
   contactHref: string;
   /** Anchor of the services section. */
   servicesId: string;
@@ -85,11 +83,6 @@ export function PillarHero({
   const photo = HERO_PHOTO[pillar.slug];
   const shown = pillar.groups.slice(0, CARD_GROUPS);
   const more = pillar.groups.length - shown.length;
-  const facts = [
-    { value: pillar.subServices.length, label: "Services" },
-    { value: pillar.groups.length, label: "Service areas" },
-    { value: audiences, label: "Customer types" },
-  ];
 
   return (
     <section
@@ -154,25 +147,9 @@ export function PillarHero({
                   FOCUS,
                 )}
               >
-                Explore the services
+                {HOME.hero.primaryCta}
               </a>
             </div>
-
-            <dl className="mt-12 grid max-w-[520px] grid-cols-3 border-t border-ink/15 pt-6">
-              {facts.map((fact, i) => (
-                <div
-                  key={fact.label}
-                  className={cn(i > 0 && "border-l border-ink/15 pl-5")}
-                >
-                  <dd className="m-0 font-heading text-[2.25rem] leading-none font-medium tracking-[-0.02em]">
-                    {pad(fact.value)}
-                  </dd>
-                  <dt className="mt-2 text-[13px] font-medium text-muted-foreground">
-                    {fact.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
           </div>
 
           <div className="relative min-w-0">
@@ -195,7 +172,7 @@ export function PillarHero({
               className="relative mx-4 -mt-24 rounded-[16px] bg-background p-5 shadow-[0_24px_60px_-28px_rgb(23_23_23/0.45)] ring-1 ring-hairline sm:mx-8 sm:p-6 lg:absolute lg:-bottom-10 lg:-left-6 lg:mx-0 lg:mt-0 lg:w-[min(360px,80%)]"
             >
               <p className="m-0 flex items-center justify-between text-[13px] font-semibold text-muted-foreground">
-                Included
+                Services
                 <span className="font-mono text-xs text-[#df2022] dark:text-brand">
                   {pad(pillar.groups.length)}
                 </span>

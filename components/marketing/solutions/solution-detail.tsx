@@ -158,7 +158,7 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
               <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
                 <PrimaryCta href={salesHref}>{journey.ctaLabel}</PrimaryCta>
                 <SecondaryCta href="#priority-routes">
-                  View priority routes
+                  Priority routes
                 </SecondaryCta>
               </div>
             </div>
@@ -182,10 +182,6 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
               <h2 id="priority-routes-title" className={cn(H2, "mt-4")}>
                 Priority routes
               </h2>
-              <p className="mt-5 max-w-[30ch] leading-[1.65] text-muted-foreground">
-                {pack.routes.length} routes across {rows.length} service lines,
-                in priority order.
-              </p>
             </div>
           </div>
 

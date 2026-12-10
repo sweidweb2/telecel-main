@@ -81,7 +81,6 @@ export function ServicePillarPage({
       <PillarHero
         pillar={pillar}
         title={title}
-        audiences={buyers.length}
         contactHref={contactHref}
         servicesId={SERVICES_ID}
       />

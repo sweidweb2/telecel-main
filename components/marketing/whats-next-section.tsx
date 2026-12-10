@@ -6,7 +6,13 @@ import { Container } from "@/components/layout/container";
 import { marketingChildPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SITE_CTAS } from "@/constants/site-nav";
-import { PILLAR_ORDER, PILLAR_SHORT } from "@/constants/text-pack";
+import {
+  CONTACT,
+  HOME,
+  PILLAR_ORDER,
+  PILLAR_SHORT,
+  PLATFORM,
+} from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 type WhatsNextSectionProps = {
@@ -14,18 +20,22 @@ type WhatsNextSectionProps = {
   className?: string;
 };
 
+/** Approved copy only: the platform line and the contact page intro. */
 const COLUMNS = [
   {
-    title: "See the platform",
-    copy: "Explore how cloud, security, digital services, connectivity and interactions work together as one managed platform.",
-    link: { label: "Explore the platform", href: ROUTES.platform },
+    title: PLATFORM.headline,
+    copy: PLATFORM.lines.commercial,
+    link: { label: PLATFORM.title, href: ROUTES.platform },
   },
   {
-    title: "Talk to us",
-    copy: "Speak with a Telecel Global specialist about the services your next project needs.",
-    link: { label: "Contact us", href: SITE_CTAS.talkToSales.href },
+    title: CONTACT.hero,
+    copy: CONTACT.intro,
+    link: { label: CONTACT.cta, href: SITE_CTAS.talkToSales.href },
   },
 ] as const;
+
+/** The approved closing headline, its last two words in red. */
+const HEADLINE_WORDS = HOME.final.headline.split(" ");
 
 /**
  * Closing "What's next?" band for the services hub: three ruled columns on
@@ -57,7 +67,10 @@ export function WhatsNextSection({
           id={titleId}
           className="text-center font-heading text-[length:clamp(2.25rem,4.5vw,3.25rem)] leading-tight font-medium tracking-[-0.02em]"
         >
-          What’s <span className="text-[var(--brand-on-night)]">next?</span>
+          {HEADLINE_WORDS.slice(0, -2).join(" ")}{" "}
+          <span className="text-[var(--brand-on-night)]">
+            {HEADLINE_WORDS.slice(-2).join(" ")}
+          </span>
         </h2>
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
@@ -76,10 +89,7 @@ export function WhatsNextSection({
             </Column>
           ))}
 
-          <Column
-            title="Go straight to a service"
-            copy="Already know what you need? Jump to the service and see what it covers."
-          >
+          <Column title={HOME.pillars.title} copy={HOME.hero.serviceLine}>
             <ul className="flex flex-wrap gap-2">
               {PILLAR_ORDER.map((slug) => (
                 <li key={slug}>

@@ -9,6 +9,7 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SITE_CTAS } from "@/constants/site-nav";
+import { HOME, PLATFORM } from "@/constants/text-pack";
 
 import photo from "@/public/images/marketing/services-connected.webp";
 
@@ -21,7 +22,7 @@ const TILES = [
     title: page.title,
     href: marketingChildPath(ROUTES.services, page.slug),
   })),
-  { title: "Not sure where to start?", href: SITE_CTAS.talkToSales.href },
+  { title: SITE_CTAS.talkToSales.label, href: SITE_CTAS.talkToSales.href },
 ];
 
 /**
@@ -40,7 +41,7 @@ export function ServicesConnected() {
           id="services-connected"
           className="text-center font-heading text-[length:clamp(2rem,4.4vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-balance"
         >
-          Keep your business connected
+          {HOME.challenge.headline}
         </h2>
 
         {/* Photo with the red card overlapping its right edge on desktop. */}
@@ -57,12 +58,10 @@ export function ServicesConnected() {
           </div>
           <div className="relative -mt-10 mx-3 rounded-2xl bg-[#111111] p-7 text-white sm:mx-8 sm:p-10 lg:mx-0 lg:-ml-[7%] lg:w-[49%] lg:p-10">
             <h3 className="font-heading text-[length:clamp(1.75rem,3vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.02em]">
-              One managed relationship
+              {PLATFORM.lines.operator}
             </h3>
-            <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.5] text-white/95">
-              Start with the services your business needs today. Then add cloud,
-              security, IoT and more as you grow, all through one Telecel Global
-              team.
+            <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.6] text-white/90">
+              {HOME.challenge.body}
             </p>
             <Link
               href={SITE_CTAS.talkToSales.href}

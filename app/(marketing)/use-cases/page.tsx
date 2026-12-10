@@ -39,7 +39,7 @@ export default async function Page() {
       <LatestInsightsSection
         articles={insights}
         limit={6}
-        title="Insights on these use cases"
+        title="Insights"
         className="bg-surface"
       />
       <UseCasesCta className="bg-surface" />

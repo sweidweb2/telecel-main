@@ -73,7 +73,7 @@ export function ConnectedCta({
         <div className="flex min-h-[440px] min-w-0 flex-[0_1_640px] max-[1180px]:min-h-0 flex-col justify-between gap-10 py-[clamp(32px,4.2vw,60px)] pl-[clamp(28px,4.2vw,60px)] max-[1180px]:pr-[clamp(28px,4.2vw,60px)]">
           <div className="flex flex-col gap-5">
             <p className="m-0 text-[17px] font-semibold text-[#c81a1c] dark:text-brand">
-              Let’s talk
+              Contact
             </p>
             <h2
               id="cta-title"

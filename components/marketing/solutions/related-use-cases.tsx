@@ -80,7 +80,7 @@ export function RelatedUseCases({
             href={allHref}
             className="group flex min-h-11 items-center gap-3 rounded-sm text-[18px] font-semibold text-ink no-underline transition-colors hover:text-[#c81a1c] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-ink dark:hover:text-brand"
           >
-            <span>All use cases</span>
+            <span>Use Cases</span>
             <Arrow className="size-5 transition-transform duration-200 group-hover:translate-x-[5px] motion-reduce:transition-none" />
           </Link>
         </div>

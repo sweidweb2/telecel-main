@@ -28,10 +28,6 @@ export function RouteMap({ slug }: { slug: SolutionSlug }) {
     <figure className="rounded-[24px] bg-background p-5 ring-1 ring-hairline sm:p-7">
       <figcaption className="flex items-center justify-between gap-4 border-b border-hairline pb-4 text-[13px] font-medium text-muted-foreground">
         <span>Priority routes</span>
-        <span className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-px w-5 bg-brand" />
-          {priority.length} of {PILLAR_ORDER.length} service lines
-        </span>
       </figcaption>
 
       <div className="mt-5 grid grid-cols-[auto_minmax(2rem,1fr)_minmax(0,1.6fr)] items-stretch">

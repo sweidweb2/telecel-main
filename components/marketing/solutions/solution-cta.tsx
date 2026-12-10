@@ -62,7 +62,7 @@ export function SolutionCta({
             ))}
           </svg>
           <p className="absolute top-[clamp(32px,5vw,64px)] left-[clamp(32px,5vw,64px)] m-0 text-[17px] font-semibold text-[#c81a1c] dark:text-brand">
-            Let’s talk
+            Contact
           </p>
           <h2
             id="cta-title"

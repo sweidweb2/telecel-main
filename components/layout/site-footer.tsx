@@ -9,7 +9,6 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SITE_LEGAL_LINKS, SITE_NAV } from "@/constants/site-nav";
-import { BRAND_IDEA } from "@/constants/text-pack";
 
 const LINK =
   "inline-flex min-h-10 items-center text-[15px] text-muted-foreground transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -20,8 +19,8 @@ const HEAD =
 type Column = { title: string; links: { href: string; label: string }[] };
 
 /**
- * Light footer: the brand column (logo and the "Connecting Energies" closing
- * line) beside Services, Solutions and the rest of the site,
+ * Light footer: the brand column (logo) beside Services, Solutions and the
+ * rest of the site,
  * then the legal row. Nothing here is invented copy.
  */
 export function SiteFooter() {
@@ -42,9 +41,12 @@ export function SiteFooter() {
     },
     {
       title: "Telecel Global",
-      links: SITE_NAV.filter(
-        (s) => s.href !== ROUTES.services && s.href !== ROUTES.solutions,
-      ).map((s) => ({ href: s.href, label: s.label })),
+      links: [
+        { href: ROUTES.home, label: "Home" },
+        ...SITE_NAV.filter(
+          (s) => s.href !== ROUTES.services && s.href !== ROUTES.solutions,
+        ).map((s) => ({ href: s.href, label: s.label })),
+      ],
     },
   ];
 
@@ -54,10 +56,6 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-8">
           <div className="col-span-2 lg:col-span-4">
             <Logo size="lg" />
-            {/* Brand idea, used once as the closing line (text pack, Brand use). */}
-            <p className="mt-6 font-heading text-[1.375rem] font-medium tracking-[-0.01em] text-ink">
-              {BRAND_IDEA}
-            </p>
           </div>
           {columns.map((column, i) => (
             <nav

@@ -58,13 +58,12 @@ function navLinksFromPaths(
   }));
 }
 
-/** Approved top navigation (brief §02), with Home as an explicit first item. */
+/**
+ * Approved top navigation (brief §02): Platform | Services | Solutions |
+ * Use Cases | Why Telecel Global | Insights | Contact. Home is reached
+ * through the logo.
+ */
 export const SITE_NAV: readonly SiteNavSection[] = [
-  {
-    label: "Home",
-    href: ROUTES.home,
-    live: true,
-  },
   {
     label: "Platform",
     href: PLATFORM_PAGE.path,

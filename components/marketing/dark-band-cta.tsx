@@ -59,7 +59,7 @@ export function DarkBandCta({ id = "cta", className }: DarkBandCtaProps) {
 
           <div className="relative flex max-w-[940px] flex-col gap-5 sm:gap-7">
             <p className="text-[13px] font-semibold tracking-[0.18em] text-white/85 uppercase">
-              Let’s talk
+              Contact
             </p>
             <h2
               id={titleId}

@@ -16,12 +16,7 @@ import { submitInquiry } from "@/actions/inquiries";
 import { TurnstileWidget } from "@/components/security/turnstile-widget";
 import Link from "next/link";
 
-import {
-  IsoEnvelopeCheck,
-  IsoReply,
-  IsoRoute,
-  IsoSpecialist,
-} from "@/components/marketing/contact-thanks-icons";
+import { IsoEnvelopeCheck } from "@/components/marketing/contact-thanks-icons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -241,11 +236,9 @@ export function ContactForm({
         <AlertDialogContent className="data-[size=default]:max-w-md data-[size=default]:sm:max-w-md">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-lg">
-              {CONTACT.confirm.title}
+              {CONTACT_UI.confirmTitle}
             </AlertDialogTitle>
-            <AlertDialogDescription>
-              {CONTACT.confirm.body}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{CONTACT.intro}</AlertDialogDescription>
           </AlertDialogHeader>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-hairline pt-4 text-sm">
             {summary.map((row) => (
@@ -259,7 +252,7 @@ export function ContactForm({
           </dl>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isPending}>
-              {CONTACT.confirm.edit}
+              {CONTACT_UI.edit}
             </AlertDialogCancel>
             <AlertDialogAction onClick={onConfirmSend} disabled={isPending}>
               {isPending ? (
@@ -268,7 +261,7 @@ export function ContactForm({
                   Sending…
                 </>
               ) : (
-                CONTACT.confirm.send
+                CONTACT_UI.send
               )}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -620,7 +613,18 @@ function labelFor(
   return options.find((option) => option.value === value)?.label ?? value ?? "";
 }
 
-const STEP_ICONS = [IsoRoute, IsoSpecialist, IsoReply];
+/**
+ * Interface labels for the form's confirm step and thank-you actions. They
+ * are controls, not marketing copy, so they live here rather than in the
+ * approved text pack; every message the visitor reads comes from the pack.
+ */
+const CONTACT_UI = {
+  confirmTitle: "Send your request?",
+  edit: "Edit details",
+  send: "Confirm and send",
+  home: "Home",
+  again: "Send another request",
+} as const;
 
 function ContactThanks({
   headingRef,
@@ -639,41 +643,21 @@ function ContactThanks({
       className="rounded-lg border border-hairline bg-surface px-6 py-10 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 sm:px-10"
     >
       <IsoEnvelopeCheck className="size-20" />
-      <p className="mt-6 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-        {CONTACT.thanks.eyebrow}
-      </p>
+      {/* The approved confirmation (text pack, final CTA section). */}
       <Heading
         ref={headingRef}
         tabIndex={-1}
         level="section"
-        className="mt-3 max-w-[24ch] outline-none"
+        className="mt-6 max-w-[30ch] outline-none"
       >
-        {CONTACT.thanks.title}
+        {HOME.final.confirmation}
       </Heading>
-      <p className="mt-4 max-w-[52ch] leading-7 text-muted-foreground">
-        {CONTACT.thanks.body}
-      </p>
-      {/* Server-supplied confirmation, kept for screen readers and context. */}
+      {/* Server-supplied message only when it differs (e.g. a fallback). */}
       {message !== HOME.final.confirmation ? (
-        <p className="mt-2 max-w-[52ch] text-sm leading-6 text-muted-foreground">
+        <p className="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
           {message}
         </p>
       ) : null}
-
-      <ol className="mt-8 grid gap-3 border-t border-hairline pt-6 sm:grid-cols-3">
-        {CONTACT.thanks.steps.map((step, index) => {
-          const Icon = STEP_ICONS[index] ?? IsoRoute;
-          return (
-            <li
-              key={step}
-              className="flex items-start gap-3 sm:flex-col sm:gap-2"
-            >
-              <Icon className="size-10 shrink-0" />
-              <span className="text-sm leading-6">{step}</span>
-            </li>
-          );
-        })}
-      </ol>
 
       <div className="mt-8 flex flex-wrap gap-3">
         {showHomeLink ? (
@@ -681,7 +665,7 @@ function ContactThanks({
             href={ROUTES.home}
             className={buttonVariants({ className: "h-11 px-5" })}
           >
-            {CONTACT.thanks.home}
+            {CONTACT_UI.home}
           </Link>
         ) : null}
         <Button
@@ -690,7 +674,7 @@ function ContactThanks({
           className="h-11 px-5"
           onClick={onSendAnother}
         >
-          {CONTACT.thanks.again}
+          {CONTACT_UI.again}
         </Button>
       </div>
     </div>

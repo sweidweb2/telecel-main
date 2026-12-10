@@ -26,7 +26,7 @@ import { HERO_FILM_ENABLED } from "@/constants/hero-film";
 import { marketingSectionPath } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import type { HomeContent } from "@/constants/page-content";
-import { HOME, PLATFORM } from "@/constants/text-pack";
+import { BRAND_IDEA, HOME, PLATFORM } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 import type { ArticleListItem } from "@/types/article";
 
@@ -444,6 +444,12 @@ export function HomePage({
               </h2>
               <p className="mt-6 max-w-[40ch] text-lg leading-8 text-white/75">
                 {home.final.body}
+              </p>
+              {/* The brand idea, used once on the site as the closing line
+                  (text pack, Brand use). */}
+              <p className="mt-12 flex items-center gap-4 font-heading text-[1.5rem] font-medium tracking-[-0.01em] text-white">
+                <span aria-hidden="true" className="h-px w-10 bg-[#e32526]" />
+                {BRAND_IDEA}
               </p>
             </div>
           </div>

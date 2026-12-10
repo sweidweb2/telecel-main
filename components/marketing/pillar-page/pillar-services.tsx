@@ -54,10 +54,6 @@ export function PillarServices({
               {title}
             </h2>
           </div>
-          <p className="m-0 mb-2 text-[17px] text-muted-foreground">
-            {pillar.subServices.length} services across {pillar.groups.length}{" "}
-            areas
-          </p>
         </div>
 
         <ol className="mt-12 border-t border-ink lg:mt-14">

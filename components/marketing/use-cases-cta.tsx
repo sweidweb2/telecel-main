@@ -128,7 +128,7 @@ export function UseCasesCta({
 
           <div className="relative flex max-w-[760px] flex-col gap-4 sm:gap-5">
             <p className="text-[13px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-              Let’s talk
+              Contact
             </p>
             <h2
               id={titleId}

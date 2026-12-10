@@ -908,22 +908,4 @@ export const CONTACT = {
     "Interactions, Voice & Messaging",
     "Partnership / Other",
   ],
-  confirm: {
-    title: "Send your request?",
-    body: "Please check your details. We will use them to route your request to the right team.",
-    edit: "Edit details",
-    send: "Confirm and send",
-  },
-  thanks: {
-    eyebrow: "Request received",
-    title: "Thank you for reaching out.",
-    body: "Your request is with Telecel Global. A member of our team will review it and get back to you shortly.",
-    steps: [
-      "We route your request to the right specialist team.",
-      "A specialist reviews your business need.",
-      "We get back to you by your preferred contact method.",
-    ],
-    home: "Back to home",
-    again: "Send another request",
-  },
 } as const;

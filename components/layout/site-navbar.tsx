@@ -15,8 +15,8 @@ import { SITE_CTAS, SITE_NAV } from "@/constants/site-nav";
  * the slim `site-nav` → `marketing-pages` catalog, never `page-blueprints`.
  */
 export function SiteNavbar() {
-  // Contact stays off the bar. Talk to Sales already opens that page.
-  const items = SITE_NAV.filter((item) => item.href !== ROUTES.contact);
+  // The approved seven items (brief §02); Home is the logo.
+  const items = SITE_NAV;
 
   return (
     <SiteHeaderShell>

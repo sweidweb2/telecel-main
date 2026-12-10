@@ -98,7 +98,7 @@ export function SolutionsHubHero({
                 href={`#${matrixId}`}
                 className="rounded-sm text-[15px] font-semibold text-[#171717] underline decoration-[#171717]/25 underline-offset-[6px] transition-colors hover:decoration-[#171717] focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-[#171717]"
               >
-                Compare priority routes
+                Priority routes
               </Link>
             </div>
           </div>
