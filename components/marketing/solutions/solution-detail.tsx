@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -25,6 +24,7 @@ import {
 } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
+import { RelatedUseCases } from "./related-use-cases";
 import { RouteMap } from "./route-map";
 import { SolutionCta } from "./solution-cta";
 import { USE_CASE_PHOTOS } from "./use-case-photos";
@@ -258,85 +258,18 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
         </Container>
       </section>
 
-      {/* 3 · Related use cases */}
-      {related.length > 0 ? (
-        <section
-          aria-labelledby="related-title"
-          className={cn("border-b border-hairline", TINT)}
-        >
-          <Container className="py-16 lg:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <Eyebrow>{page.title}</Eyebrow>
-                <h2 id="related-title" className={cn(H2, "mt-4")}>
-                  Use Cases
-                </h2>
-              </div>
-              <Link
-                href={ROUTES.useCases}
-                className={cn(
-                  "group inline-flex items-center gap-2 rounded-sm text-[15px] font-semibold",
-                  FOCUS_RING,
-                )}
-              >
-                All use cases
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
-                />
-              </Link>
-            </div>
-            <ul
-              className={cn(
-                "mt-10 grid gap-4 lg:mt-12",
-                related.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2",
-              )}
-            >
-              {related.map(({ slug: useCase, title, index }) => {
-                const photo = USE_CASE_PHOTOS[useCase];
-                return (
-                  <li key={useCase}>
-                    <Link
-                      href={marketingSectionPath(ROUTES.useCases, useCase)}
-                      className={cn(
-                        "group flex h-full flex-col overflow-hidden rounded-[20px] bg-background ring-1 ring-hairline transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgb(23_23_23/0.35)]",
-                        FOCUS_RING,
-                      )}
-                    >
-                      <span className="relative block aspect-[16/10] overflow-hidden bg-ink/5">
-                        <Image
-                          src={`${photo.src}?auto=format&fit=crop&w=960&h=600&q=70`}
-                          alt=""
-                          fill
-                          unoptimized
-                          sizes="(max-width: 768px) 92vw, 30vw"
-                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.04]"
-                          style={{ objectPosition: photo.position }}
-                        />
-                        <span className="absolute top-4 left-4 rounded-full bg-[var(--night)]/75 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
-                          Use case {pad(index + 1)}
-                        </span>
-                      </span>
-                      <span className="flex flex-1 flex-col p-6 sm:p-7">
-                        <span className="flex items-start justify-between gap-4 font-heading text-xl leading-tight font-medium tracking-[-0.01em]">
-                          {title}
-                          <ArrowRightIcon
-                            aria-hidden="true"
-                            className="mt-1 size-4 shrink-0 -rotate-45 text-ink transition-[rotate,color] duration-300 group-hover:rotate-0 group-hover:text-brand"
-                          />
-                        </span>
-                        <span className="mt-3 text-[15px] leading-[1.6] text-muted-foreground">
-                          {USE_CASES[useCase].headline}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </Container>
-        </section>
-      ) : null}
+      {/* 3 · Related use cases: photo frame beside the list */}
+      <RelatedUseCases
+        eyebrow={page.title}
+        allHref={ROUTES.useCases}
+        items={related.map(({ slug: useCase, title, index }) => ({
+          href: marketingSectionPath(ROUTES.useCases, useCase),
+          title,
+          headline: USE_CASES[useCase].headline,
+          index,
+          photo: USE_CASE_PHOTOS[useCase],
+        }))}
+      />
 
       {/* 4 · The other audiences */}
       <section aria-labelledby="other-solutions-title" className={PLAIN}>
