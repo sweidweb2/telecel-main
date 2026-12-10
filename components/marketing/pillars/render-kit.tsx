@@ -28,6 +28,19 @@ export function kit(prefix: string) {
   };
 }
 
+/**
+ * Glow filter region in user space. A bounding-box region collapses to
+ * nothing on perfectly straight lines (zero height or width), which would
+ * hide them, so the glows use one generous fixed region instead.
+ */
+const USER_SPACE = {
+  filterUnits: "userSpaceOnUse",
+  x: -1000,
+  y: -1000,
+  width: 4000,
+  height: 4000,
+} as const;
+
 /** Put inside each <svg>. */
 export function RenderDefs({ prefix }: { prefix: string }) {
   const id = (name: string) => `${prefix}-${name}`;
@@ -78,14 +91,7 @@ export function RenderDefs({ prefix }: { prefix: string }) {
         <stop offset="1" stopColor="#e32526" stopOpacity="0" />
       </radialGradient>
       {/* red glow for lit parts */}
-      <filter
-        id={id("glow")}
-        x="-50%"
-        y="-50%"
-        width="200%"
-        height="200%"
-        colorInterpolationFilters="sRGB"
-      >
+      <filter id={id("glow")} {...USER_SPACE} colorInterpolationFilters="sRGB">
         <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b" />
         <feColorMatrix
           in="b"
@@ -99,7 +105,7 @@ export function RenderDefs({ prefix }: { prefix: string }) {
         </feMerge>
       </filter>
       {/* faint white bloom for active outlines */}
-      <filter id={id("soft-glow")} x="-30%" y="-30%" width="160%" height="160%">
+      <filter id={id("soft-glow")} {...USER_SPACE}>
         <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b" />
         <feMerge>
           <feMergeNode in="b" />

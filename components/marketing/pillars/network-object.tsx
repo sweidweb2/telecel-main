@@ -364,7 +364,6 @@ const CLOUD_TRANSFORM = "translate(320 200) scale(1.3) translate(-324 -216)";
 const DEVICE_TRAVEL = 340;
 
 /** Opacity of elements that belong to the other topologies. */
-const GHOST = 0.16;
 
 const STYLES = `
 .neo-root .neo-g{opacity:0;transition:opacity 500ms ${EASE}}
@@ -374,7 +373,7 @@ const STYLES = `
 .neo-root .neo-f{opacity:0;transition:opacity 400ms ${EASE}}
 .neo-root[data-revealed="true"] .neo-f[data-on="true"]{opacity:1;transition-delay:220ms}
 .neo-root .neo-n{opacity:0;transform:scale(.9);transform-box:fill-box;transform-origin:center;transition:opacity 300ms ${EASE},transform 500ms ${EASE}}
-.neo-root[data-revealed="true"] .neo-n{opacity:${GHOST};transform:scale(.94)}
+.neo-root[data-revealed="true"] .neo-n{opacity:0;transform:scale(.94)}
 .neo-root[data-revealed="true"] .neo-n[data-on="true"]{opacity:1;transform:scale(1);transition-delay:120ms}
 .neo-root .neo-pk{stroke-dasharray:.05 1;stroke-dashoffset:.05;opacity:0;animation:neo-flow 1400ms linear infinite;animation-play-state:paused}
 .neo-root[data-revealed="true"][data-live="true"] .neo-pk{animation-play-state:running}
@@ -396,7 +395,7 @@ const STYLES = `
 .neo-root .neo-g{opacity:1}
 .neo-root .neo-p[data-on="true"]{stroke-dashoffset:0;opacity:1}
 .neo-root .neo-f[data-on="true"]{opacity:1}
-.neo-root .neo-n{opacity:${GHOST};transform:none}
+.neo-root .neo-n{opacity:0;transform:none}
 .neo-root .neo-n[data-on="true"]{opacity:1}
 .neo-root .neo-pk{display:none}
 .neo-root .neo-n[data-on="true"] .neo-dev{animation:none;transform:translateX(${DEVICE_TRAVEL}px);opacity:1}}
@@ -404,7 +403,6 @@ const STYLES = `
 
 const STROKE_DIM = "rgba(255,255,255,0.55)";
 const STROKE_STRONG = "rgba(255,255,255,0.92)";
-const STROKE_GHOST = "rgba(255,255,255,0.12)";
 const HAIRLINE = "rgba(255,255,255,0.15)";
 const MONO_LABEL = "font-mono text-[0.6875rem] uppercase tracking-[0.14em]";
 /** SVG label size in user units; renders at 11px+ at 1440. */
@@ -542,14 +540,9 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
         rx={300}
         ry={190}
         fill={K.halo}
-        opacity={0.55}
+        opacity={0.3}
       />
-      {/* Ghost layer: every topology's links, always faintly present */}
-      <g className="neo-g" stroke={STROKE_GHOST} strokeWidth={1.5}>
-        {PATHS.map((p) => (
-          <path key={p.id} d={p.d} />
-        ))}
-      </g>
+      {/* Only the selected topology is drawn; the others stay hidden. */}
 
       {/* Area shapes (fade only) */}
       <g className="neo-f" data-on={onFlag(mode === "vpn")}>
