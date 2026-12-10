@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRightIcon,
-  Building2,
-  Landmark,
-  Network,
-  RadioTower,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
 import {
   SOLUTION_PAGES,
@@ -14,6 +7,7 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_PILLARS } from "@/constants/service-pillars";
+import { AUDIENCE_ICONS } from "@/components/marketing/solutions/shared";
 import { SITE_CTAS } from "@/constants/site-nav";
 import { HOME, PILLAR_ORDER, SOLUTIONS } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
@@ -23,17 +17,6 @@ import { cn } from "@/lib/utils";
  * corner notch, then the "who we serve" strip. All copy is approved; the
  * counts are derived from the service catalogue.
  */
-
-/** Who-we-serve card marks, one per audience. */
-const AUDIENCE_ICONS: Record<
-  (typeof SOLUTION_PAGES)[number]["slug"],
-  LucideIcon
-> = {
-  "mobile-operators": RadioTower,
-  enterprises: Building2,
-  "governments-institutions": Landmark,
-  "wholesale-aggregators": Network,
-};
 
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-ink";
@@ -175,7 +158,10 @@ export function ServicesHero() {
       </div>
 
       {/* 3 · Who we serve: one card per audience, then a rule. */}
-      <section aria-labelledby="services-audiences" className="px-[6%] pt-16">
+      <section
+        aria-labelledby="services-audiences"
+        className="px-[6%] pt-16 pb-16 lg:pb-20"
+      >
         <h2 id="services-audiences" className="sr-only">
           Who we serve
         </h2>

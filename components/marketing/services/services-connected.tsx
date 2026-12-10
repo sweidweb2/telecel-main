@@ -14,7 +14,7 @@ import photo from "@/public/images/marketing/services-connected.webp";
 
 /** All six tiles share one shape: same surface, radius and height. */
 const TILE =
-  "group flex h-full min-h-[148px] flex-col justify-between gap-6 rounded-2xl border border-hairline bg-surface p-5 transition-colors duration-200 hover:border-ink/40 hover:bg-ink/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-6";
+  "group flex h-full min-h-[148px] flex-col justify-between gap-6 rounded-2xl border border-hairline bg-surface p-5 transition-colors duration-200 hover:border-ink/40 hover:bg-ink/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-6";
 
 const TILES = [
   ...SERVICE_PILLAR_PAGES.map((page) => ({
@@ -33,7 +33,7 @@ export function ServicesConnected() {
   return (
     <section
       aria-labelledby="services-connected"
-      className="border-b bg-ink/[0.07] text-ink"
+      className="border-b bg-background text-ink"
     >
       <Container className="py-16 lg:py-24">
         <h2

@@ -15,24 +15,22 @@ export const metadata = marketingPageMetadata(SERVICES_HUB_BLUEPRINT);
 export default function Page() {
   return (
     <main>
-      {/* 1–4 · Editorial top on a rounded panel: split headline, circuit
-          banner, who we serve, and the "What we deliver" tabs. */}
-      <div className="bg-ink/[0.07] px-2 py-2 sm:px-[2%] sm:py-5">
-        <div className="mx-auto max-w-[1360px] overflow-hidden rounded-[28px] bg-surface pb-24">
-          <ServicesHero />
-          <ServicesDeliver />
-        </div>
+      {/* Bands alternate white / surface like home and platform:
+          1–3 · white: split headline, circuit banner, who we serve. */}
+      <div className="border-b bg-background">
+        <ServicesHero />
       </div>
 
-      {/* 5 · Photo + red offer card, then the pillars as tiles, on the
-          same grey as the editorial frame above. */}
+      {/* 4 · surface: the "What we deliver" tabs (.wwd in globals.css). */}
+      <ServicesDeliver />
+
+      {/* 5 · white: photo + black offer card, then the pillars as tiles. */}
       <ServicesConnected />
 
-      {/* 6 · The five service pillars as an endless horizontal carousel,
-          on white so it reads apart from the grey band above. */}
+      {/* 6 · surface: the five service pillars as an endless carousel. */}
       <section
         aria-labelledby="services-pillars"
-        className="overflow-x-clip border-b bg-background"
+        className="overflow-x-clip border-b bg-surface"
       >
         <Container className="pt-16 lg:pt-24">
           <h2

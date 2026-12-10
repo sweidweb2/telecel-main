@@ -10,6 +10,7 @@ import {
   SERVICE_PILLAR_PAGES,
   marketingChildPath,
 } from "@/constants/marketing-pages";
+import { PILLAR_PHOTOS } from "@/constants/pillar-photos";
 import { ROUTES } from "@/constants/routes";
 import { SERVICE_PILLARS } from "@/constants/service-pillars";
 import { HOME, PILLAR_ORDER } from "@/constants/text-pack";
@@ -27,35 +28,7 @@ import { cn } from "@/lib/utils";
  * transition) to the matching real card, so the seam never shows.
  */
 
-type Slug = (typeof PILLAR_ORDER)[number];
-
-/**
- * Free Unsplash photos (Unsplash License, no attribution required), served
- * and resized by Unsplash's CDN, so `unoptimized`. Page: unsplash.com/photos/<id>.
- */
-const PHOTO: Record<Slug, { src: string; position?: string }> = {
-  // server-racks-in-data-center-klWUhr-wPJ8
-  "cloud-data-centre": {
-    src: "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41",
-  },
-  // shallow-focus-photography-of-computer-codes-BfrQnKBulYQ
-  cybersecurity: {
-    src: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb",
-  },
-  // a-smart-phone-sitting-next-to-a-wireless-security-camera-Wut0F41K9ZU
-  "iot-digital-services": {
-    src: "https://images.unsplash.com/photo-1713857297379-6fc26e70f581",
-  },
-  // a-tall-telecommunications-tower-with-many-antennas-against-blue-sky-jcrgaPcoxnM
-  "network-enterprise-connectivity": {
-    src: "https://images.unsplash.com/photo-1782055984204-43c6cdfb99b1",
-    position: "50% 30%",
-  },
-  // women-wearing-headsets-in-workspace-mHusyBu4bxM
-  "interactions-voice-messaging": {
-    src: "https://images.unsplash.com/photo-1626863905121-3b0c0ed7b94c",
-  },
-};
+const PHOTO = PILLAR_PHOTOS;
 
 const INTERVAL_MS = 5000;
 /** Slide duration; keep in step with duration-700 below. */
@@ -199,7 +172,8 @@ export function ServicesCarousel({ className }: { className?: string }) {
       }}
     >
       {/* --w: active card width, --gap: space between cards; the arrows use
-          --w too, to sit on the active card's edges. */}
+          --w too: on the active card's edges below lg, just outside its
+          frame (over the peeking cards) from lg up. */}
       <div className="relative [--gap:0.75rem] [--w:90%] sm:[--gap:1.25rem] md:[--w:82%] lg:[--w:72%]">
         <div className="overflow-hidden">
           <ul
@@ -234,7 +208,7 @@ export function ServicesCarousel({ className }: { className?: string }) {
                     isActive ? "opacity-100" : "scale-[0.96] opacity-45",
                   )}
                 >
-                  <article className="grid h-full overflow-hidden rounded-[22px] border bg-surface md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+                  <article className="grid h-full overflow-hidden rounded-[22px] border bg-background md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                     <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[26rem]">
                       <Image
                         src={`${photo.src}?auto=format&fit=crop&w=1200&h=900&q=70`}
@@ -304,7 +278,7 @@ export function ServicesCarousel({ className }: { className?: string }) {
           aria-label="Previous service"
           className={cn(
             ARROW,
-            "left-[calc((100%-var(--w))/2)] -translate-x-1/2",
+            "left-[calc((100%-var(--w))/2)] -translate-x-1/2 lg:left-[calc((100%-var(--w))/2-var(--gap)-0.75rem)] lg:-translate-x-full",
           )}
         >
           <ArrowLeftIcon aria-hidden="true" className="size-5" />
@@ -315,7 +289,7 @@ export function ServicesCarousel({ className }: { className?: string }) {
           aria-label="Next service"
           className={cn(
             ARROW,
-            "right-[calc((100%-var(--w))/2)] translate-x-1/2",
+            "right-[calc((100%-var(--w))/2)] translate-x-1/2 lg:right-[calc((100%-var(--w))/2-var(--gap)-0.75rem)] lg:translate-x-full",
           )}
         >
           <ArrowRightIcon aria-hidden="true" className="size-5" />

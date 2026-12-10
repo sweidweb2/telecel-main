@@ -1,35 +1,23 @@
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
-import { JourneyIndex } from "@/components/marketing/journey-page";
-import { Switchboard } from "@/components/marketing/home/switchboard";
-import {
-  SOLUTION_PAGES,
-  marketingChildPath,
-} from "@/constants/marketing-pages";
-import {
-  SOLUTIONS_HUB_BLUEPRINT,
-  getBlueprintByPath,
-} from "@/constants/page-blueprints";
-import { ROUTES } from "@/constants/routes";
+import { ConnectedCta } from "@/components/marketing/solutions/connected-cta";
+import { CoverageMatrix } from "@/components/marketing/solutions/coverage-matrix";
+import { SolutionsHubHero } from "@/components/marketing/solutions/solutions-hub-hero";
+import { SOLUTIONS_HUB_BLUEPRINT } from "@/constants/page-blueprints";
+import { HOME, SOLUTIONS_CTA } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(SOLUTIONS_HUB_BLUEPRINT);
 
-const items = SOLUTION_PAGES.map((page) => {
-  const href = marketingChildPath(ROUTES.solutions, page.slug);
-  return {
-    href,
-    title: page.title,
-    summary: getBlueprintByPath(href)?.description,
-  };
-});
-
+/**
+ * Solutions hub: headline with the four audiences as an index, the
+ * priority-routes matrix, then the customer-page CTA. Bands alternate
+ * surface / white like the other finished pages.
+ */
 export default function Page() {
   return (
-    <JourneyIndex
-      signature={<Switchboard />}
-      eyebrow={SOLUTIONS_HUB_BLUEPRINT.eyebrow ?? ""}
-      title={SOLUTIONS_HUB_BLUEPRINT.title}
-      description={SOLUTIONS_HUB_BLUEPRINT.description}
-      items={items}
-    />
+    <main className="text-ink">
+      <SolutionsHubHero matrixId="priority-routes" className="bg-surface" />
+      <CoverageMatrix className="bg-background" />
+      <ConnectedCta title={HOME.final.headline} body={SOLUTIONS_CTA} />
+    </main>
   );
 }

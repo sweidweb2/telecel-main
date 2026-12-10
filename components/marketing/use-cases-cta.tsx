@@ -9,6 +9,12 @@ import { cn } from "@/lib/utils";
 type UseCasesCtaProps = {
   id?: string;
   className?: string;
+  /** Approved headline; defaults to the site closing line. */
+  title?: string;
+  /** Approved supporting copy; defaults to the site closing body. */
+  body?: string;
+  /** Talk to Sales target, e.g. pre-filled with a service area. */
+  salesHref?: string;
 };
 
 /** Network nodes for the background pattern (viewBox 640 x 360). */
@@ -33,7 +39,13 @@ const LINKS: readonly [number, number][] = [
  * page's alternating section tint, with a dot grid and a dashed node network in the background
  * (echoing the use-case section illustrations).
  */
-export function UseCasesCta({ id = "cta", className }: UseCasesCtaProps) {
+export function UseCasesCta({
+  id = "cta",
+  className,
+  title = HOME.final.headline,
+  body = HOME.final.body,
+  salesHref = SITE_CTAS.talkToSales.href,
+}: UseCasesCtaProps) {
   const titleId = `${id}-title`;
 
   return (
@@ -122,13 +134,13 @@ export function UseCasesCta({ id = "cta", className }: UseCasesCtaProps) {
               id={titleId}
               className="max-w-[18ch] font-heading text-[length:clamp(2.125rem,4.6vw,3.75rem)] leading-none font-medium tracking-[-0.03em] text-balance"
             >
-              {HOME.final.headline}
+              {title}
             </h2>
           </div>
 
           <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <p className="max-w-[440px] text-base leading-[1.6] text-muted-foreground">
-              {HOME.final.body}
+              {body}
             </p>
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <Link
@@ -138,7 +150,7 @@ export function UseCasesCta({ id = "cta", className }: UseCasesCtaProps) {
                 {SITE_CTAS.requestDemo.label}
               </Link>
               <Link
-                href={SITE_CTAS.talkToSales.href}
+                href={salesHref}
                 className="group inline-flex h-[54px] items-center justify-between gap-3 rounded-full bg-ink pr-2 pl-7 text-base font-semibold whitespace-nowrap text-background transition-colors duration-200 hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:justify-center"
               >
                 {SITE_CTAS.talkToSales.label}

@@ -92,24 +92,42 @@ export const SOLUTIONS_HUB_BLUEPRINT: PageBlueprintConfig = {
   sections: [
     {
       id: "audiences",
-      title: "Audience index",
-      note: "Four buyer pathways into dedicated solution pages.",
+      title: "Hero and audience index",
+      note: "Approved headline, then four buyer pathways into dedicated solution pages.",
+    },
+    {
+      id: "priority-routes",
+      title: "Priority routes",
+      note: "Audience by service-line matrix in approved priority order.",
     },
     {
       id: "cta",
       title: "Talk to Sales",
-      note: "Connect the outcome to the right team.",
+      note: "Customer-page CTA.",
     },
   ],
 };
 
 const SOLUTION_SECTIONS: readonly BlueprintSectionConfig[] = [
-  { id: "hero", title: "Hero", note: "Audience-specific headline." },
-  { id: "intro", title: "Introduction", note: "Approved journey narrative." },
+  {
+    id: "hero",
+    title: "Hero",
+    note: "Approved headline and intro beside the priority-routes diagram.",
+  },
   {
     id: "priority-routes",
     title: "Priority service routes",
-    note: "Links into the relevant service pillars and products.",
+    note: "Priority service lines in order, with the approved routes into each.",
+  },
+  {
+    id: "use-cases",
+    title: "Related use cases",
+    note: "Links into the related Use Cases sections.",
+  },
+  {
+    id: "other-solutions",
+    title: "Solutions by customer",
+    note: "The other three audiences.",
   },
   { id: "cta", title: "Page CTA", note: "Tell us the outcome you need." },
 ];
