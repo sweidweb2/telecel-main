@@ -2,13 +2,21 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
-import { Container } from "@/components/layout/container";
+import { DeliveryStrip } from "@/components/marketing/pillar-page/delivery-strip";
+import {
+  FOCUS,
+  PILLAR_ICONS,
+  PillarHero,
+  pad,
+} from "@/components/marketing/pillar-page/pillar-hero";
+import { PillarServices } from "@/components/marketing/pillar-page/pillar-services";
 import { CloudObject } from "@/components/marketing/pillars/cloud-object";
 import { IotObject } from "@/components/marketing/pillars/iot-object";
 import { MessagingObject } from "@/components/marketing/pillars/messaging-object";
 import { NetworkObject } from "@/components/marketing/pillars/network-object";
 import { SecurityObject } from "@/components/marketing/pillars/security-object";
-import { buttonVariants } from "@/components/ui/button";
+import { AUDIENCE_ICONS } from "@/components/marketing/solutions/shared";
+import { SolutionCta } from "@/components/marketing/solutions/solution-cta";
 import {
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
@@ -19,15 +27,12 @@ import {
   pillarContactHref,
   type ServicePillar,
 } from "@/constants/service-pillars";
-import { HOME, showHeld } from "@/constants/text-pack";
+import { HOME, SOLUTIONS, showHeld } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 type PillarSlug = ServicePillar["slug"];
 
-/**
- * Each pillar opens on the mechanism of what it sells: a tangible object in
- * the night band, in the spirit of the platform layers stack.
- */
+/** Interactive pillar objects: held until cleared (dev/staging only). */
 const PILLAR_OBJECT: Record<
   PillarSlug,
   ComponentType<{ className?: string }>
@@ -39,31 +44,18 @@ const PILLAR_OBJECT: Record<
   "iot-digital-services": IotObject,
 };
 
-/** Approved page CTA label (text pack). */
-const CTA_LABEL = HOME.final.primaryCta;
+const SERVICES_ID = "services";
 
-/** Marks an item held for approval (dev/staging only; hidden in production). */
-function HoldBadge({ note }: { note: string }) {
-  return (
-    <span
-      title={note}
-      className="ml-3 inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 align-middle font-mono text-[0.625rem] tracking-[0.12em] text-brand uppercase"
-    >
-      Pending approval
-    </span>
-  );
-}
-
-const ON_NIGHT_LINK =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-white";
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
+const EYEBROW = "m-0 text-[17px] font-semibold text-[#c81a1c] dark:text-brand";
+const H2 =
+  "m-0 font-heading text-[length:clamp(36px,3.8vw,54px)] leading-[1.1] font-medium tracking-[-0.02em] text-balance";
+const BAND = "px-[clamp(16px,3.6vw,52px)] py-16 text-ink lg:py-24";
 
 /**
- * Service pillar page: night hero with the pillar's signature object, a spec
- * sheet of what is included, buyer chips, sibling lines and one close.
+ * Service pillar page: image hero with the included areas, the approved
+ * services as an anchored spec sheet, the five-step delivery model, the
+ * customers it serves, the other service lines, and the pillar's own close.
+ * All copy is approved; counts are derived from the catalogue.
  */
 export function ServicePillarPage({
   pillar,
@@ -84,232 +76,150 @@ export function ServicePillarPage({
   const PillarObject = PILLAR_OBJECT[pillar.slug];
 
   return (
-    <main>
+    <main className="text-ink">
+      <PillarHero
+        pillar={pillar}
+        title={title}
+        audiences={buyers.length}
+        contactHref={contactHref}
+        servicesId={SERVICES_ID}
+      />
+
+      <PillarServices
+        pillar={pillar}
+        title={title}
+        id={SERVICES_ID}
+        className="bg-background"
+      />
+
+      <DeliveryStrip>{showHeld ? <PillarObject /> : null}</DeliveryStrip>
+
+      {/* Customers this line is built for */}
       <section
-        aria-labelledby="pillar-title"
-        className="night-hero on-night bg-[var(--night)] text-white"
+        aria-labelledby="pillar-buyers"
+        className={cn(BAND, "border-b border-hairline bg-surface")}
       >
-        <Container className="pt-8 pb-12 sm:pt-10 lg:pt-12 lg:pb-16">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-white/55 uppercase">
-              <li>
-                <Link
-                  href={ROUTES.services}
-                  className={cn("hover:text-white", ON_NIGHT_LINK)}
-                >
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white/80">
-                {title}
-              </li>
-            </ol>
-          </nav>
-          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
-            <h1
-              id="pillar-title"
-              className="max-w-[20ch] font-heading text-[length:clamp(2.125rem,4.2vw,3.75rem)] leading-[1.03] font-medium tracking-[-0.02em] text-balance lg:col-span-7"
-            >
-              {pillar.headline}
-            </h1>
-            <div className="lg:col-span-5">
-              <p className="max-w-[48ch] leading-7 text-white/70">
-                {pillar.intro}
-              </p>
-              <Link
-                href={contactHref}
-                className={cn(
-                  buttonVariants({ size: "cta" }),
-                  "group mt-6 h-12 rounded-full px-6 text-base",
-                  ON_NIGHT_LINK,
-                )}
-              >
-                {CTA_LABEL}
-                <ArrowRightIcon
-                  data-icon="inline-end"
-                  className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
-                />
-              </Link>
-            </div>
-          </div>
-          {/* the signature object: an optional enhancement with its own
-              explanatory copy, shown in dev/staging until cleared */}
-          {showHeld ? (
-            <div className="mt-10 lg:mt-12">
-              <PillarObject />
-            </div>
-          ) : null}
-        </Container>
-      </section>
-
-      {/* The approved sitemap sub-services, each an anchored module with the
-          detailed approved services beneath it (brief §02). */}
-      <section aria-labelledby="pillar-index" className="border-b">
-        <Container className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-32">
-              <h2
-                id="pillar-index"
-                className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl"
-              >
-                {title}
-              </h2>
-              <nav aria-label={title} className="mt-8 hidden lg:block">
-                <ol className="border-t">
-                  {pillar.groups.map((group, index) => (
-                    <li key={group.id} className="border-b">
-                      <a
-                        href={`#${group.id}`}
-                        className="flex items-baseline gap-3 py-2.5 text-sm text-muted-foreground transition-colors hover:text-ink focus-visible:text-ink"
-                      >
-                        <span className="font-mono text-xs tracking-[0.12em]">
-                          {pad(index + 1)}
-                        </span>
-                        {group.name}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </div>
-          </div>
-          <div className="border-t border-ink lg:col-span-8">
-            {pillar.groups.map((group, index) => {
-              const single =
-                group.items.length === 1 && group.items[0].name === group.name;
-              return (
-                <section
-                  key={group.id}
-                  id={group.id}
-                  aria-labelledby={`${group.id}-title`}
-                  className="scroll-mt-32 border-b py-6"
-                >
-                  <h3
-                    id={`${group.id}-title`}
-                    className="flex items-baseline gap-4 font-heading text-xl font-medium tracking-tight sm:text-2xl"
-                  >
-                    <span className="w-10 shrink-0 font-mono text-xs tracking-[0.12em] text-brand">
-                      {pad(index + 1)}
-                    </span>
-                    <span>
-                      {group.name}
-                      {single && group.items[0].hold ? (
-                        <HoldBadge note={group.items[0].hold} />
-                      ) : null}
-                    </span>
-                  </h3>
-                  {single ? (
-                    <p className="mt-2 pl-14 leading-7 text-muted-foreground">
-                      {group.items[0].summary}
-                    </p>
-                  ) : (
-                    <dl className="mt-4 grid gap-px pl-14 sm:grid-cols-2 sm:gap-x-8">
-                      {group.items.map((service) => (
-                        <div key={service.name} className="border-t py-4">
-                          <dt className="font-medium">
-                            {service.name}
-                            {service.hold ? (
-                              <HoldBadge note={service.hold} />
-                            ) : null}
-                          </dt>
-                          <dd className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                            {service.summary}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  )}
-                </section>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
-      {/* Who takes it, and the lines that sit next to it. */}
-      <section aria-labelledby="pillar-buyers" className="border-b bg-surface">
-        <Container className="grid gap-10 py-14 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-4">
-            <h2
-              id="pillar-buyers"
-              className="font-heading text-2xl font-medium tracking-tight sm:text-3xl"
-            >
-              Solutions
+        <div className="mx-auto max-w-[1336px]">
+          <div className="flex flex-col gap-3">
+            <p className={EYEBROW}>Solutions</p>
+            <h2 id="pillar-buyers" className={H2}>
+              Solutions by customer
             </h2>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {buyers.map((buyer) => (
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {buyers.map((buyer) => {
+              const Icon = AUDIENCE_ICONS[buyer.slug];
+              return (
                 <li key={buyer.slug}>
                   <Link
                     href={marketingChildPath(ROUTES.solutions, buyer.slug)}
-                    className="inline-flex min-h-11 items-center rounded-full border border-ink/20 bg-background px-4 text-sm font-medium transition-colors duration-200 hover:border-brand"
+                    className={cn(
+                      "group flex h-full flex-col rounded-[16px] bg-background p-7 ring-1 ring-hairline transition-shadow duration-300 hover:shadow-[0_22px_48px_-28px_rgb(23_23_23/0.4)]",
+                      FOCUS,
+                    )}
                   >
-                    {buyer.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <nav aria-labelledby="pillar-siblings" className="lg:col-span-8">
-            <h2
-              id="pillar-siblings"
-              className="font-heading text-2xl font-medium tracking-tight sm:text-3xl"
-            >
-              {HOME.pillars.title}
-            </h2>
-            <ul className="mt-5 grid gap-px border-y border-ink bg-border sm:grid-cols-2">
-              {siblings.map((page) => (
-                <li key={page.slug} className="bg-surface">
-                  <Link
-                    href={marketingChildPath(ROUTES.services, page.slug)}
-                    className="group flex min-h-16 items-center justify-between gap-4 px-1 py-4 sm:px-4"
-                  >
-                    <span className="font-medium transition-colors group-hover:text-brand">
-                      {page.title}
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-[#df2022]/10 text-[#df2022] transition-colors duration-200 group-hover:bg-[#df2022] group-hover:text-white dark:text-brand">
+                      <Icon
+                        aria-hidden="true"
+                        className="size-5"
+                        strokeWidth={1.75}
+                      />
                     </span>
-                    <ArrowRightIcon
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:text-ink motion-safe:group-hover:translate-x-1"
-                    />
+                    <span className="mt-8 font-heading text-[24px] leading-tight font-medium tracking-[-0.01em]">
+                      {buyer.title}
+                    </span>
+                    <span className="mt-3 flex-1 text-[16px] leading-[1.6] text-muted-foreground">
+                      {SOLUTIONS[buyer.slug].headline}
+                    </span>
+                    <span className="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold">
+                      {HOME.solutions.items[buyer.slug].cta}
+                      <ArrowRightIcon
+                        aria-hidden="true"
+                        className="size-4 text-[#c81a1c] transition-transform duration-200 motion-safe:group-hover:translate-x-1 dark:text-brand"
+                      />
+                    </span>
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </nav>
-        </Container>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
-      {/* Close: one action, in this pillar's terms. */}
-      <section aria-labelledby="pillar-close">
-        <Container className="grid gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
-          <div className="lg:col-span-8">
-            <h2
-              id="pillar-close"
-              className="font-heading text-[length:clamp(2.25rem,6vw,5rem)] leading-[0.98] font-medium tracking-tight"
-            >
-              {pillar.cta.headline}
+      {/* The other service lines */}
+      <nav
+        aria-labelledby="pillar-siblings"
+        className={cn(BAND, "bg-background")}
+      >
+        <div className="mx-auto max-w-[1336px]">
+          <div className="flex flex-col gap-3">
+            <p className={EYEBROW}>Services</p>
+            <h2 id="pillar-siblings" className={cn(H2, "max-w-[22ch]")}>
+              {HOME.pillars.title}
             </h2>
-            <p className="mt-5 max-w-[52ch] text-lg leading-8 text-muted-foreground">
-              {pillar.cta.body}
-            </p>
           </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <Link
-              href={contactHref}
-              className={cn(
-                buttonVariants({ size: "cta" }),
-                "group h-12 rounded-full px-6 text-base",
-              )}
-            >
-              {CTA_LABEL}
-              <ArrowRightIcon
-                data-icon="inline-end"
-                className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
-              />
-            </Link>
-          </div>
-        </Container>
-      </section>
+          <ul className="mt-12 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
+            {siblings.map((page, i) => {
+              const Icon = PILLAR_ICONS[page.slug];
+              const item = HOME.pillars.items[page.slug];
+              return (
+                <li
+                  key={page.slug}
+                  className={cn(
+                    "border-b border-hairline",
+                    i % 2 === 1 && "sm:border-l",
+                    i > 0 && "lg:border-l",
+                  )}
+                >
+                  <Link
+                    href={marketingChildPath(ROUTES.services, page.slug)}
+                    className={cn(
+                      "group relative flex h-full flex-col px-1 pt-7 pb-8 sm:px-6",
+                      FOCUS,
+                      "focus-visible:-outline-offset-2",
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -top-px h-[3px] origin-left scale-x-0 bg-[#df2022] transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none"
+                    />
+                    <span className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {pad(i + 1)}
+                      </span>
+                      <Icon
+                        aria-hidden="true"
+                        className="size-5 text-ink/55 transition-colors group-hover:text-[#c81a1c] dark:group-hover:text-brand"
+                        strokeWidth={1.5}
+                      />
+                    </span>
+                    <span className="mt-10 font-heading text-[22px] leading-tight font-medium tracking-[-0.01em]">
+                      {page.title}
+                    </span>
+                    <span className="mt-3 flex-1 text-[15px] leading-[1.6] text-muted-foreground">
+                      {item.copy}
+                    </span>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold">
+                      {item.cta}
+                      <ArrowRightIcon
+                        aria-hidden="true"
+                        className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </nav>
+
+      {/* Close: the pillar's approved CTA */}
+      <SolutionCta
+        title={pillar.cta.headline}
+        body={pillar.cta.body}
+        salesHref={contactHref}
+      />
     </main>
   );
 }
