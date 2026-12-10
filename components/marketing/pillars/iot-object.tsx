@@ -20,6 +20,8 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { RenderDefs } from "./render-kit";
+
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
@@ -295,15 +297,37 @@ function Scene({
       className="block h-auto w-full overflow-visible"
       focusable="false"
     >
+      <RenderDefs prefix={big ? "iot" : "iotm"} />
+      {/* light pool around the device */}
+      <ellipse
+        cx={x}
+        cy={tokenY}
+        rx={big ? 220 : 120}
+        ry={big ? 150 : 80}
+        fill={`url(#${big ? "iot" : "iotm"}-halo)`}
+        style={{
+          transition: reduced ? "none" : `cx 420ms ${EASE}`,
+        }}
+      />
       {/* Your application: one bar spanning both networks. */}
+      <g filter={`url(#${big ? "iot" : "iotm"}-shadow)`}>
+        <rect
+          x={pad}
+          y={barY}
+          width={w - pad * 2}
+          height={barH}
+          rx={big ? 14 : 10}
+          fill={`url(#${big ? "iot" : "iotm"}-metal)`}
+          stroke="rgb(255 255 255 / 0.32)"
+        />
+      </g>
       <rect
-        x={pad}
-        y={barY}
-        width={w - pad * 2}
-        height={barH}
-        rx={big ? 14 : 10}
-        fill="rgb(255 255 255 / 0.04)"
-        stroke="rgb(255 255 255 / 0.3)"
+        x={pad + 1}
+        y={barY + 1}
+        width={w - pad * 2 - 2}
+        height={barH / 2.5}
+        rx={big ? 13 : 9}
+        fill={`url(#${big ? "iot" : "iotm"}-sheen)`}
       />
       <text
         x={pad + (big ? 22 : 14)}
@@ -317,6 +341,7 @@ function Scene({
         cx={statusDotX}
         cy={barMid}
         r={big ? 4.5 : 3.5}
+        filter={linkUp ? `url(#${big ? "iot" : "iotm"}-glow)` : undefined}
         fill={linkUp ? "var(--brand)" : "none"}
         stroke={linkUp ? "var(--brand)" : "rgb(255 255 255 / 0.6)"}
       />
@@ -356,12 +381,20 @@ function Scene({
       >
         PARTNER NETWORK
       </text>
+      {/* lit horizon */}
       <line
         x1={pad}
         x2={w - pad}
         y1={groundY}
         y2={groundY}
-        stroke="rgb(255 255 255 / 0.15)"
+        stroke="rgb(255 255 255 / 0.22)"
+      />
+      <rect
+        x={pad}
+        y={groundY}
+        width={w - pad * 2}
+        height={big ? 18 : 10}
+        fill="rgb(255 255 255 / 0.03)"
       />
       <line
         x1={mid}
@@ -394,6 +427,7 @@ function Scene({
           fill="none"
           stroke="var(--brand)"
           strokeWidth={1.5}
+          filter={`url(#${big ? "iot" : "iotm"}-glow)`}
         />
       ) : null}
 
@@ -412,9 +446,18 @@ function Scene({
             width={BODY.w}
             height={BODY.h}
             rx={16}
-            fill="var(--night)"
-            stroke="rgb(255 255 255 / 0.55)"
+            fill={`url(#${big ? "iot" : "iotm"}-metal)`}
+            stroke="rgb(255 255 255 / 0.6)"
             strokeWidth={1.5}
+            filter={`url(#${big ? "iot" : "iotm"}-shadow)`}
+          />
+          <rect
+            x={BODY.x + 2}
+            y={BODY.y + 2}
+            width={BODY.w - 4}
+            height={BODY.h / 3}
+            rx={14}
+            fill={`url(#${big ? "iot" : "iotm"}-sheen)`}
           />
           <DeviceGlyph device={device} />
 
@@ -440,6 +483,7 @@ function Scene({
               cy={SIM_TOP}
               r={4}
               fill="white"
+              filter={`url(#${big ? "iot" : "iotm"}-glow)`}
               style={{ "--iotx-travel": `${linkTravel}px` } as CSSProperties}
             />
           ) : null}
@@ -447,9 +491,10 @@ function Scene({
           {/* SIM */}
           <path
             d={`M${SIM_X - 10} ${SIM_TOP} H${SIM_X + 4} L${SIM_X + 10} ${SIM_TOP + 6} V${SIM_TOP + 26} H${SIM_X - 10} Z`}
-            fill="var(--brand)"
+            fill={`url(#${big ? "iot" : "iotm"}-red)`}
             stroke="var(--brand)"
             strokeLinejoin="round"
+            filter={`url(#${big ? "iot" : "iotm"}-glow)`}
           />
           <rect
             x={SIM_X - 6}

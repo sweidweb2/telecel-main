@@ -14,6 +14,7 @@ import { CloudObject } from "@/components/marketing/pillars/cloud-object";
 import { IotObject } from "@/components/marketing/pillars/iot-object";
 import { MessagingObject } from "@/components/marketing/pillars/messaging-object";
 import { NetworkObject } from "@/components/marketing/pillars/network-object";
+import { PillarStage } from "@/components/marketing/pillars/render-kit";
 import { SecurityObject } from "@/components/marketing/pillars/security-object";
 import { AUDIENCE_ICONS } from "@/components/marketing/solutions/shared";
 import { SolutionCta } from "@/components/marketing/solutions/solution-cta";
@@ -92,7 +93,18 @@ export function ServicePillarPage({
         className="bg-background"
       />
 
-      <DeliveryStrip>{showHeld ? <PillarObject /> : null}</DeliveryStrip>
+      <DeliveryStrip>
+        {showHeld ? (
+          <PillarStage
+            figure={
+              SERVICE_PILLAR_PAGES.findIndex((p) => p.slug === pillar.slug) + 1
+            }
+            title={title}
+          >
+            <PillarObject />
+          </PillarStage>
+        ) : null}
+      </DeliveryStrip>
 
       {/* Customers this line is built for */}
       <section

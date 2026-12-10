@@ -11,6 +11,10 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { RenderDefs, kit } from "./render-kit";
+
+const K = kit("net");
+
 /**
  * "The connection loom" for Network & Enterprise Connectivity.
  * Two anchor sites stay put; each sub-service redraws the topology between
@@ -427,9 +431,25 @@ function NodeShape({ node, mode }: { node: NetNode; mode: ModeKey }) {
           width={124}
           height={60}
           rx={12}
-          fill="var(--night)"
+          fill={K.metal}
           stroke={STROKE_STRONG}
           strokeWidth={2}
+          filter={K.shadow}
+        />
+        <rect
+          x={x - 60}
+          y={y - 28}
+          width={120}
+          height={14}
+          rx={10}
+          fill={K.sheen}
+        />
+        <circle
+          cx={x + 50}
+          cy={y - 18}
+          r={2.5}
+          fill="var(--brand)"
+          filter={K.glow}
         />
         <text
           x={x}
@@ -455,7 +475,7 @@ function NodeShape({ node, mode }: { node: NetNode; mode: ModeKey }) {
           width={100}
           height={46}
           rx={10}
-          fill="var(--night)"
+          fill={K.panel}
           stroke={STROKE_DIM}
           strokeWidth={2}
         />
@@ -483,22 +503,26 @@ function NodeShape({ node, mode }: { node: NetNode; mode: ModeKey }) {
         height={30}
         rx={4}
         transform={`rotate(45 ${x} ${y})`}
-        fill="var(--brand)"
+        fill={K.red}
         stroke="var(--night)"
         strokeWidth={3}
+        filter={K.glow}
       />
     );
   }
 
   return (
-    <circle
-      cx={x}
-      cy={y}
-      r={10}
-      fill="var(--night)"
-      stroke={STROKE_STRONG}
-      strokeWidth={2}
-    />
+    <>
+      <circle
+        cx={x}
+        cy={y}
+        r={10}
+        fill={K.panel}
+        stroke={STROKE_STRONG}
+        strokeWidth={2}
+      />
+      <circle cx={x} cy={y} r={3} fill="rgba(255,255,255,0.75)" />
+    </>
   );
 }
 
@@ -511,6 +535,15 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
       className="block h-auto w-full"
       fill="none"
     >
+      <RenderDefs prefix="net" />
+      <ellipse
+        cx={320}
+        cy={200}
+        rx={300}
+        ry={190}
+        fill={K.halo}
+        opacity={0.55}
+      />
       {/* Ghost layer: every topology's links, always faintly present */}
       <g className="neo-g" stroke={STROKE_GHOST} strokeWidth={1.5}>
         {PATHS.map((p) => (
@@ -583,6 +616,7 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
             stroke={p.strong ? STROKE_STRONG : STROKE_DIM}
             strokeWidth={p.strong ? 3 : 2.25}
             strokeLinecap="round"
+            filter={p.strong ? K.softGlow : undefined}
             style={delayStyle((i % 6) * 40)}
           />
         );
@@ -599,6 +633,7 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
             stroke="var(--brand)"
             strokeWidth={5}
             strokeLinecap="round"
+            filter={K.glow}
             style={{ animationDelay: `${700 + i * 420}ms` }}
           />
         ))}
@@ -609,7 +644,7 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
         <path
           d={CLOUD_D}
           transform={CLOUD_TRANSFORM}
-          fill="var(--night)"
+          fill={K.glass}
           stroke={STROKE_STRONG}
           strokeWidth={1.6}
         />
@@ -634,16 +669,17 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
           width={36}
           height={24}
           rx={4}
-          fill="var(--night)"
+          fill={K.metal}
           stroke="var(--brand)"
           strokeWidth={2.25}
+          filter={K.glow}
         />
         <rect
           x={266}
           y={43}
           width={30}
           height={14}
-          fill="var(--night)"
+          fill={K.panel}
           stroke={STROKE_STRONG}
           strokeWidth={2}
         />
@@ -652,10 +688,18 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
           y={43}
           width={30}
           height={14}
-          fill="var(--night)"
+          fill={K.panel}
           stroke={STROKE_STRONG}
           strokeWidth={2}
         />
+        {/* solar cells */}
+        <g stroke="rgba(255,255,255,0.35)" strokeWidth={0.75}>
+          {[276, 286, 354, 364].map((cx) => (
+            <line key={cx} x1={cx} x2={cx} y1={44} y2={56} />
+          ))}
+          <line x1={267} x2={295} y1={50} y2={50} />
+          <line x1={345} x2={373} y1={50} y2={50} />
+        </g>
       </g>
 
       {/* Nodes */}
@@ -677,7 +721,7 @@ function LoomVisual({ mode }: { mode: ModeKey }) {
             width={24}
             height={42}
             rx={5}
-            fill="var(--night)"
+            fill={K.metal}
             stroke="var(--brand)"
             strokeWidth={2.25}
           />

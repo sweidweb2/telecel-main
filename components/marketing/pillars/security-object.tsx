@@ -12,6 +12,10 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { RenderDefs, kit } from "./render-kit";
+
+const K = kit("sec");
+
 /* ------------------------------------------------------------------ */
 /* Data (names match constants/service-pillars.ts → cybersecurity)     */
 /* ------------------------------------------------------------------ */
@@ -461,12 +465,29 @@ export function SecurityObject({ className }: { className?: string }) {
                 ...transition("opacity", 0),
               }}
             >
+              <RenderDefs prefix="sec" />
+              {/* ground shadow and light pool under the whole stack */}
+              <ellipse
+                cx={CX}
+                cy={CY + WALL + 22}
+                rx={RADII[0] + 18}
+                ry={RADII[0] / 2 + 6}
+                fill="#000000"
+                opacity={0.55}
+                style={{ filter: "blur(14px)" }}
+              />
+              <ellipse
+                cx={CX}
+                cy={CY}
+                rx={RADII[1]}
+                ry={RADII[1] / 2}
+                fill={K.halo}
+              />
               <path
                 d={wallPath(CORE_R, CORE_WALL)}
-                fill="white"
-                fillOpacity={0.08}
+                fill={K.metalV}
                 stroke="white"
-                strokeOpacity={0.7}
+                strokeOpacity={0.55}
                 strokeWidth={1.25}
               />
               <ellipse
@@ -474,23 +495,33 @@ export function SecurityObject({ className }: { className?: string }) {
                 cy={CY}
                 rx={CORE_R}
                 ry={CORE_R / 2}
-                fill="var(--night)"
+                fill={K.panel}
                 stroke="white"
                 strokeWidth={1.5}
+                filter={K.softGlow}
               />
-              {/* Racks inside the core */}
+              {/* Racks inside the core, with live LEDs */}
               {[-14, 0, 14].map((dx) => (
-                <rect
-                  key={dx}
-                  x={CX + dx - 4}
-                  y={CY - 9}
-                  width={8}
-                  height={12}
-                  fill="none"
-                  stroke="white"
-                  strokeOpacity={0.6}
-                  strokeWidth={1}
-                />
+                <g key={dx}>
+                  <rect
+                    x={CX + dx - 4}
+                    y={CY - 9}
+                    width={8}
+                    height={12}
+                    rx={1}
+                    fill={K.metal}
+                    stroke="white"
+                    strokeOpacity={0.6}
+                    strokeWidth={1}
+                  />
+                  <circle
+                    cx={CX + dx}
+                    cy={CY - 5}
+                    r={1.2}
+                    fill="var(--brand)"
+                    filter={K.glow}
+                  />
+                </g>
               ))}
             </svg>
 
@@ -515,17 +546,17 @@ export function SecurityObject({ className }: { className?: string }) {
                     {/* Wall */}
                     <path
                       d={wallPath(r, WALL)}
-                      fill="white"
-                      fillOpacity={0.04}
+                      fill={K.metal}
                       stroke="white"
-                      strokeOpacity={dim ? 0.25 : 0.5}
+                      strokeOpacity={dim ? 0.2 : 0.42}
                       strokeWidth={1}
                     />
                     <path
                       d={wallPath(r, WALL)}
-                      fill="var(--brand)"
-                      fillOpacity={0.14}
+                      fill={K.red}
+                      fillOpacity={0.85}
                       stroke="none"
+                      filter={K.glow}
                       style={fade(isActive)}
                     />
                     {/* Rim: white and red copies crossfade */}
@@ -550,6 +581,7 @@ export function SecurityObject({ className }: { className?: string }) {
                       fill="none"
                       stroke="var(--brand)"
                       strokeWidth={2.5}
+                      filter={K.glow}
                       style={fade(isActive)}
                     />
                     {/* Where it acts */}
@@ -610,6 +642,7 @@ export function SecurityObject({ className }: { className?: string }) {
                   stroke="var(--brand-on-night)"
                   strokeWidth={1.75}
                   strokeDasharray="5 5"
+                  filter={K.glow}
                   style={fade(isPentest)}
                 />
                 <path

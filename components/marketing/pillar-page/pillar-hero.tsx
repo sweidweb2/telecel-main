@@ -10,7 +10,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { Container } from "@/components/layout/container";
 import { ROUTES } from "@/constants/routes";
 import type { ServicePillar } from "@/constants/service-pillars";
 import { HOME, type PillarSlug } from "@/constants/text-pack";
@@ -97,7 +96,7 @@ export function PillarHero({
       aria-labelledby="pillar-title"
       className="border-b border-hairline bg-surface text-ink"
     >
-      <Container className="pt-8 pb-16 sm:pt-10 lg:pt-12 lg:pb-24">
+      <div className="mx-auto max-w-[1336px] px-[clamp(16px,3.6vw,52px)] pt-8 pb-16 sm:pt-10 lg:pt-12 lg:pb-24">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-muted-foreground">
             <li>
@@ -115,8 +114,8 @@ export function PillarHero({
           </ol>
         </nav>
 
-        <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
+        <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-2 lg:gap-x-[clamp(64px,7vw,128px)]">
+          <div className="min-w-0">
             <p className="inline-flex h-10 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-4 text-[14px] font-semibold text-[#df2022] dark:border-brand dark:text-brand">
               <Icon
                 aria-hidden="true"
@@ -127,11 +126,11 @@ export function PillarHero({
             </p>
             <h1
               id="pillar-title"
-              className="mt-6 max-w-[16ch] font-heading text-[length:clamp(2.375rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.03em] text-balance"
+              className="mt-6 max-w-[18ch] font-heading text-[length:clamp(2.375rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.03em] text-balance"
             >
               {pillar.headline}
             </h1>
-            <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.65] text-muted-foreground">
+            <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.65] text-muted-foreground">
               {pillar.intro}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -176,7 +175,7 @@ export function PillarHero({
             </dl>
           </div>
 
-          <div className="relative lg:col-span-6 lg:pl-4">
+          <div className="relative min-w-0">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-ink/10 sm:aspect-[5/4]">
               <Image
                 src={`${photo.src}?auto=format&fit=crop&w=1400&h=1120&q=72`}
@@ -237,7 +236,7 @@ export function PillarHero({
             </nav>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

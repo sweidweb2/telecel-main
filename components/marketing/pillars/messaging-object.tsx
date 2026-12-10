@@ -26,6 +26,10 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { RenderDefs, kit } from "./render-kit";
+
+const K = kit("ivm");
+
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
@@ -502,6 +506,15 @@ export function MessagingObject({ className }: MessagingObjectProps) {
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
+              <RenderDefs prefix="ivm" />
+              <ellipse
+                cx={VIEW_W / 2}
+                cy={VIEW_H / 2}
+                rx={VIEW_W / 2}
+                ry={VIEW_H / 1.6}
+                fill={K.halo}
+                opacity={0.5}
+              />
               <PathArt
                 variant={scenario}
                 points={points}
@@ -554,12 +567,12 @@ export function MessagingObject({ className }: MessagingObjectProps) {
                       onClick={() => goTo(index)}
                       onKeyDown={(e) => onStationKeyDown(e, index, deskRefs)}
                       className={cn(
-                        "group absolute top-0 left-0 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[12px] border bg-[var(--night)] transition-[border-color,opacity] duration-200",
+                        "group absolute top-0 left-0 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[14px] border bg-[linear-gradient(180deg,#26262a_0%,#141416_100%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_14px_28px_-14px_rgb(0_0_0/0.95)] transition-[border-color,opacity,box-shadow] duration-200",
                         isBlocked ? "cursor-not-allowed" : "cursor-pointer",
                         isGate
-                          ? "border-[var(--brand)]"
+                          ? "border-[var(--brand)] shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_0_26px_-4px_rgb(227_37_38/0.75)]"
                           : isActive
-                            ? "border-white"
+                            ? "border-white shadow-[inset_0_1px_0_rgb(255_255_255/0.16),0_0_0_4px_rgb(227_37_38/0.18),0_0_30px_-6px_rgb(227_37_38/0.7)]"
                             : "border-white/15 hover:border-white/40",
                         FOCUS,
                       )}
@@ -899,10 +912,18 @@ function PathArt({
   return (
     <g key={variant === "voice" ? "voice" : "sms"}>
       {/* Base path, drawn in once on first view */}
+      {/* cable sleeve under the route */}
+      <path
+        d={d}
+        stroke="rgb(255 255 255 / 0.05)"
+        strokeWidth={9}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <path
         d={d}
         className="ivm-draw"
-        stroke="rgb(255 255 255 / 0.18)"
+        stroke="rgb(255 255 255 / 0.22)"
         strokeWidth={1.5}
         strokeDasharray={totalLength}
         style={{ "--ivm-len": totalLength } as CSSProperties}
@@ -912,7 +933,9 @@ function PathArt({
       <path
         d={d}
         stroke="var(--brand)"
-        strokeWidth={2}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        filter={K.glow}
         strokeDasharray={totalLength}
         strokeDashoffset={totalLength - travelled}
       />
@@ -928,7 +951,10 @@ function PathArt({
       ) : null}
 
       {/* Token rides the line */}
-      <g style={{ transform: `translate(${token.x}px, ${token.y}px)` }}>
+      <g
+        style={{ transform: `translate(${token.x}px, ${token.y}px)` }}
+        filter={K.shadow}
+      >
         {showPulse ? (
           <circle
             className="ivm-pulse"

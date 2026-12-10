@@ -11,6 +11,10 @@ import {
 
 import { cn } from "@/lib/utils";
 
+import { RenderDefs, kit } from "./render-kit";
+
+const K = kit("cdo");
+
 /* ------------------------------------------------------------------ */
 /* Data: order and names follow constants/service-pillars.ts           */
 /* ("cloud-data-centre" subServices).                                   */
@@ -376,6 +380,17 @@ export function CloudObject({ className }: CloudObjectProps) {
             viewBox="0 0 720 620"
             className="block h-auto w-full overflow-visible"
           >
+            <RenderDefs prefix="cdo" />
+            {/* light pool behind the lit zone */}
+            <ellipse
+              cx={145}
+              cy={300}
+              rx={190}
+              ry={240}
+              fill={K.halo}
+              className="transition-opacity"
+              style={{ opacity: shown ? 0.9 : 0.25, ...motion(400) }}
+            />
             <text
               x={0}
               y={14}
@@ -384,31 +399,52 @@ export function CloudObject({ className }: CloudObjectProps) {
               Rack A · 42U · front
             </text>
 
-            {/* Frame and rails */}
+            {/* Chassis: brushed metal body, top cap, feet and rails */}
+            <g filter={K.shadow}>
+              <rect
+                x={40}
+                y={20}
+                width={210}
+                height={580}
+                rx={6}
+                fill={K.metalV}
+                stroke="rgb(255 255 255 / 0.28)"
+              />
+            </g>
             <rect
-              x={40}
-              y={20}
-              width={210}
-              height={580}
-              rx={4}
-              fill="none"
-              stroke="rgb(255 255 255 / 0.35)"
+              x={40.5}
+              y={20.5}
+              width={209}
+              height={14}
+              rx={6}
+              fill={K.sheen}
+            />
+            <rect x={58} y={600} width={26} height={8} rx={2} fill="#1c1c1f" />
+            <rect x={206} y={600} width={26} height={8} rx={2} fill="#1c1c1f" />
+            <rect
+              x={47}
+              y={INNER_TOP - 2}
+              width={196}
+              height={INNER_HEIGHT + 4}
+              rx={2}
+              fill="#0b0b0c"
+              stroke="rgb(255 255 255 / 0.08)"
             />
             <rect
               x={48}
               y={INNER_TOP}
               width={12}
               height={INNER_HEIGHT}
-              fill="none"
-              stroke="rgb(255 255 255 / 0.15)"
+              fill={K.metal}
+              stroke="rgb(255 255 255 / 0.12)"
             />
             <rect
               x={230}
               y={INNER_TOP}
               width={12}
               height={INNER_HEIGHT}
-              fill="none"
-              stroke="rgb(255 255 255 / 0.15)"
+              fill={K.metal}
+              stroke="rgb(255 255 255 / 0.12)"
             />
 
             {UNITS.map((u) => {
@@ -425,14 +461,20 @@ export function CloudObject({ className }: CloudObjectProps) {
                     y={y + UH / 2 - 1.5}
                     width={4}
                     height={3}
-                    fill="rgb(255 255 255 / 0.3)"
+                    rx={0.75}
+                    fill="#050505"
+                    stroke="rgb(255 255 255 / 0.18)"
+                    strokeWidth={0.5}
                   />
                   <rect
                     x={234}
                     y={y + UH / 2 - 1.5}
                     width={4}
                     height={3}
-                    fill="rgb(255 255 255 / 0.3)"
+                    rx={0.75}
+                    fill="#050505"
+                    stroke="rgb(255 255 255 / 0.18)"
+                    strokeWidth={0.5}
                   />
                   {(u === 1 || u % 6 === 0) && (
                     <text
@@ -450,15 +492,31 @@ export function CloudObject({ className }: CloudObjectProps) {
                     width={SLOT_W}
                     height={UH - 3}
                     rx={1.5}
-                    fill={
+                    fill={isTor || zone >= 0 ? K.panel : "#0d0d0e"}
+                    stroke={
                       isTor
-                        ? "rgb(255 255 255 / 0.14)"
-                        : zone >= 0
-                          ? "rgb(255 255 255 / 0.05)"
-                          : "none"
+                        ? "rgb(255 255 255 / 0.3)"
+                        : "rgb(255 255 255 / 0.13)"
                     }
-                    stroke="rgb(255 255 255 / 0.15)"
                   />
+                  {(isTor || zone >= 0) && (
+                    <>
+                      {/* bevel highlight and status LED */}
+                      <rect
+                        x={SLOT_X + 1}
+                        y={y + 2}
+                        width={SLOT_W - 2}
+                        height={1}
+                        fill="rgb(255 255 255 / 0.1)"
+                      />
+                      <circle
+                        cx={SLOT_X + SLOT_W - 7}
+                        cy={y + UH / 2}
+                        r={1.4}
+                        fill={lit ? "#ffffff" : "rgb(255 255 255 / 0.28)"}
+                      />
+                    </>
+                  )}
                   {(zone >= 0 || isTor) && (
                     <rect
                       x={SLOT_X}
@@ -466,10 +524,11 @@ export function CloudObject({ className }: CloudObjectProps) {
                       width={SLOT_W}
                       height={UH - 3}
                       rx={1.5}
-                      fill="var(--brand)"
+                      fill={K.red}
+                      filter={K.glow}
                       className="transition-opacity"
                       style={{
-                        opacity: lit ? 0.85 : 0,
+                        opacity: lit ? 0.92 : 0,
                         ...motion(220, lit ? order * 28 : 0),
                       }}
                     />
@@ -556,6 +615,7 @@ export function CloudObject({ className }: CloudObjectProps) {
               fill="none"
               stroke="var(--brand)"
               strokeWidth={2}
+              filter={K.glow}
               strokeDasharray={ONRAMP_LEN}
               className="transition-[stroke-dashoffset]"
               style={{
@@ -574,14 +634,32 @@ export function CloudObject({ className }: CloudObjectProps) {
               Cloud on-ramp
             </text>
 
-            {/* Hyperscale cloud beside the rack */}
+            {publicActive && !reduced ? (
+              <circle r={3.5} fill="#ffffff" filter={K.glow}>
+                <animateMotion
+                  dur="1.8s"
+                  repeatCount="indefinite"
+                  path={ONRAMP_PATH}
+                />
+              </circle>
+            ) : null}
+
+            {/* Hyperscale cloud beside the rack: smoked glass */}
+            <path
+              d={CLOUD_PATH}
+              transform={`translate(${CLOUD_X} ${CLOUD_Y + 10}) scale(${CLOUD_S})`}
+              fill="#000000"
+              opacity={0.45}
+              style={{ filter: "blur(10px)" }}
+            />
             <path
               d={CLOUD_PATH}
               transform={`translate(${CLOUD_X} ${CLOUD_Y}) scale(${CLOUD_S})`}
               vectorEffect="non-scaling-stroke"
-              fill="none"
+              fill={K.glass}
               stroke={publicActive ? "#ffffff" : "rgb(255 255 255 / 0.35)"}
               strokeWidth={publicActive ? 1.5 : 1}
+              filter={publicActive ? K.softGlow : undefined}
             />
             <text
               x={CLOUD_X + 110 * CLOUD_S}
@@ -609,10 +687,19 @@ export function CloudObject({ className }: CloudObjectProps) {
                 y={0}
                 width={TILE_W}
                 height={TILE_H}
-                rx={2}
-                fill="#0c0c0d"
+                rx={3}
+                fill={K.metal}
                 stroke="#ffffff"
                 strokeWidth={1.25}
+                filter={K.shadow}
+              />
+              <rect
+                x={1}
+                y={1}
+                width={TILE_W - 2}
+                height={8}
+                rx={3}
+                fill={K.sheen}
               />
               <rect
                 x={6}
@@ -650,6 +737,7 @@ export function CloudObject({ className }: CloudObjectProps) {
                 cy={TILE_H / 2}
                 r={3.5}
                 fill="var(--brand)"
+                filter={K.glow}
                 className="cdo-led"
                 data-running={ledRunning}
               />
