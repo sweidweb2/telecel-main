@@ -43,7 +43,7 @@ export function PlatformHero({ titleId }: PlatformHeroProps) {
 
       <Container className="relative z-10 order-1 flex flex-col justify-center pt-10 pb-4 sm:pt-14 lg:min-h-[clamp(560px,46vw,780px)] lg:py-20">
         <div className="flex max-w-[480px] flex-col gap-6 xl:max-w-[520px]">
-          <p className="text-[13px] font-semibold tracking-[0.16em] text-[#e32526] uppercase">
+          <p className="text-[13px] font-semibold tracking-[0.16em] text-[#c81a1c] uppercase">
             {PLATFORM.title}
           </p>
           <h1

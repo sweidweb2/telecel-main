@@ -93,7 +93,7 @@ export function ServicesHero() {
           <Link
             href={SITE_CTAS.talkToSales.href}
             className={cn(
-              "group inline-flex h-[52px] w-fit items-center gap-2.5 rounded-xl bg-ink px-6 text-[15px] font-semibold text-background transition-colors duration-200 hover:bg-brand hover:text-white",
+              "group inline-flex h-[52px] w-fit items-center gap-2.5 rounded-full bg-ink px-6 text-[15px] font-semibold text-background transition-colors duration-200 hover:bg-brand hover:text-white",
               FOCUS_RING,
             )}
           >

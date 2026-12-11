@@ -179,7 +179,7 @@ export function PillarStage({
 
       <div
         aria-hidden="true"
-        className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4 font-mono text-[11px] tracking-[0.16em] text-white/55 uppercase sm:px-9"
+        className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4 font-mono text-xs tracking-[0.16em] text-white/65 uppercase sm:px-9"
       >
         <span className="flex items-center gap-3">
           <span className="text-[#ff5a5c]">
@@ -201,7 +201,7 @@ export function PillarStage({
 
       <div
         aria-hidden="true"
-        className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-3.5 font-mono text-[10px] tracking-[0.16em] text-white/40 uppercase sm:px-9"
+        className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-3.5 font-mono text-xs tracking-[0.16em] text-white/60 uppercase sm:px-9"
       >
         <span className="flex items-center gap-3">
           <span className="flex h-2 w-24 border-x border-white/35">

@@ -29,7 +29,7 @@ try{if(!force&&sessionStorage.getItem("${SEEN_KEY}")){h.dataset.introSeen="1";re
 if(!el)return;
 var lines=${JSON.stringify(LINES)},line=el.querySelector("[data-intro-line]"),timers=[],lifted=false;
 h.style.overflow="hidden";h.dataset.introRunning="1";
-function say(i){line.textContent=lines[i];line.dataset.last=i===lines.length-1?"1":"";line.classList.remove("is-in");void line.offsetWidth;line.classList.add("is-in");}
+function say(i){line.dataset.text=lines[i];line.dataset.last=i===lines.length-1?"1":"";line.classList.remove("is-in");void line.offsetWidth;line.classList.add("is-in");}
 function done(){try{sessionStorage.setItem("${SEEN_KEY}","1")}catch(e){}h.style.overflow="";h.dataset.introSeen="1";removeEventListener("keydown",lift);}
 function lift(){if(lifted)return;lifted=true;timers.forEach(clearTimeout);el.dataset.phase="lift";h.dataset.introReveal="1";delete h.dataset.introRunning;setTimeout(done,${LIFT_MS});setTimeout(function(){delete h.dataset.introReveal},${LIFT_MS + 1400});}
 timers.push(setTimeout(function(){el.dataset.phase="talk";say(0)},${BOOT_MS}));
@@ -138,7 +138,7 @@ export function SiteIntro() {
               </div>
             </div>
           </div>
-          <p className="absolute inset-x-0 bottom-8 text-center font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase">
+          <p className="absolute inset-x-0 bottom-8 text-center font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
             Click or press any key to skip
           </p>
         </div>

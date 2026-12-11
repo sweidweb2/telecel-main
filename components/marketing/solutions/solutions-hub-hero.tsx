@@ -63,7 +63,7 @@ export function SolutionsHubHero({
 
         <Container className="relative z-10 order-1 flex flex-col justify-center pt-12 pb-8 sm:pt-16 lg:py-20">
           <div className="flex max-w-[600px] flex-col items-start text-[#171717]">
-            <p className="inline-flex h-11 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-5 text-[15px] font-semibold text-[#df2022]">
+            <p className="inline-flex h-11 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-5 text-[15px] font-semibold text-[#c81a1c]">
               <Compass
                 aria-hidden="true"
                 className="size-[18px]"
@@ -77,7 +77,7 @@ export function SolutionsHubHero({
             >
               {lead}
               {accent ? (
-                <span className="block text-[#df2022]">{accent}</span>
+                <span className="block text-[#c81a1c]">{accent}</span>
               ) : null}
             </h1>
             <p className="mt-7 max-w-[46ch] text-[17px] leading-[1.6] text-[#4a4a48] sm:text-[18px]">

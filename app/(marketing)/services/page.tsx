@@ -4,7 +4,7 @@ import { ServicesCarousel } from "@/components/marketing/services-carousel";
 import { ServicesConnected } from "@/components/marketing/services/services-connected";
 import { ServicesDeliver } from "@/components/marketing/services/services-deliver";
 import { ServicesHero } from "@/components/marketing/services/services-hero";
-import { WhatsNextSection } from "@/components/marketing/whats-next-section";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import { SERVICES_HUB_BLUEPRINT } from "@/constants/page-blueprints";
 import { HOME } from "@/constants/text-pack";
 
@@ -44,7 +44,7 @@ export default function Page() {
       </section>
 
       {/* Keep last: closing band right before the footer. */}
-      <WhatsNextSection />
+      <DarkBandCta />
     </main>
   );
 }

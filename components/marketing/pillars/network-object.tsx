@@ -404,7 +404,7 @@ const STYLES = `
 const STROKE_DIM = "rgba(255,255,255,0.55)";
 const STROKE_STRONG = "rgba(255,255,255,0.92)";
 const HAIRLINE = "rgba(255,255,255,0.15)";
-const MONO_LABEL = "font-mono text-[0.6875rem] uppercase tracking-[0.14em]";
+const MONO_LABEL = "font-mono text-xs uppercase tracking-[0.14em]";
 /** SVG label size in user units; renders at 11px+ at 1440. */
 const SVG_LABEL = 13;
 

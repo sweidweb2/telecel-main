@@ -1,11 +1,16 @@
 import type { CSSProperties } from "react";
 
+import type { HomeContent } from "@/constants/page-content";
 import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 type CableLineProcessProps = {
   id?: string;
   className?: string;
+  /** Section title; defaults to the approved delivery title. */
+  title?: string;
+  /** The five steps; the homepage passes its CMS copy. */
+  steps?: HomeContent["delivery"]["steps"];
 };
 
 const VIEW_W = 1280;
@@ -18,8 +23,6 @@ const CABLE =
   "C 790 400 810 540 920 540 " +
   "C 1030 540 1050 400 1160 400 " +
   "C 1230 400 1260 300 1300 280";
-
-const STEPS = HOME.delivery.steps;
 
 /** Desktop artboard label placement (percent of 1280×760). */
 const LABEL_LAYOUT = [
@@ -183,9 +186,11 @@ function splitTitle(title: string): [string, string] {
 export function CableLineProcess({
   id = "how-we-work",
   className,
+  title = HOME.delivery.title,
+  steps: STEPS = HOME.delivery.steps,
 }: CableLineProcessProps) {
   const titleId = "platform-how";
-  const [beforeAccent, accent] = splitTitle(HOME.delivery.title);
+  const [beforeAccent, accent] = splitTitle(title);
 
   return (
     <section

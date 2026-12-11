@@ -109,7 +109,7 @@ export function PillarHero({
 
         <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-2 lg:gap-x-[clamp(64px,7vw,128px)]">
           <div className="min-w-0">
-            <p className="inline-flex h-10 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-4 text-[14px] font-semibold text-[#df2022] dark:border-brand dark:text-brand">
+            <p className="inline-flex h-10 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-4 text-[14px] font-semibold text-[#c81a1c] dark:border-brand dark:text-brand">
               <Icon
                 aria-hidden="true"
                 className="size-[17px]"
@@ -173,7 +173,7 @@ export function PillarHero({
             >
               <p className="m-0 flex items-center justify-between text-[13px] font-semibold text-muted-foreground">
                 Services
-                <span className="font-mono text-xs text-[#df2022] dark:text-brand">
+                <span className="font-mono text-xs text-[#c81a1c] dark:text-brand">
                   {pad(pillar.groups.length)}
                 </span>
               </p>

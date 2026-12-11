@@ -221,6 +221,8 @@
   --night: #0c0c0d;
   /* Telecel red lifted to read as small text on --night (≈ 5.6:1). */
   --brand-on-night: #ff6b70;
+  /* Telecel red deepened for small text on white/surface (≥ 5.3:1). */
+  --brand-text: #c81a1c;
   --charcoal: #1b1b1b;
   --charcoal-foreground: #f2f2f0;
   --charcoal-muted: #a3a3a0;
@@ -683,6 +685,10 @@ html[data-intro-seen="1"] [data-site-intro] {
 }
 .site-intro-line {
   opacity: 0;
+}
+/* The line's words come from data-text (set by the intro script). */
+.site-intro-line::before {
+  content: attr(data-text);
 }
 .site-intro-line.is-in {
   animation: site-intro-say 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1608,7 +1614,7 @@ html[data-globe-flight] .one-rel-run {
   align-items: center;
   min-height: 52px;
   padding: 0 28px;
-  border-radius: 4px;
+  border-radius: 999px;
   background: #161718;
   color: #fff;
   font-size: 16px;
@@ -1749,5 +1755,53 @@ html[data-globe-flight] .one-rel-run {
   }
   .cta-lines path {
     transition: none;
+  }
+}
+
+/* Small red text (eyebrows, breadcrumbs, step numbers, text links) reads at
+   ≥ 4.5:1 only in the deeper red. Display headings keep the brand red.
+   Unlayered, so it wins over the Tailwind utility. */
+:root:not(.dark) .text-brand:not(:is(h1, h2, h1 *, h2 *)) {
+  color: var(--brand-text);
+}
+
+/* Inline text links (breadcrumbs, "Explore …", "+2 more") are ~17-23px tall.
+   An invisible hit area lifts them past the 24px minimum, and to ~40px on
+   touch, without moving the layout. */
+main
+  a:is(.rounded-sm, .underline):not(
+    .flex,
+    .block,
+    .absolute,
+    .fixed,
+    [class*=" h-"],
+    [class^="h-"]
+  ) {
+  position: relative;
+}
+main
+  a:is(.rounded-sm, .underline):not(
+    .flex,
+    .block,
+    .absolute,
+    .fixed,
+    [class*=" h-"],
+    [class^="h-"]
+  )::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+@media (pointer: coarse) {
+  main
+    a:is(.rounded-sm, .underline):not(
+      .flex,
+      .block,
+      .absolute,
+      .fixed,
+      [class*=" h-"],
+      [class^="h-"]
+    )::before {
+    inset: -11px -6px;
   }
 }
