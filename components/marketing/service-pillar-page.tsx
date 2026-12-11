@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
-import { DeliveryStrip } from "@/components/marketing/pillar-page/delivery-strip";
+import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import {
   FOCUS,
   PILLAR_ICONS,
@@ -17,7 +17,7 @@ import { NetworkObject } from "@/components/marketing/pillars/network-object";
 import { PillarStage } from "@/components/marketing/pillars/render-kit";
 import { SecurityObject } from "@/components/marketing/pillars/security-object";
 import { AUDIENCE_ICONS } from "@/components/marketing/solutions/shared";
-import { SolutionCta } from "@/components/marketing/solutions/solution-cta";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import {
   SERVICE_PILLAR_PAGES,
   SOLUTION_PAGES,
@@ -92,18 +92,27 @@ export function ServicePillarPage({
         className="bg-background"
       />
 
-      <DeliveryStrip>
-        {showHeld ? (
-          <PillarStage
-            figure={
-              SERVICE_PILLAR_PAGES.findIndex((p) => p.slug === pillar.slug) + 1
-            }
-            title={title}
-          >
-            <PillarObject />
-          </PillarStage>
-        ) : null}
-      </DeliveryStrip>
+      {showHeld ? (
+        <section
+          aria-label={`${title}: interactive figure`}
+          className="on-night bg-[var(--night)] px-[clamp(16px,3.6vw,52px)] py-16 text-white lg:py-24"
+        >
+          <div className="mx-auto max-w-[1336px]">
+            <PillarStage
+              figure={
+                SERVICE_PILLAR_PAGES.findIndex((p) => p.slug === pillar.slug) +
+                1
+              }
+              title={title}
+            >
+              <PillarObject />
+            </PillarStage>
+          </div>
+        </section>
+      ) : null}
+
+      {/* The delivery model: the same cable-line process as Platform. */}
+      <CableLineProcess />
 
       {/* Customers this line is built for */}
       <section
@@ -129,7 +138,7 @@ export function ServicePillarPage({
                       FOCUS,
                     )}
                   >
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-[#df2022]/10 text-[#df2022] transition-colors duration-200 group-hover:bg-[#df2022] group-hover:text-white dark:text-brand">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-[#df2022]/10 text-[#c81a1c] transition-colors duration-200 group-hover:bg-[#df2022] group-hover:text-white dark:text-brand">
                       <Icon
                         aria-hidden="true"
                         className="size-5"
@@ -226,7 +235,7 @@ export function ServicePillarPage({
       </nav>
 
       {/* Close: the pillar's approved CTA */}
-      <SolutionCta
+      <DarkBandCta
         title={pillar.cta.headline}
         body={pillar.cta.body}
         salesHref={contactHref}

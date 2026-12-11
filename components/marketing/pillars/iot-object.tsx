@@ -116,8 +116,7 @@ const TABS = [
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
-const MONO =
-  "font-mono text-[0.6875rem] uppercase tracking-[0.14em] leading-none";
+const MONO = "font-mono text-xs uppercase tracking-[0.14em] leading-none";
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 

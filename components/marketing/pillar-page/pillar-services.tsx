@@ -8,7 +8,7 @@ function HoldBadge({ note }: { note: string }) {
   return (
     <span
       title={note}
-      className="ml-3 inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 align-middle font-mono text-[0.625rem] tracking-[0.12em] text-brand uppercase"
+      className="ml-3 inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 align-middle font-mono text-xs tracking-[0.12em] text-brand uppercase"
     >
       Pending approval
     </span>

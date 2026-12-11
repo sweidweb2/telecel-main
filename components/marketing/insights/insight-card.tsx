@@ -37,7 +37,7 @@ export function AuthorAvatar({
     <span
       aria-hidden="true"
       className={cn(
-        "relative inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink/[0.06] text-[11px] font-semibold text-ink",
+        "relative inline-flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink/[0.06] text-xs font-semibold text-ink",
         className,
       )}
     >

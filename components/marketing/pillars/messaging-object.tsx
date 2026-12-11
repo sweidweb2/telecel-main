@@ -242,7 +242,7 @@ type MessagingObjectProps = {
   className?: string;
 };
 
-const MONO = "font-mono text-[0.6875rem] uppercase tracking-[0.14em]";
+const MONO = "font-mono text-xs uppercase tracking-[0.14em]";
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 

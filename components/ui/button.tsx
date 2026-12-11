@@ -34,7 +34,7 @@ const buttonVariantsBase = cva(
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
         /** Marketing CTAs: 44px touch target, 15px label. */
-        cta: "h-11 gap-2 px-5 text-[15px] has-data-[icon=inline-end]:pr-4",
+        cta: "h-11 gap-2 rounded-full px-5 text-[15px] has-data-[icon=inline-end]:pr-4",
       },
     },
     defaultVariants: {

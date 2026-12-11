@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -101,17 +101,19 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
             longest one: titles, text and the button never jump between
             stories. Only the active story is visible and reachable. */}
         <div className="flex flex-col">
-          <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+          {/* The page's h1 stays visible while the stories below rotate. */}
+          <h1
+            id="why-title"
+            className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase"
+          >
             {eyebrow}
-          </p>
+          </h1>
           <div
             aria-live={rotating ? "off" : "polite"}
             className="mt-5 grid flex-1"
           >
             {SLIDES.map((item, i) => {
               const on = i === active;
-              // the page's h1 is the first story; the others are sub-stories
-              const Title = i === 0 ? "h1" : "h2";
               return (
                 <div
                   key={item.tile}
@@ -122,12 +124,9 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
                     on ? "why-hero-in" : "invisible",
                   )}
                 >
-                  <Title
-                    id={i === 0 ? "why-title" : undefined}
-                    className="max-w-[20ch] font-heading text-[length:clamp(1.75rem,2.8vw,2.625rem)] leading-[1.1] font-medium tracking-[-0.025em] text-brand"
-                  >
+                  <h2 className="max-w-[20ch] font-heading text-[length:clamp(1.75rem,2.8vw,2.625rem)] leading-[1.1] font-medium tracking-[-0.025em] text-brand">
                     {item.title}
-                  </Title>
+                  </h2>
                   <p className="mt-5 mb-10 max-w-[48ch] text-[15px] leading-6 text-ink/75">
                     {item.copy}
                   </p>
@@ -202,7 +201,7 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
               <span className="min-w-0">
                 <span
                   className={cn(
-                    "block truncate font-semibold",
+                    "line-clamp-2 font-semibold",
                     on ? "text-brand" : "text-ink",
                   )}
                 >

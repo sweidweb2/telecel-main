@@ -87,7 +87,7 @@ const PROBE_STEP_MS = 650;
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const MONO_LABEL = "font-mono text-[0.6875rem] uppercase tracking-[0.14em]";
+const MONO_LABEL = "font-mono text-xs uppercase tracking-[0.14em]";
 
 /** ring: index into RADII, or -1 for the core. Stacked top-down, inner first. */
 const LABELS = [

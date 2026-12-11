@@ -27,7 +27,7 @@ export function WhyPartners() {
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
           <div className="max-w-[40rem]">
             <p
-              className="inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 font-mono text-[0.625rem] tracking-[0.12em] text-brand uppercase"
+              className="inline-flex rounded-full border border-dashed border-brand px-2 py-0.5 font-mono text-xs tracking-[0.12em] text-brand uppercase"
               title={WHY.partners.hold}
             >
               Pending approval

@@ -1,9 +1,9 @@
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
-import { ConnectedCta } from "@/components/marketing/solutions/connected-cta";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import { CoverageMatrix } from "@/components/marketing/solutions/coverage-matrix";
 import { SolutionsHubHero } from "@/components/marketing/solutions/solutions-hub-hero";
 import { SOLUTIONS_HUB_BLUEPRINT } from "@/constants/page-blueprints";
-import { HOME, SOLUTIONS_CTA } from "@/constants/text-pack";
+import { SOLUTIONS_CTA } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(SOLUTIONS_HUB_BLUEPRINT);
 
@@ -17,7 +17,7 @@ export default function Page() {
     <main className="text-ink">
       <SolutionsHubHero matrixId="priority-routes" className="bg-surface" />
       <CoverageMatrix className="bg-background" />
-      <ConnectedCta title={HOME.final.headline} body={SOLUTIONS_CTA} />
+      <DarkBandCta body={SOLUTIONS_CTA} />
     </main>
   );
 }

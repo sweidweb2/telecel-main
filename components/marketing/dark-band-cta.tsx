@@ -9,6 +9,12 @@ import { cn } from "@/lib/utils";
 type DarkBandCtaProps = {
   id?: string;
   className?: string;
+  /** Defaults to the approved closing headline. */
+  title?: string;
+  /** Defaults to the approved closing body. */
+  body?: string;
+  /** Talk to Sales target, e.g. pre-filled with a service area. */
+  salesHref?: string;
 };
 
 /** Concentric rings from the CTA C artboard (r = 42 … 378). */
@@ -19,7 +25,13 @@ const RINGS = Array.from({ length: 9 }, (_, i) => (i + 1) * 42);
  * with concentric signal rings, headline, body and Request a Demo /
  * Talk to Sales pills.
  */
-export function DarkBandCta({ id = "cta", className }: DarkBandCtaProps) {
+export function DarkBandCta({
+  id = "cta",
+  className,
+  title = HOME.final.headline,
+  body = HOME.final.body,
+  salesHref = SITE_CTAS.talkToSales.href,
+}: DarkBandCtaProps) {
   const titleId = `${id}-title`;
 
   return (
@@ -65,13 +77,13 @@ export function DarkBandCta({ id = "cta", className }: DarkBandCtaProps) {
               id={titleId}
               className="max-w-[16ch] font-heading text-[length:clamp(2.5rem,6vw,5.25rem)] leading-none font-medium tracking-[-0.03em] text-balance"
             >
-              {HOME.final.headline}
+              {title}
             </h2>
           </div>
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <p className="max-w-[460px] text-base leading-[1.6] text-white/90 sm:text-lg">
-              {HOME.final.body}
+              {body}
             </p>
             <div className="flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row">
               <Link
@@ -81,7 +93,7 @@ export function DarkBandCta({ id = "cta", className }: DarkBandCtaProps) {
                 {SITE_CTAS.requestDemo.label}
               </Link>
               <Link
-                href={SITE_CTAS.talkToSales.href}
+                href={salesHref}
                 className="group inline-flex h-[58px] items-center justify-between gap-3 rounded-full bg-white pr-2.5 pl-7 text-base font-semibold whitespace-nowrap text-[#111111] transition-colors duration-200 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:justify-center"
               >
                 {SITE_CTAS.talkToSales.label}

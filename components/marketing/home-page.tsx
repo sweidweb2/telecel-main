@@ -13,7 +13,7 @@ import { Container } from "@/components/layout/container";
 import { BLOG_LABELS } from "@/components/marketing/blog-labels";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { CapabilityTabs } from "@/components/marketing/home/capability-tabs";
-import { DeliveryRail } from "@/components/marketing/home/delivery-rail";
+import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import { HeroFilm } from "@/components/marketing/home/hero-film";
 import { HeroGlobe } from "@/components/marketing/home/hero-globe";
 import { OneRelationship } from "@/components/marketing/home/one-relationship";
@@ -295,24 +295,11 @@ export function HomePage({
         </Container>
       </section>
 
-      {/* 6 · Delivery model: the relay rail, a pulse lighting each step. */}
-      <section aria-labelledby="home-delivery" className="border-b bg-surface">
-        <Container className="py-16 lg:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="home-delivery" className={cn(H2, "max-w-[16ch]")}>
-              {home.delivery.title}
-            </h2>
-            <Link
-              href={`${ROUTES.platform}#how-we-work`}
-              className="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              How We Work
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-          <DeliveryRail steps={home.delivery.steps} />
-        </Container>
-      </section>
+      {/* 6 · Delivery model: the same cable-line process as Platform. */}
+      <CableLineProcess
+        title={home.delivery.title}
+        steps={home.delivery.steps}
+      />
 
       {/* 7 · Latest insights: the three newest articles; hidden when the
           CMS has none (or is unreachable). */}

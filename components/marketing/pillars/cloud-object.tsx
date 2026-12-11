@@ -481,7 +481,7 @@ export function CloudObject({ className }: CloudObjectProps) {
                       x={34}
                       y={y + UH / 2 + 4}
                       textAnchor="end"
-                      className="cdo-t45 font-mono text-[11px]"
+                      className="cdo-t45 font-mono text-xs"
                     >
                       {u}
                     </text>
@@ -593,7 +593,7 @@ export function CloudObject({ className }: CloudObjectProps) {
                     x={266}
                     y={mid + 14}
                     className={cn(
-                      "font-mono text-[11px] tracking-[0.12em]",
+                      "font-mono text-xs tracking-[0.12em]",
                       isActive ? "cdo-t80" : "cdo-t40",
                     )}
                   >
@@ -845,7 +845,7 @@ export function CloudObject({ className }: CloudObjectProps) {
               x={170}
               y={M_TOR_Y + 2}
               className={cn(
-                "font-mono text-[11px] uppercase tracking-[0.1em]",
+                "font-mono text-xs uppercase tracking-[0.1em]",
                 publicActive ? "cdo-tred" : "cdo-t50",
               )}
             >
@@ -863,7 +863,7 @@ export function CloudObject({ className }: CloudObjectProps) {
               y={M_CLOUD_Y + 90}
               textAnchor="middle"
               className={cn(
-                "font-mono text-[11px] uppercase tracking-[0.1em]",
+                "font-mono text-xs uppercase tracking-[0.1em]",
                 publicActive ? "cdo-tred" : "cdo-t55",
               )}
             >
@@ -910,7 +910,7 @@ export function CloudObject({ className }: CloudObjectProps) {
         <div className="flex flex-col">
           <p
             id="cdo-selector-label"
-            className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/60"
+            className="font-mono text-xs uppercase tracking-[0.14em] text-white/60"
           >
             Where does your workload run?
           </p>
@@ -944,7 +944,7 @@ export function CloudObject({ className }: CloudObjectProps) {
                   >
                     <span
                       className={cn(
-                        "w-6 shrink-0 font-mono text-[0.6875rem] tracking-[0.14em]",
+                        "w-6 shrink-0 font-mono text-xs tracking-[0.14em]",
                         isActive
                           ? "text-[var(--brand-on-night)]"
                           : "text-white/40",
@@ -984,7 +984,7 @@ export function CloudObject({ className }: CloudObjectProps) {
 
           {/* Responsibility split */}
           <div aria-hidden className="mt-6">
-            <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/75">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-white/75">
               <span className="flex items-center gap-2">
                 <span className="h-2 w-2 bg-[var(--brand)]" />
                 {OWNER_LABEL.we}
@@ -1043,7 +1043,7 @@ export function CloudObject({ className }: CloudObjectProps) {
               {LAYERS.map((layer) => (
                 <span
                   key={layer}
-                  className="hyphens-manual px-0.5 text-center font-mono text-[0.6875rem] uppercase leading-tight text-white/60"
+                  className="hyphens-manual px-0.5 text-center font-mono text-xs uppercase leading-tight text-white/60"
                 >
                   {layer}
                 </span>

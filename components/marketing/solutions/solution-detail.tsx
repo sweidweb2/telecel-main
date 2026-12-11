@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 
 import { RelatedUseCases } from "./related-use-cases";
 import { RouteMap } from "./route-map";
-import { SolutionCta } from "./solution-cta";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import { USE_CASE_PHOTOS } from "./use-case-photos";
 import {
   AUDIENCE_ICONS,
@@ -313,7 +313,7 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
       </section>
 
       {/* 5 · Customer-page CTA */}
-      <SolutionCta
+      <DarkBandCta
         title={HOME.final.headline}
         body={SOLUTIONS_CTA}
         salesHref={salesHref}

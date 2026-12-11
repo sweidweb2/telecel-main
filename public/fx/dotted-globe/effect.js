@@ -533,6 +533,8 @@ function mountGlobe(el, { palette, params: given, seed }) {
     const g = gctx, { gx, gy, R } = pl, k = scaleOf(ground);
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, ground.width, ground.height);
+    // A collapsed box (narrow screens, mid-layout) gives R <= 0: gradients would throw.
+    if (!(R > 0)) return;
     g.setTransform(k, 0, 0, k, -box.x * k, -box.y * k);
     if (T.haloA > 0.001) {
       const R1 = R * 1.25;

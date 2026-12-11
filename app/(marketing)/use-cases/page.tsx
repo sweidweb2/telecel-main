@@ -1,7 +1,7 @@
 import { LatestInsightsSection } from "@/components/marketing/insights/latest-insights-section";
 import { marketingPageMetadata } from "@/components/marketing/page-blueprint";
 import { UseCaseSections } from "@/components/marketing/use-case-sections";
-import { UseCasesCta } from "@/components/marketing/use-cases-cta";
+import { DarkBandCta } from "@/components/marketing/dark-band-cta";
 import { UseCasesHero } from "@/components/marketing/use-cases-hero";
 import { USE_CASE_INSIGHT_CATEGORY } from "@/constants/blog-categories";
 import { USE_CASE_PAGES } from "@/constants/marketing-pages";
@@ -42,7 +42,7 @@ export default async function Page() {
         title="Insights"
         className="bg-surface"
       />
-      <UseCasesCta className="bg-surface" />
+      <DarkBandCta />
     </main>
   );
 }

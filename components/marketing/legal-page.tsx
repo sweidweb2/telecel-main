@@ -39,12 +39,12 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
         <nav aria-label="On this page" className="lg:col-span-3">
           <div className="lg:sticky lg:top-24">
             <Text variant="notation">On this page</Text>
-            <ol className="mt-3 grid gap-1 text-sm">
+            <ol className="mt-3 grid text-sm">
               {doc.sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="inline-flex min-h-9 items-center text-muted-foreground hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground"
                   >
                     {section.title}
                   </a>
