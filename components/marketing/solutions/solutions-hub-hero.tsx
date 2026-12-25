@@ -1,6 +1,7 @@
+import { getPageContent } from "@/data/page-content";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, Compass } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import {
@@ -9,7 +10,7 @@ import {
 } from "@/constants/marketing-pages";
 import { ROUTES } from "@/constants/routes";
 import { SITE_CTAS } from "@/constants/site-nav";
-import { HOME, WHY } from "@/constants/text-pack";
+import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 import heroImage from "@/public/images/marketing/solutions-hero.webp";
@@ -21,7 +22,7 @@ import { AUDIENCE_ICONS, FOCUS_RING, pad } from "./shared";
  * artwork, then the four audiences as an editorial index. Each column opens its solution page;
  * a red rule draws across its top on hover.
  */
-export function SolutionsHubHero({
+export async function SolutionsHubHero({
   matrixId,
   className,
 }: {
@@ -30,7 +31,8 @@ export function SolutionsHubHero({
   className?: string;
 }) {
   // Second phrase in brand red, as in the hero reference.
-  const title = HOME.solutions.title;
+  const { overview } = await getPageContent("solutions");
+  const title = overview.headline;
   const split = title.indexOf("you need");
   const lead = split > 0 ? title.slice(0, split) : title;
   const accent = split > 0 ? title.slice(split) : "";
@@ -63,14 +65,7 @@ export function SolutionsHubHero({
 
         <Container className="relative z-10 order-1 flex flex-col justify-center pt-12 pb-8 sm:pt-16 lg:py-20">
           <div className="flex max-w-[600px] flex-col items-start text-[#171717]">
-            <p className="inline-flex h-11 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-5 text-[15px] font-semibold text-[#c81a1c]">
-              <Compass
-                aria-hidden="true"
-                className="size-[18px]"
-                strokeWidth={2}
-              />
-              Solutions
-            </p>
+            <p className="signal-label uppercase">Solutions</p>
             <h1
               id="solutions-title"
               className="mt-7 font-heading text-[length:clamp(2.5rem,5.2vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance"
@@ -81,7 +76,7 @@ export function SolutionsHubHero({
               ) : null}
             </h1>
             <p className="mt-7 max-w-[46ch] text-[17px] leading-[1.6] text-[#4a4a48] sm:text-[18px]">
-              {WHY.intro}
+              {overview.body}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link

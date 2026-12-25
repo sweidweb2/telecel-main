@@ -10,6 +10,7 @@ import heroImage from "@/public/images/marketing/platform-hero.webp";
 
 type PlatformHeroProps = {
   titleId: string;
+  copy?: { title: string; headline: string; body: string };
 };
 
 /**
@@ -18,7 +19,7 @@ type PlatformHeroProps = {
  * Copy sits in the artwork's open space on the left; on mobile it stacks
  * above a crop of the stack.
  */
-export function PlatformHero({ titleId }: PlatformHeroProps) {
+export function PlatformHero({ titleId, copy = PLATFORM }: PlatformHeroProps) {
   return (
     <section
       aria-labelledby={titleId}
@@ -43,17 +44,15 @@ export function PlatformHero({ titleId }: PlatformHeroProps) {
 
       <Container className="relative z-10 order-1 flex flex-col justify-center pt-10 pb-4 sm:pt-14 lg:min-h-[clamp(560px,46vw,780px)] lg:py-20">
         <div className="flex max-w-[480px] flex-col gap-6 xl:max-w-[520px]">
-          <p className="text-[13px] font-semibold tracking-[0.16em] text-[#c81a1c] uppercase">
-            {PLATFORM.title}
-          </p>
+          <p className="signal-label uppercase">{copy.title}</p>
           <h1
             id={titleId}
             className="font-heading text-[length:clamp(2.25rem,4.4vw,4rem)] leading-[1.02] font-medium tracking-[-0.03em] text-balance"
           >
-            {PLATFORM.headline}
+            {copy.headline}
           </h1>
           <p className="max-w-[44ch] text-base leading-[1.65] text-[#5c5c58] sm:text-[17px]">
-            {PLATFORM.body}
+            {copy.body}
           </p>
           <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link

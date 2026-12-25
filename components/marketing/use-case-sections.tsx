@@ -1,3 +1,4 @@
+import { routeTarget } from "./solutions/shared";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -31,9 +32,10 @@ export function UseCaseSections({
           <section
             key={item.slug}
             id={item.slug}
+            tabIndex={-1}
             aria-labelledby={`${item.slug}-title`}
             className={cn(
-              "scroll-mt-24 border-b border-hairline",
+              "scroll-mt-2 border-b border-hairline",
               // alternate a slightly deeper tint so sections read apart
               flipped &&
                 "bg-[color-mix(in_oklab,var(--surface),var(--ink)_4%)]",
@@ -70,17 +72,24 @@ export function UseCaseSections({
                   className="mt-6 flex flex-wrap gap-2"
                 >
                   {item.services.map((service) => (
-                    <li
-                      key={service}
-                      className="rounded-full border border-hairline bg-background px-3 py-1 text-xs font-medium text-muted-foreground"
-                    >
-                      {service}
+                    <li key={service}>
+                      <a
+                        className="case-service"
+                        data-track="service_card_click"
+                        data-track-label={service}
+                        href={routeTarget(service)?.href ?? ROUTES.services}
+                      >
+                        {service}
+                        <ArrowRight aria-hidden="true" size={14} />
+                      </a>
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                   <Link
+                    data-track="cta_click"
+                    data-track-label="contact_expert"
                     href={ROUTES.contact}
                     className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-brand-foreground transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >

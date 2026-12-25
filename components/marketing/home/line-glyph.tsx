@@ -27,8 +27,12 @@ const ART: Record<Slug, string> = {
 export function LineGlyph({
   slug,
   className,
+  hero = false,
+  src,
 }: {
   slug: Slug;
+  hero?: boolean;
+  src?: string;
   className?: string;
   /** Kept for call-site compatibility; unused with raster art. */
   signal?: string;
@@ -36,10 +40,15 @@ export function LineGlyph({
   return (
     <span aria-hidden="true" className={cn("relative block", className)}>
       <Image
-        src={ART[slug]}
+        src={src ?? ART[slug]}
         alt=""
         fill
-        sizes="(max-width: 768px) 40vw, 224px"
+        preload={hero}
+        sizes={
+          hero
+            ? "(max-width: 640px) 78vw, 420px"
+            : "(max-width: 768px) 40vw, 224px"
+        }
         className="object-contain object-center"
       />
     </span>

@@ -1,4 +1,4 @@
-import type { ServicePillar } from "@/constants/service-pillars";
+import { serviceAnchor, type ServicePillar } from "@/constants/service-pillars";
 import { cn } from "@/lib/utils";
 
 import { pad } from "./pillar-hero";
@@ -37,7 +37,7 @@ export function PillarServices({
       id={id}
       aria-labelledby={`${id}-title`}
       className={cn(
-        "scroll-mt-24 px-[clamp(16px,3.6vw,52px)] py-16 text-ink lg:py-24",
+        "service-directory scroll-mt-2 px-[clamp(16px,3.6vw,52px)] py-16 text-ink lg:py-24",
         className,
       )}
     >
@@ -64,8 +64,9 @@ export function PillarServices({
               <li
                 key={group.id}
                 id={group.id}
+                tabIndex={-1}
                 aria-labelledby={`${group.id}-title`}
-                className="group/row relative grid scroll-mt-28 gap-x-10 gap-y-5 border-b border-hairline py-9 lg:grid-cols-12 lg:py-11"
+                className="group/row relative grid scroll-mt-4 gap-x-10 gap-y-5 border-b border-hairline py-9 lg:grid-cols-12 lg:py-11"
               >
                 <span
                   aria-hidden="true"
@@ -86,7 +87,7 @@ export function PillarServices({
                   </h3>
                 </div>
 
-                <div className="pl-[52px] lg:col-span-7 lg:pl-0">
+                <div className="sm:pl-[52px] lg:col-span-7 lg:pl-0">
                   {single ? (
                     <p className="m-0 max-w-[60ch] text-[17px] leading-[1.65] text-muted-foreground">
                       {group.items[0].summary}
@@ -96,6 +97,8 @@ export function PillarServices({
                       {group.items.map((service) => (
                         <div
                           key={service.name}
+                          id={serviceAnchor(service.name)}
+                          tabIndex={-1}
                           className="border-t border-hairline py-4 first:border-t-0 first:pt-0 sm:[&:nth-child(2)]:border-t-0 sm:[&:nth-child(2)]:pt-0"
                         >
                           <dt className="text-[16px] font-semibold">

@@ -49,41 +49,50 @@ export function ProofGlobe({
     if (!el) return;
     let gone = false;
     let ctrl: FxController | null = null;
-    importFx("/fx/fx.js")
-      .then((fx) => {
-        if (gone) return Promise.reject(new Error("unmounted"));
-        return fx.default.mount(el, "dotted-globe", {
-          palette: {
-            bg: "#ffffff",
-            ink: "#171717",
-            accent: "#e32526",
-            ...options.current.palette,
-          },
-          params: {
-            size: 1.1,
-            speed: 2,
-            spacing: 6.5,
-            dot: 1.9,
-            sea: 0.16,
-            back: 0.12,
-            arcs: 4,
-            glow: 0.4,
-            tilt: 14,
-            calm: 0,
-            calmX: 0.5,
-            calmY: 0.15,
-            ...options.current.params,
-          },
-        });
-      })
-      .then((c) => {
-        if (gone) return c.destroy();
-        ctrl = c;
-      })
-      .catch(() => {
-        /* no globe: the white ground stands on its own */
-      });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || gone) return;
+        observer.disconnect();
+        importFx("/fx/fx.js")
+          .then((fx) => {
+            if (gone) return Promise.reject(new Error("unmounted"));
+            return fx.default.mount(el, "dotted-globe", {
+              palette: {
+                bg: "#ffffff",
+                ink: "#171717",
+                accent: "#e32526",
+                ...options.current.palette,
+              },
+              params: {
+                size: 1.1,
+                speed: 2,
+                spacing: 6.5,
+                dot: 1.9,
+                sea: 0.16,
+                back: 0.12,
+                arcs: 4,
+                glow: 0.4,
+                tilt: 14,
+                calm: 0,
+                calmX: 0.5,
+                calmY: 0.15,
+                ...options.current.params,
+              },
+            });
+          })
+          .then((c) => {
+            if (gone) return c.destroy();
+            ctrl = c;
+          })
+          .catch(() => {
+            /* no globe: the white ground stands on its own */
+          });
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(el);
     return () => {
+      observer.disconnect();
       gone = true;
       ctrl?.destroy();
     };

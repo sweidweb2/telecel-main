@@ -1,3 +1,4 @@
+import { getPageContent } from "@/data/page-content";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -15,9 +16,8 @@ import { SERVICE_PILLARS } from "@/constants/service-pillars";
 import {
   HOME,
   PILLAR_ORDER,
-  PILLAR_SHORT,
   SOLUTIONS,
-  SOLUTIONS_CTA,
+  PILLAR_SHORT,
   USE_CASES,
   type PillarSlug,
   type SolutionSlug,
@@ -82,9 +82,10 @@ function RouteChip({ route }: { route: string }) {
  * routes that lead into each, related use cases, the other audiences, and
  * the customer-page CTA.
  */
-export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
+export async function SolutionDetail({ slug }: { slug: SolutionSlug }) {
   const page = SOLUTION_PAGES.find((p) => p.slug === slug)!;
-  const pack = SOLUTIONS[slug];
+  const solutions = await getPageContent("solutions");
+  const pack = solutions[slug];
   const journey = SOLUTION_JOURNEYS[slug];
   const salesHref = contactHref(journey.pillars[0]);
   const Icon = AUDIENCE_ICONS[slug];
@@ -92,7 +93,9 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
   // Approved routes grouped under the service line they lead into: the
   // priority lines first (numbered), then any other line a route leads to.
   const routesFor = (pillar: PillarSlug) =>
-    pack.routes.filter((route) => routeTarget(route)?.pillar === pillar);
+    SOLUTIONS[slug].routes.filter(
+      (route) => routeTarget(route)?.pillar === pillar,
+    );
   const extraPillars = PILLAR_ORDER.filter(
     (pillar) =>
       !journey.pillars.includes(pillar) && routesFor(pillar).length > 0,
@@ -298,7 +301,7 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
                       {other.title}
                     </span>
                     <span className="relative text-muted-foreground sm:col-span-6">
-                      {SOLUTIONS[other.slug].headline}
+                      {solutions[other.slug].headline}
                     </span>
                     <ArrowRightIcon
                       aria-hidden="true"
@@ -315,7 +318,7 @@ export function SolutionDetail({ slug }: { slug: SolutionSlug }) {
       {/* 5 · Customer-page CTA */}
       <DarkBandCta
         title={HOME.final.headline}
-        body={SOLUTIONS_CTA}
+        body={pack.cta}
         salesHref={salesHref}
       />
     </main>

@@ -58,6 +58,7 @@ export const bodyFont = localFont({
 export const monoFont = localFont({
   src: "../assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
   variable: "--font-plex-mono",
+  preload: false,
   weight: "400",
   style: "normal",
   display: "swap",

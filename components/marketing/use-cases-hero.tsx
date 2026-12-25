@@ -1,5 +1,6 @@
+import { USE_CASE_PAGES } from "@/constants/marketing-pages";
 import Link from "next/link";
-import { ArrowRight, RadioTower } from "lucide-react";
+import { ArrowRight, ArrowDownRight, RadioTower } from "lucide-react";
 
 import { ROUTES } from "@/constants/routes";
 import { USE_CASES_HERO } from "@/constants/text-pack";
@@ -158,10 +159,12 @@ function WorldMap() {
  */
 export function UseCasesHero({
   firstSectionId,
+  copy = USE_CASES_HERO,
   className,
 }: {
   /** Anchor the secondary link scrolls to (first use-case section). */
   firstSectionId: string;
+  copy?: Record<keyof typeof USE_CASES_HERO, string>;
   className?: string;
 }) {
   return (
@@ -171,28 +174,29 @@ export function UseCasesHero({
     >
       <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-4 pt-10 pb-14 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-16 lg:pb-24">
         <div className="lg:col-span-6">
+          <p className="signal-label mb-6 uppercase">Use Cases</p>
           <h1
             id="use-cases-title"
             className="max-w-[18ch] font-heading text-[length:clamp(2.375rem,5vw,4rem)] leading-[1.04] font-medium tracking-[-0.03em] text-balance"
           >
-            {USE_CASES_HERO.title}
+            {copy.title}
           </h1>
           <p className="mt-7 max-w-[52ch] text-lg leading-8 text-ink">
-            {USE_CASES_HERO.body}
+            {copy.body}
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               href={ROUTES.contact}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 text-[15px] font-medium text-brand-foreground transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              {USE_CASES_HERO.primaryCta}
+              {copy.primaryCta}
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <Link
               href={`#${firstSectionId}`}
               className="text-sm font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
             >
-              {USE_CASES_HERO.secondaryCta}
+              {copy.secondaryCta}
             </Link>
           </div>
         </div>
@@ -200,6 +204,15 @@ export function UseCasesHero({
           <WorldMap />
         </div>
       </div>
+      <nav aria-label="Use cases" className="container-site case-directory">
+        {USE_CASE_PAGES.map(({ slug, title }, i) => (
+          <a key={slug} href={"#" + slug}>
+            <span aria-hidden="true">0{i + 1}</span>
+            {title}
+            <ArrowDownRight aria-hidden="true" size={18} />
+          </a>
+        ))}
+      </nav>
     </section>
   );
 }

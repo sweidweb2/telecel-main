@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   applyHomeOverrides,
+  applyPageOverrides,
+  PAGE_DEFAULTS,
+  CONTENT_MODULES,
   cleanOverrides,
   getContentModule,
   HOME_MODULES,
@@ -10,10 +13,9 @@ import { HOME } from "@/constants/text-pack";
 
 describe("HOME_MODULES", () => {
   it("covers every rendered homepage section, in approved order", () => {
-    // SEO lives in page metadata; "why" is no longer on the homepage.
     expect(HOME_MODULES.map((m) => m.key)).toEqual(
       Object.keys(HOME)
-        .filter((k) => k !== "seo" && k !== "why")
+        .filter((k) => k !== "seo")
         .map((k) => `home.${k}`),
     );
   });
@@ -64,4 +66,21 @@ describe("applyHomeOverrides", () => {
     ]);
     expect(home.hero.headline).toBe(HOME.hero.headline);
   });
+});
+
+it("keeps module keys compatible with storage and isolates overrides", () => {
+  for (const mod of CONTENT_MODULES) {
+    expect(mod.key).toMatch(/^[a-z]+\.[a-z0-9-]+$/);
+    expect(mod.fields.length).toBeGreaterThan(0);
+  }
+  const result = applyPageOverrides("contact", PAGE_DEFAULTS.contact, [
+    { key: "contact.overview", value: { "overview.hero": "Contact our team" } },
+    { key: "why.overview", value: { "overview.hero": "Wrong page" } },
+  ]);
+  expect(result.overview.hero).toBe("Contact our team");
+  expect(
+    cleanOverrides(getContentModule("media.cards")!, {
+      "cards.cybersecurity": "https://example.org/test.png",
+    }),
+  ).toEqual({});
 });

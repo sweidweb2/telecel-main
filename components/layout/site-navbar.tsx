@@ -20,24 +20,23 @@ export function SiteNavbar() {
 
   return (
     <SiteHeaderShell>
-      <Container className="flex h-[72px] items-center gap-6 min-[75rem]:h-[88px]">
+      <Container className="flex h-[72px] items-center gap-2 sm:gap-6 min-[75rem]:h-[88px]">
         <Link
           href={ROUTES.home}
           aria-label="Telecel Global home"
           className="-m-1 shrink-0 rounded-sm p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <Logo size="header" priority className="site-logo-color" />
+          <Logo size="header" className="site-logo-color" />
           <Logo
             size="header"
             variant="reversed"
-            priority
             className="site-logo-rev hidden"
           />
         </Link>
 
         <SiteNavDesktop items={items} />
 
-        <div className="ml-auto hidden items-center gap-3 min-[75rem]:flex">
+        <div className="ml-auto hidden items-center gap-3 min-[23rem]:flex max-sm:[&_a]:px-3 max-sm:[&_a]:text-sm">
           <HeaderSalesCta />
         </div>
 

@@ -17,7 +17,7 @@ Status: ✅ checked · 🟡 checked locally, repeat on staging · ⬜ to do on s
 
 | Check | Status |
 | --- | --- |
-| Header persistent; hides on scroll down, returns on scroll up and on keyboard focus | ✅ |
+| Header stays visible while scrolling and on keyboard focus | ✅ |
 | Mega menu opens on hover, chevron, Enter/Space/↓; Escape closes and returns focus | ✅ |
 | Page dims behind an open menu | ✅ |
 | Mobile drawer opens, closes on link, Escape and route change | ✅ |

@@ -1,3 +1,4 @@
+import { getPageContent } from "@/data/page-content";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -11,7 +12,7 @@ import { Heading } from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { ROUTES } from "@/constants/routes";
 import { LEADERS } from "@/constants/why-telecel";
-import { WHY, showHeld } from "@/constants/text-pack";
+import { showHeld } from "@/constants/text-pack";
 import type { PageBlueprintConfig } from "@/types/marketing-blueprint";
 
 function PageHeader({ config }: { config: PageBlueprintConfig }) {
@@ -39,18 +40,26 @@ function PageHeader({ config }: { config: PageBlueprintConfig }) {
 /** Why Telecel Global: the rotating stories hero, Our Approach, Global
  * Reach, Leadership, then (held until cleared) Partners & Ecosystem and
  * placeholder testimonials. */
-export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
+export async function WhyTelecelPage({
+  config,
+}: {
+  config: PageBlueprintConfig;
+}) {
+  const content = await getPageContent("why");
   return (
     <main>
       <section aria-label={config.eyebrow ?? "Why Telecel Global"}>
         <Container className="pt-8 pb-16 sm:pt-12 lg:pb-24">
-          <WhyHero eyebrow={config.eyebrow ?? "Why Telecel Global"} />
+          <WhyHero
+            content={content}
+            eyebrow={config.eyebrow ?? "Why Telecel Global"}
+          />
         </Container>
       </section>
 
       {/* 2 Our Approach, 3 Global Reach, 4 Leadership: stacked feature
           cards; 5 Partners & Ecosystem only once cleared. */}
-      <WhyFeatureCards />
+      <WhyFeatureCards content={content} />
       {showHeld ? <WhyPartners /> : null}
 
       {/* Placeholder testimonials: dev and staging only until real,
@@ -61,10 +70,15 @@ export function WhyTelecelPage({ config }: { config: PageBlueprintConfig }) {
 }
 
 /** Leadership: profile grid once supplied; an honest holding state before. */
-export function LeadershipPage({ config }: { config: PageBlueprintConfig }) {
+export async function LeadershipPage({
+  config,
+}: {
+  config: PageBlueprintConfig;
+}) {
+  const { leadership } = await getPageContent("why");
   return (
     <main>
-      <PageHeader config={config} />
+      <PageHeader config={{ ...config, title: leadership.headline }} />
       <section aria-label="Leadership profiles">
         <Container className="py-16 lg:py-24">
           {LEADERS.length > 0 ? (
@@ -81,7 +95,7 @@ export function LeadershipPage({ config }: { config: PageBlueprintConfig }) {
             </ul>
           ) : (
             <div className="max-w-[56ch] border-t pt-8">
-              <Text variant="lead">{WHY.leadership.intro}</Text>
+              <Text variant="lead">{leadership.intro}</Text>
               <Link
                 href={`${ROUTES.contact}?intent=sales`}
                 className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-brand-hover underline-offset-4 hover:underline"

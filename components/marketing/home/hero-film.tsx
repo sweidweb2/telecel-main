@@ -1,134 +1,172 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 
+import {
+  HERO_FILM,
+  HERO_FILM_PHONE_QUERY,
+  REDUCED_MOTION_QUERY,
+} from "@/constants/hero-film";
 import { track } from "@/lib/analytics";
 
 /**
- * Hero film slot (brief §07–08): a silent 22 s loop behind the live HTML
- * headline and CTAs. Desktop 16:9 and mobile 9:16 sources, a poster that
- * shows before the video loads, autoplay muted playsinline loop, an
- * accessible pause control, and the poster only under reduced motion.
- * No copy, logos or claims are ever rendered into the video.
+ * Hero film (brief §07–08): a silent 22 s loop behind the live HTML headline
+ * and CTAs. It always runs: it starts on load, loops without end and is never
+ * tied to scrolling. It rests while off screen and resumes by itself.
  *
- * Enabled by HERO_FILM_ENABLED (constants/hero-film.ts): set NEXT_PUBLIC_HERO_FILM=true once the files exist in
- * public/film (hero-16x9.mp4/.webm, hero-9x16.mp4, hero-poster.jpg,
- * hero-poster-9x16.jpg). Until then the page keeps the globe.
+ * - The still picture underneath is chosen by CSS media queries in the server
+ *   HTML, so the right image (desktop or phone, first frame or finished
+ *   platform) shows from the first paint. The video has no `poster` because
+ *   that attribute cannot vary by width.
+ * - The video is added on the client, so a phone never downloads the desktop
+ *   film and visitors who turned motion off download no film at all.
+ * - No copy, logos or claims are ever rendered into the video.
  */
 
-const FILM = {
-  desktopMp4: "/film/hero-16x9.mp4",
-  desktopWebm: "/film/hero-16x9.webm",
-  mobileMp4: "/film/hero-9x16.mp4",
-  poster: "/film/hero-poster.jpg",
-  posterMobile: "/film/hero-poster-9x16.jpg",
-};
+type Cut = "phone" | "desktop";
+
+function subscribe(onChange: () => void) {
+  const queries = [HERO_FILM_PHONE_QUERY, REDUCED_MOTION_QUERY].map((query) =>
+    window.matchMedia(query),
+  );
+  queries.forEach((query) => query.addEventListener("change", onChange));
+  return () =>
+    queries.forEach((query) => query.removeEventListener("change", onChange));
+}
+
+/** The film to play, or null when motion is turned off. */
+function readCut(): Cut | null {
+  if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return null;
+  return window.matchMedia(HERO_FILM_PHONE_QUERY).matches ? "phone" : "desktop";
+}
 
 export function HeroFilm() {
+  const cut = useSyncExternalStore<Cut | null>(subscribe, readCut, () => null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [reduced, setReduced] = useState(false);
+  const reportedRef = useRef(false);
+  /** The visitor pressed pause. */
   const [paused, setPaused] = useState(false);
+  /** The browser refused autoplay (for example iOS Low Power Mode). */
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
-
-  // Play only while visible; report visibility once (GA4 "video visibility").
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || reduced) return;
-    let reported = false;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!reported) {
-            reported = true;
-            track("video_visible", { video: "hero" });
-          }
-          if (!paused) void video.play().catch(() => undefined);
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [reduced, paused]);
-
-  function toggle() {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) {
-      void video.play().catch(() => undefined);
+    let onScreen = false;
+
+    const sync = () => {
+      if (paused || !onScreen) {
+        video.pause();
+        return;
+      }
+      if (document.hidden || !video.paused) return;
+      video.play().then(
+        () => setBlocked(false),
+        (error: unknown) => {
+          if (error instanceof DOMException && error.name === "NotAllowedError")
+            setBlocked(true);
+        },
+      );
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      // GA4 "video visibility", once per page view.
+      if (onScreen && !reportedRef.current) {
+        reportedRef.current = true;
+        track("video_visible", { video: "hero" });
+      }
+      sync();
+    });
+    observer.observe(video);
+
+    // Browsers may stop a silent film in a hidden tab, after a screen lock or
+    // when a page is restored. A refused autoplay can start on the first touch
+    // (the button handles its own click).
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest("button"))
+        return;
+      sync();
+    };
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pageshow", sync);
+    window.addEventListener("pointerup", onPointerUp);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pageshow", sync);
+      window.removeEventListener("pointerup", onPointerUp);
+    };
+  }, [cut, paused]);
+
+  function toggle() {
+    // Play inside the click itself: some browsers only allow it there.
+    if (paused || blocked) {
       setPaused(false);
+      setBlocked(false);
+      void videoRef.current?.play().catch(() => setBlocked(true));
     } else {
-      video.pause();
       setPaused(true);
     }
   }
 
+  const stopped = paused || blocked;
+
   return (
-    <div
-      aria-hidden={reduced ? true : undefined}
-      className="absolute inset-0 -z-10"
-    >
-      {reduced ? (
-        <picture>
-          <source media="(max-width: 767px)" srcSet={FILM.posterMobile} />
-          <img
-            src={FILM.poster}
-            alt=""
-            className="size-full object-cover"
-            fetchPriority="high"
-          />
-        </picture>
-      ) : (
-        <video
-          ref={videoRef}
-          className="size-full object-cover"
-          poster={FILM.poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source
-            media="(max-width: 767px)"
-            src={FILM.mobileMp4}
-            type="video/mp4"
-          />
-          <source src={FILM.desktopWebm} type="video/webm" />
-          <source src={FILM.desktopMp4} type="video/mp4" />
-        </video>
-      )}
-      {/* Copy-safe scrim: keeps the left/centre headline zone legible. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--night)]/85 via-[var(--night)]/45 to-transparent" />
-      {reduced ? null : (
+    <>
+      <div className="hero-film" aria-hidden="true">
+        <div className="hero-film-frame">
+          <picture>
+            <source
+              media={`${REDUCED_MOTION_QUERY} and ${HERO_FILM_PHONE_QUERY}`}
+              srcSet={HERO_FILM.phone.still}
+            />
+            <source
+              media={REDUCED_MOTION_QUERY}
+              srcSet={HERO_FILM.desktop.still}
+            />
+            <source
+              media={HERO_FILM_PHONE_QUERY}
+              srcSet={HERO_FILM.phone.poster}
+            />
+            <img src={HERO_FILM.desktop.poster} alt="" fetchPriority="high" />
+          </picture>
+          {cut ? (
+            <video
+              key={cut}
+              ref={videoRef}
+              autoPlay={!paused}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              tabIndex={-1}
+            >
+              {HERO_FILM[cut].sources.map((source) => (
+                <source key={source.src} {...source} />
+              ))}
+            </video>
+          ) : null}
+        </div>
+      </div>
+      {cut ? (
         <button
           type="button"
           onClick={toggle}
-          aria-pressed={paused}
           aria-label={
-            paused ? "Play background video" : "Pause background video"
+            stopped ? "Play background video" : "Pause background video"
           }
-          className="absolute right-4 bottom-4 z-10 grid size-11 place-items-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="hero-film-toggle"
         >
-          {paused ? (
-            <PlayIcon aria-hidden="true" className="size-4" />
+          {stopped ? (
+            <PlayIcon aria-hidden="true" size={16} />
           ) : (
-            <PauseIcon aria-hidden="true" className="size-4" />
+            <PauseIcon aria-hidden="true" size={16} />
           )}
         </button>
-      )}
-    </div>
+      ) : null}
+    </>
   );
 }

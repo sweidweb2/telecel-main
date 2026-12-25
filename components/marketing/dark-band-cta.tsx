@@ -17,14 +17,6 @@ type DarkBandCtaProps = {
   salesHref?: string;
 };
 
-/** Concentric rings from the CTA C artboard (r = 42 … 378). */
-const RINGS = Array.from({ length: 9 }, (_, i) => (i + 1) * 42);
-
-/**
- * Closing CTA — Brand band (CTA C) in the black variant: rounded #111 panel
- * with concentric signal rings, headline, body and Request a Demo /
- * Talk to Sales pills.
- */
 export function DarkBandCta({
   id = "cta",
   className,
@@ -41,34 +33,7 @@ export function DarkBandCta({
       className={cn("bg-background", className)}
     >
       <Container className="py-6 sm:py-8 lg:py-10">
-        <div className="relative flex min-h-[min(560px,140vw)] flex-col justify-between gap-12 overflow-hidden rounded-[20px] bg-[#111111] p-7 text-white ring-1 ring-white/10 sm:rounded-[28px] sm:p-12 lg:p-20">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 760 760"
-            fill="none"
-            className="pointer-events-none absolute -top-[120px] -right-[220px] size-[520px] opacity-60 select-none sm:size-[640px] sm:opacity-100 lg:size-[760px]"
-          >
-            {RINGS.map((r) => (
-              <circle
-                key={r}
-                cx="380"
-                cy="380"
-                r={r}
-                stroke="rgba(255,255,255,0.16)"
-                strokeWidth="1"
-              />
-            ))}
-            <circle cx="380" cy="380" r="6" fill="#FFFFFF" />
-            <circle cx="168" cy="520" r="5" fill="#FFFFFF" />
-            <circle cx="560" cy="210" r="5" fill="#FFFFFF" />
-            <path
-              d="M168 520 Q 260 360 380 380 T 560 210"
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-              strokeDasharray="4 6"
-            />
-          </svg>
-
+        <div className="fiber-close relative isolate flex min-h-[min(460px,120vw)] flex-col justify-between gap-12 overflow-hidden rounded-[20px] bg-black p-7 text-white ring-1 ring-white/10 sm:rounded-[28px] sm:p-12 lg:p-20">
           <div className="relative flex max-w-[940px] flex-col gap-5 sm:gap-7">
             <p className="text-[13px] font-semibold tracking-[0.18em] text-white/85 uppercase">
               Contact

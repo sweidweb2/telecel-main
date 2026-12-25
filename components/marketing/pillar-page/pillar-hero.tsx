@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LineGlyph } from "../home/line-glyph";
 import Link from "next/link";
 import {
   ArrowRightIcon,
@@ -24,34 +24,6 @@ export const PILLAR_ICONS: Record<PillarSlug, LucideIcon> = {
   "interactions-voice-messaging": MessagesSquare,
 };
 
-/**
- * Hero photography (Unsplash licence, served by its CDN), one per pillar,
- * chosen to be used nowhere else on the site.
- */
-const HERO_PHOTO: Record<PillarSlug, { src: string; position?: string }> = {
-  // black-and-white server rack
-  "cloud-data-centre": {
-    src: "https://images.unsplash.com/photo-1484557052118-f32bd25b45b5",
-  },
-  // padlock on a laptop in red light trails
-  cybersecurity: {
-    src: "https://images.unsplash.com/photo-1614064548237-096f735f344f",
-  },
-  // smart lock opened from a phone
-  "iot-digital-services": {
-    src: "https://images.unsplash.com/photo-1558002038-1055907df827",
-    position: "60% 50%",
-  },
-  // blue patch cables in a numbered panel
-  "network-enterprise-connectivity": {
-    src: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8",
-  },
-  // team in conversation at their desks
-  "interactions-voice-messaging": {
-    src: "https://images.unsplash.com/photo-1556761175-b413da4baf72",
-  },
-};
-
 export const FOCUS =
   "focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-solid focus-visible:outline-ink";
 
@@ -59,14 +31,6 @@ export function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-/** Visible groups in the floating card before "+N more". */
-const CARD_GROUPS = 4;
-
-/**
- * Pillar hero: breadcrumb, pillar pill, approved headline and intro, the
- * CTA. On the right, the
- * pillar photo with a floating "included" card that jumps to each group.
- */
 export function PillarHero({
   pillar,
   title,
@@ -79,17 +43,12 @@ export function PillarHero({
   /** Anchor of the services section. */
   servicesId: string;
 }) {
-  const Icon = PILLAR_ICONS[pillar.slug];
-  const photo = HERO_PHOTO[pillar.slug];
-  const shown = pillar.groups.slice(0, CARD_GROUPS);
-  const more = pillar.groups.length - shown.length;
-
   return (
     <section
       aria-labelledby="pillar-title"
-      className="border-b border-hairline bg-surface text-ink"
+      className="pillar-intro border-b border-hairline bg-surface text-ink"
     >
-      <div className="mx-auto max-w-[1336px] px-[clamp(16px,3.6vw,52px)] pt-8 pb-16 sm:pt-10 lg:pt-12 lg:pb-24">
+      <div className="container-site pt-7 pb-10 lg:pb-16">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-muted-foreground">
             <li>
@@ -107,19 +66,11 @@ export function PillarHero({
           </ol>
         </nav>
 
-        <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-2 lg:gap-x-[clamp(64px,7vw,128px)]">
+        <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-2 lg:gap-16">
           <div className="min-w-0">
-            <p className="inline-flex h-10 items-center gap-2.5 rounded-full border-[1.5px] border-[#df2022] px-4 text-[14px] font-semibold text-[#c81a1c] dark:border-brand dark:text-brand">
-              <Icon
-                aria-hidden="true"
-                className="size-[17px]"
-                strokeWidth={2}
-              />
-              {title}
-            </p>
             <h1
               id="pillar-title"
-              className="mt-6 max-w-[18ch] font-heading text-[length:clamp(2.375rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.03em] text-balance"
+              className="max-w-[18ch] font-heading text-[length:clamp(2.375rem,4.6vw,4rem)] leading-[1.03] font-medium tracking-[-0.03em] text-balance"
             >
               {pillar.headline}
             </h1>
@@ -152,67 +103,49 @@ export function PillarHero({
             </div>
           </div>
 
-          <div className="relative min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-ink/10 sm:aspect-[5/4]">
-              <Image
-                src={`${photo.src}?auto=format&fit=crop&w=1400&h=1120&q=72`}
-                alt=""
-                fill
-                unoptimized
-                priority
-                sizes="(max-width: 1024px) 100vw, 46vw"
-                className="object-cover"
-                style={{ objectPosition: photo.position }}
-              />
-            </div>
-
-            {/* floating "included" card */}
-            <nav
-              aria-label={`${title}: service areas`}
-              className="relative mx-4 -mt-24 rounded-[16px] bg-background p-5 shadow-[0_24px_60px_-28px_rgb(23_23_23/0.45)] ring-1 ring-hairline sm:mx-8 sm:p-6 lg:absolute lg:-bottom-10 lg:-left-6 lg:mx-0 lg:mt-0 lg:w-[min(360px,80%)]"
+          <div className="pillar-figure" aria-hidden="true">
+            <svg
+              viewBox="0 0 480 420"
+              fill="none"
+              className="absolute inset-0 size-full"
             >
-              <p className="m-0 flex items-center justify-between text-[13px] font-semibold text-muted-foreground">
-                Services
-                <span className="font-mono text-xs text-[#c81a1c] dark:text-brand">
-                  {pad(pillar.groups.length)}
-                </span>
-              </p>
-              <ol className="mt-3 border-t border-hairline">
-                {shown.map((group, i) => (
-                  <li key={group.id} className="border-b border-hairline">
-                    <a
-                      href={`#${group.id}`}
-                      className={cn(
-                        "group flex items-center gap-3 rounded-sm py-2.5 text-[15px] font-medium transition-colors hover:text-[#c81a1c] dark:hover:text-brand",
-                        FOCUS,
-                      )}
-                    >
-                      <span className="w-6 shrink-0 font-mono text-xs text-muted-foreground">
-                        {pad(i + 1)}
-                      </span>
-                      <span className="flex-1">{group.name}</span>
-                      <ArrowRightIcon
-                        aria-hidden="true"
-                        className="size-4 text-muted-foreground transition-[translate,color] duration-200 group-hover:text-current motion-safe:group-hover:translate-x-0.5"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              {more > 0 ? (
-                <a
-                  href={`#${servicesId}`}
-                  className={cn(
-                    "mt-3 inline-flex rounded-sm text-[13px] font-semibold text-muted-foreground hover:text-ink",
-                    FOCUS,
-                  )}
-                >
-                  +{more} more
-                </a>
-              ) : null}
-            </nav>
+              {[150, 178, 206].map((r) => (
+                <circle
+                  key={r}
+                  cx="240"
+                  cy="210"
+                  r={r}
+                  stroke="white"
+                  strokeOpacity={r === 178 ? 0.32 : 0.14}
+                  strokeDasharray={r === 178 ? "2 6" : undefined}
+                />
+              ))}
+              <path
+                d="M 34 210 A206 206 0 0 1 240 4 M 418 210 A178 178 0 0 1 240 388"
+                stroke="#ff4646"
+                strokeWidth="2"
+              />
+              {[
+                [34, 210],
+                [240, 4],
+                [418, 210],
+                [240, 388],
+              ].map(([x, y]) => (
+                <circle key={y + ":" + x} cx={x} cy={y} r="4" fill="#ff4545" />
+              ))}
+            </svg>
+            <LineGlyph hero slug={pillar.slug} className="h-[78%] w-[86%]" />
           </div>
         </div>
+        <nav aria-label={title + " service areas"} className="pillar-jumps">
+          {pillar.groups.map((group, i) => (
+            <a key={group.id} href={"#" + group.id}>
+              <span aria-hidden="true">{pad(i + 1)}</span>
+              {group.name}
+              <ArrowRightIcon size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

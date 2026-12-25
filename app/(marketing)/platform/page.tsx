@@ -1,3 +1,4 @@
+import { getPageContent } from "@/data/page-content";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -12,7 +13,7 @@ import {
 } from "@/constants/marketing-pages";
 import { PLATFORM_BLUEPRINT } from "@/constants/page-blueprints";
 import { ROUTES } from "@/constants/routes";
-import { PILLAR_ORDER, PLATFORM } from "@/constants/text-pack";
+import { PILLAR_ORDER } from "@/constants/text-pack";
 
 export const metadata = marketingPageMetadata(PLATFORM_BLUEPRINT);
 
@@ -22,10 +23,11 @@ const TITLE_ID = "platform-title";
  * Platform (approved text pack): One Global B2B Platform hero, How We Work,
  * then the layer table.
  */
-export default function Page() {
+export default async function Page() {
+  const { hero, layers } = await getPageContent("platform");
   return (
     <main>
-      <PlatformHero titleId={TITLE_ID} />
+      <PlatformHero copy={hero} titleId={TITLE_ID} />
 
       <CableLineProcess />
 
@@ -40,7 +42,7 @@ export default function Page() {
               id="platform-lines"
               className="font-heading text-3xl leading-tight font-medium tracking-tight sm:text-5xl"
             >
-              {PLATFORM.lines.commercial}
+              {layers.headline}
             </h2>
           </div>
           <ol className="border-t border-ink lg:col-span-8">
@@ -60,7 +62,7 @@ export default function Page() {
                       {page.title}
                     </span>
                     <span className="relative text-muted-foreground sm:col-span-5">
-                      {PLATFORM.layers[slug].value}
+                      {layers.values[slug]}
                     </span>
                     <ArrowRightIcon
                       aria-hidden="true"

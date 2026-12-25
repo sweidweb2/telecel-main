@@ -7,50 +7,41 @@ import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react";
 
 import { ROUTES } from "@/constants/routes";
 import { SITE_CTAS } from "@/constants/site-nav";
-import { HOME, WHY } from "@/constants/text-pack";
+import type { WhyContent } from "@/constants/page-content";
 import { cn } from "@/lib/utils";
 
 /**
  * Why Telecel Global hero: a bordered card with a headline, intro and pill
  * CTA on the left and a rounded photo on the right; a row of tiles below
- * switches between three approved stories, and it rotates on its own
+ * switches between two approved stories, and it rotates on its own
  * (pausable; off under reduced motion, while hovered or focused).
  *
  * Photos: free Unsplash photos (Unsplash License, no attribution required),
  * served and resized by Unsplash's CDN, so `unoptimized`.
  */
 
-const AFRICAN_ROOTS = WHY.items[3];
-
-const SLIDES = [
-  {
-    tile: "Why Telecel Global",
-    tileSub: SITE_CTAS.talkToSales.label,
-    title: WHY.hero,
-    copy: WHY.intro,
-    cta: SITE_CTAS.talkToSales,
-    // woman-talking-on-phone-in-modern-office-with-chalkboard-wall-N9GPReiNkt0
-    photo: "https://images.unsplash.com/photo-1758873272222-ccd8c4296864",
-  },
-  {
-    tile: "Leadership",
-    tileSub: "Meet the leaders",
-    title: WHY.leadership.headline,
-    copy: WHY.leadership.intro,
-    cta: { label: "Meet the leaders", href: ROUTES.leadership },
-    // diverse-group-of-people-in-a-modern-office-meeting-5V6KbvRcnV8
-    photo: "https://images.unsplash.com/photo-1758691737543-09a1b2b715fa",
-  },
-  {
-    tile: AFRICAN_ROOTS.title,
-    tileSub: HOME.hero.primaryCta,
-    title: AFRICAN_ROOTS.title,
-    copy: AFRICAN_ROOTS.copy,
-    cta: { label: HOME.hero.primaryCta, href: ROUTES.services },
-    // nairobi-skyline-with-modern-glass-skyscrapers-gi7vWlzNGOc
-    photo: "https://images.unsplash.com/photo-1794390884172-0f5b0951af01",
-  },
-] as const;
+function stories(content: WhyContent) {
+  return [
+    {
+      tile: "Why Telecel Global",
+      tileSub: SITE_CTAS.talkToSales.label,
+      title: content.overview.hero,
+      copy: content.overview.intro,
+      cta: SITE_CTAS.talkToSales,
+      // woman-talking-on-phone-in-modern-office-with-chalkboard-wall-N9GPReiNkt0
+      photo: "https://images.unsplash.com/photo-1758873272222-ccd8c4296864",
+    },
+    {
+      tile: "Leadership",
+      tileSub: "Meet the leaders",
+      title: content.leadership.headline,
+      copy: content.leadership.intro,
+      cta: { label: "Meet the leaders", href: ROUTES.leadership },
+      // diverse-group-of-people-in-a-modern-office-meeting-5V6KbvRcnV8
+      photo: "https://images.unsplash.com/photo-1758691737543-09a1b2b715fa",
+    },
+  ] as const;
+}
 
 const INTERVAL_MS = 7000;
 
@@ -69,7 +60,15 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-export function WhyHero({ eyebrow }: { eyebrow: string }) {
+export function WhyHero({
+  eyebrow,
+  content,
+}: {
+  eyebrow: string;
+  content: WhyContent;
+}) {
+  const SLIDES = stories(content);
+  const [failed, setFailed] = useState<string[]>([]);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
@@ -83,7 +82,7 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
       INTERVAL_MS,
     );
     return () => window.clearInterval(id);
-  }, [rotating, active]);
+  }, [rotating, active, SLIDES.length]);
 
   return (
     <div
@@ -155,7 +154,18 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
           {SLIDES.map((item, i) => (
             <Image
               key={item.photo}
-              src={`${item.photo}?auto=format&fit=crop&w=1200&h=960&q=72`}
+              onError={() =>
+                setFailed((old) =>
+                  old.includes(item.photo) ? old : [...old, item.photo],
+                )
+              }
+              src={
+                failed.includes(item.photo)
+                  ? i === 0
+                    ? "/illustrations/global-connectivity-diorama.jpg"
+                    : "/illustrations/leadership-isometric.webp"
+                  : `${item.photo}?auto=format&fit=crop&w=1200&h=960&q=72`
+              }
               alt=""
               fill
               unoptimized
@@ -171,7 +181,7 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
       </div>
 
       {/* Story tiles and the autoplay control. */}
-      <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] sm:gap-4">
+      <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-[repeat(2,minmax(0,1fr))_auto] sm:gap-4">
         {SLIDES.map((item, i) => {
           const on = i === active;
           return (
@@ -190,7 +200,18 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
             >
               <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-ink/[0.06]">
                 <Image
-                  src={`${item.photo}?auto=format&fit=crop&w=160&h=160&q=60`}
+                  onError={() =>
+                    setFailed((old) =>
+                      old.includes(item.photo) ? old : [...old, item.photo],
+                    )
+                  }
+                  src={
+                    failed.includes(item.photo)
+                      ? i === 0
+                        ? "/illustrations/global-connectivity-diorama.jpg"
+                        : "/illustrations/leadership-isometric.webp"
+                      : `${item.photo}?auto=format&fit=crop&w=160&h=160&q=60`
+                  }
                   alt=""
                   fill
                   unoptimized
@@ -225,7 +246,7 @@ export function WhyHero({ eyebrow }: { eyebrow: string }) {
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause stories" : "Play stories"}
             className={cn(
-              "hidden size-[88px] items-center justify-center rounded-2xl border border-hairline bg-surface text-ink transition-colors duration-200 hover:border-ink/40 sm:flex",
+              "flex size-[56px] sm:size-[88px] items-center justify-center rounded-2xl border border-hairline bg-surface text-ink transition-colors duration-200 hover:border-ink/40 sm:flex",
               FOCUS_RING,
             )}
           >

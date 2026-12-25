@@ -15,15 +15,14 @@ import { ContactForm } from "@/components/marketing/contact-form";
 import { CapabilityTabs } from "@/components/marketing/home/capability-tabs";
 import { CableLineProcess } from "@/components/marketing/cable-line-process";
 import { HeroFilm } from "@/components/marketing/home/hero-film";
-import { HeroGlobe } from "@/components/marketing/home/hero-globe";
+import { ServiceLinks } from "./service-links";
 import { OneRelationship } from "@/components/marketing/home/one-relationship";
 import { ProofGlobe } from "@/components/marketing/home/proof-globe";
 import { Switchboard } from "@/components/marketing/home/switchboard";
 import { InsightCard } from "@/components/marketing/insights/insight-card";
 import { PillarCards } from "@/components/marketing/pillar-cards";
 import { approvedClaims } from "@/constants/evidence";
-import { HERO_FILM_ENABLED } from "@/constants/hero-film";
-import { marketingSectionPath } from "@/constants/marketing-pages";
+import { OutcomeList } from "./home/outcome-list";
 import { ROUTES } from "@/constants/routes";
 import type { HomeContent } from "@/constants/page-content";
 import { BRAND_IDEA, HOME, PLATFORM } from "@/constants/text-pack";
@@ -40,17 +39,6 @@ import type { ArticleListItem } from "@/types/article";
 /** Focus ring for links that sit on the night ground. */
 const ON_NIGHT_LINK =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-white";
-
-/** Headline split so each word can rise in on its own beat. */
-
-/** Each outcome opens its matching use-case page. */
-const OUTCOME_LINKS = [
-  "grow-international-revenue",
-  "scale-across-markets",
-  "build-resilient-infrastructure",
-  "launch-new-digital-services",
-  "modernize-customer-engagement",
-] as const;
 
 /** "More ways to grow revenue. One managed relationship." on two lines. */
 const OPERATOR_LINES = PLATFORM.lines.operator
@@ -82,7 +70,6 @@ export function HomePage({
   /** Newest published insights for the insights section. */
   insights?: ArticleListItem[];
 }) {
-  const HERO_WORDS = home.hero.headline.split(" ");
   const claims = approvedClaims();
   /** Proof headline with its last two words in red. */
   const PROOF_WORDS = home.proof.headline.split(" ");
@@ -91,97 +78,44 @@ export function HomePage({
 
   return (
     <main>
-      {/* Hero and challenge share one clip so the globe can fly between them. */}
       <div className="overflow-x-clip">
-        {/* 1 · Hero — night ground; the globe turns on the right. The header
-          joins this ground through .home-hero (globals.css). */}
         <section
           aria-labelledby="home-title"
-          className="home-hero on-night relative isolate bg-[var(--night)] text-white"
+          className="home-hero on-night relative isolate text-white"
         >
-          {/* The approved hero film replaces the globe once it is delivered. */}
-          {HERO_FILM_ENABLED ? (
-            <HeroFilm />
-          ) : (
-            <HeroGlobe hubSelector="[data-globe-hub]" />
-          )}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,var(--night)_0_40%,rgb(12_12_13/0.8)_55%,rgb(12_12_13/0.75)_82%,transparent_96%)] lg:hidden"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-[5] hidden bg-[linear-gradient(90deg,var(--night)_0_30%,rgb(12_12_13/0.9)_38%,rgb(12_12_13/0.7)_46%,rgb(12_12_13/0.4)_54%,rgb(12_12_13/0.15)_61%,transparent_68%)] lg:block"
-          />
-          <Container className="flex min-h-[calc(100svh-var(--header-height))] flex-col justify-center pt-6 pb-12 sm:pt-16 lg:py-[clamp(3rem,8svh,6rem)]">
-            <div className="max-w-[46rem]">
-              {/* the copy lifts and fades on exit; the CTAs scroll out at full
-                contrast while they are still clickable */}
-              <div className="hero-exit">
-                <p className="home-fade text-xs font-semibold tracking-[0.2em] text-white/70">
-                  {home.hero.eyebrow}
-                </p>
-                <h1
-                  id="home-title"
-                  className="mt-6 max-w-[20ch] font-heading text-[length:clamp(2.25rem,min(4.7vw,8svh),4.25rem)] leading-[1.04] font-medium tracking-[-0.025em]"
-                >
-                  <span className="sr-only">{home.hero.headline}</span>
-                  {HERO_WORDS.map((word, i) => (
-                    <span
-                      key={`${word}-${i}`}
-                      aria-hidden="true"
-                      className="inline-block overflow-hidden pr-[0.2em] pb-[0.1em] align-bottom"
-                    >
-                      <span
-                        className={cn(
-                          "home-word inline-block",
-                          i >= HERO_WORDS.length - 3 && "text-brand",
-                        )}
-                        style={vars({ "--i": i })}
-                      >
-                        {word}
-                      </span>
-                    </span>
-                  ))}
-                </h1>
-                <p className="home-fade mt-6 max-w-[48ch] text-base leading-7 text-white/80 [--d:140ms] sm:text-lg sm:leading-8">
-                  {home.hero.subline}
-                </p>
-                <p className="home-fade mt-5 max-w-[52ch] text-[13px] leading-6 font-medium tracking-[0.06em] text-white/60 uppercase [--d:200ms]">
-                  {home.hero.serviceLine}
-                </p>
-              </div>
-              <div className="home-fade mt-8 flex flex-col gap-3 [--d:260ms] min-[380px]:flex-row sm:mt-10">
+          <HeroFilm />
+          <div className="fiber-stage">
+            <Container className="fiber-copy">
+              <p className="signal-label">{home.hero.eyebrow}</p>
+              <h1 id="home-title">{home.hero.headline}</h1>
+              <p className="fiber-summary">{home.hero.subline}</p>
+              <p className="fiber-services">{home.hero.serviceLine}</p>
+              <div className="fiber-actions">
                 <Link
                   href={ROUTES.services}
-                  className={cn(
-                    "group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-base font-medium text-white transition-colors duration-200 hover:bg-brand-hover",
-                    ON_NIGHT_LINK,
-                  )}
+                  data-track="cta_click"
+                  data-track-label="explore_services"
+                  className={cn("bg-brand hover:bg-brand-hover", ON_NIGHT_LINK)}
                 >
                   {home.hero.primaryCta}
-                  <ArrowRightIcon
-                    aria-hidden="true"
-                    className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
-                  />
+                  <ArrowRightIcon size={18} aria-hidden="true" />
                 </Link>
                 <a
                   href="#home-inquiry"
+                  data-track="cta_click"
+                  data-track-label="talk_to_sales"
                   className={cn(
-                    "inline-flex h-12 items-center justify-center rounded-full border border-white/30 px-6 text-base font-medium transition-colors duration-200 hover:border-white hover:bg-white hover:text-[var(--night)]",
+                    "border border-white/50 hover:bg-white hover:text-black",
                     ON_NIGHT_LINK,
                   )}
                 >
                   {home.hero.secondaryCta}
                 </a>
               </div>
-            </div>
-          </Container>
+            </Container>
+          </div>
+          <ServiceLinks />
         </section>
-
-        {/* 2 · Customer challenge: the value statement over the one managed
-          relationship; the globe lands in its hub. Positioned above the hero
-          so its copy stays over the travelling globe. */}
         <section
           aria-labelledby="home-challenge"
           className="relative z-[1] border-b"
@@ -227,39 +161,11 @@ export function HomePage({
 
       {/* 4 · Outcomes: one full-width list; each row opens its use case. */}
       <section aria-labelledby="home-outcomes" className="border-b bg-surface">
-        <Container className="py-16 lg:py-20">
+        <Container className="outcome-section py-16 lg:py-24">
           <h2 id="home-outcomes" className={cn(H2, "max-w-[18ch]")}>
             {home.outcomes.title}
           </h2>
-          <ul className="mt-12 border-t border-ink lg:mt-16">
-            {home.outcomes.items.map((item, i) => (
-              <li
-                key={item.title}
-                className="scroll-rise border-b"
-                style={vars({ "--i": i })}
-              >
-                <Link
-                  href={marketingSectionPath(ROUTES.useCases, OUTCOME_LINKS[i])}
-                  className="group relative grid gap-2 overflow-hidden py-7 focus-visible:-outline-offset-4 focus-visible:outline-ink sm:grid-cols-12 sm:items-center sm:gap-8 lg:py-9"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="home-row-fill pointer-events-none absolute inset-0"
-                  />
-                  <span className="relative font-heading text-2xl leading-tight font-medium tracking-[-0.02em] sm:col-span-5 sm:pl-4 lg:text-[2rem]">
-                    {item.title}
-                  </span>
-                  <span className="relative max-w-[56ch] leading-7 text-muted-foreground sm:col-span-6">
-                    {item.copy}
-                  </span>
-                  <ArrowRightIcon
-                    aria-hidden="true"
-                    className="relative hidden size-6 justify-self-end text-muted-foreground transition-[translate,color] duration-300 group-hover:text-brand motion-safe:group-hover:translate-x-1 sm:col-span-1 sm:mr-4 sm:block"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <OutcomeList items={home.outcomes.items} />
         </Container>
       </section>
 
@@ -413,6 +319,27 @@ export function HomePage({
         </Container>
       </section>
 
+      <section aria-labelledby="home-why" className="border-t bg-surface">
+        <Container className="home-reasons py-16 lg:py-24">
+          <h2 id="home-why" className={H2}>
+            <Link href={ROUTES.whyTelecelGlobal}>
+              {home.why.title}
+              <ArrowRightIcon aria-hidden="true" />
+            </Link>
+          </h2>
+          <ol>
+            {home.why.items.map((reason, i) => (
+              <li key={i}>
+                <span aria-hidden="true">0{i + 1}</span>
+                <div>
+                  <h3>{reason.title}</h3>
+                  <p>{reason.copy}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
       {/* 9 · Final CTA and the routed inquiry form: the form carries the
           Talk to Sales / Request a Demo choice. */}
       <section
@@ -425,7 +352,7 @@ export function HomePage({
               <h2
                 id="home-inquiry"
                 tabIndex={-1}
-                className="scroll-mt-6 font-heading text-[length:clamp(2.5rem,4.4vw,4rem)] leading-[1.0] font-medium tracking-[-0.03em] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white focus-visible:outline-solid lg:scroll-mt-[4.5rem]"
+                className="scroll-mt-4 font-heading text-[length:clamp(2.5rem,4.4vw,4rem)] leading-[1.0] font-medium tracking-[-0.03em] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-white focus-visible:outline-solid"
               >
                 {home.final.headline}
               </h2>
@@ -440,7 +367,7 @@ export function HomePage({
               </p>
             </div>
           </div>
-          <div className="rounded-[22px] bg-background p-6 text-foreground sm:p-10 lg:col-span-7">
+          <div className="contact-panel lg:col-span-7">
             <ContactForm sourcePath={ROUTES.home} />
           </div>
         </Container>

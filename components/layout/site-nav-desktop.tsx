@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRightIcon, ChevronDownIcon } from "lucide-react";
 
-import { HEADER_HIDDEN_EVENT } from "@/components/layout/site-header-shell";
 import { ROUTES } from "@/constants/routes";
 import type { SiteNavSection } from "@/constants/site-nav";
 import {
@@ -83,15 +82,10 @@ export function SiteNavDesktop({ items }: SiteNavDesktopProps) {
       if (Math.abs(y - startY) > 80) setOpen(null);
     }
     document.addEventListener("pointerdown", onPointerDown);
-    function onHeaderHidden() {
-      setOpen(null);
-    }
     const unsubscribe = subscribeScroll(onScroll);
-    window.addEventListener(HEADER_HIDDEN_EVENT, onHeaderHidden);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       unsubscribe();
-      window.removeEventListener(HEADER_HIDDEN_EVENT, onHeaderHidden);
     };
   }, [open]);
 

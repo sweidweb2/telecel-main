@@ -16,7 +16,7 @@ import {
 } from "@/constants/page-content";
 
 /**
- * One homepage module. Each field starts from the approved text; changed
+ * One page module. Each field starts from the approved text; changed
  * fields are marked, and "Reset to approved" restores the text pack wording.
  */
 export function PageModuleForm({
@@ -83,15 +83,32 @@ export function PageModuleForm({
                 </button>
               ) : null}
             </div>
-            <Field
-              id={id}
-              value={values[f.path]}
-              maxLength={CONTENT_FIELD_MAX}
-              rows={f.multiline ? 3 : undefined}
-              onChange={(e) =>
-                setValues((v) => ({ ...v, [f.path]: e.target.value }))
-              }
-            />
+            {f.choices ? (
+              <select
+                id={id}
+                className="min-h-11 w-full rounded-md border bg-background p-2"
+                value={values[f.path]}
+                onChange={(e) =>
+                  setValues({ ...values, [f.path]: e.target.value })
+                }
+              >
+                {f.choices.map((src) => (
+                  <option key={src} value={src}>
+                    {src.split("/").pop()}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <Field
+                id={id}
+                value={values[f.path]}
+                maxLength={CONTENT_FIELD_MAX}
+                rows={f.multiline ? 3 : undefined}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, [f.path]: e.target.value }))
+                }
+              />
+            )}
             {changed ? (
               <p className="text-xs text-muted-foreground">
                 Approved: {f.approved}

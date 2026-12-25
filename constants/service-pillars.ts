@@ -22,7 +22,7 @@ export type SubServiceGroup = {
   items: readonly SubService[];
 };
 
-function anchorId(name: string) {
+export function serviceAnchor(name: string) {
   return name
     .toLowerCase()
     .replace(/&/g, "and")
@@ -87,7 +87,7 @@ export const SERVICE_PILLARS = Object.fromEntries(
       }));
     const groups = SITEMAP_SERVICES[page.slug]
       .map((group) => ({
-        id: anchorId(group.name),
+        id: serviceAnchor(group.name),
         name: group.name,
         items: group.services
           .map((name) => subServices.find((item) => item.name === name))

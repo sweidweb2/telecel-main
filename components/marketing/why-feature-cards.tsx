@@ -1,3 +1,4 @@
+import type { WhyContent } from "@/constants/page-content";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
@@ -6,7 +7,7 @@ import { Container } from "@/components/layout/container";
 import { approvedClaims } from "@/constants/evidence";
 import { ROUTES } from "@/constants/routes";
 import { SITE_CTAS } from "@/constants/site-nav";
-import { HOME, WHY } from "@/constants/text-pack";
+import { HOME } from "@/constants/text-pack";
 import { cn } from "@/lib/utils";
 
 /**
@@ -39,10 +40,10 @@ const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-ink";
 
 /** The four approach points as one row of white cards. */
-function ApproachPoints() {
+function ApproachPoints({ items }: { items: WhyContent["overview"]["items"] }) {
   return (
     <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {WHY.items.map((item, i) => (
+      {items.map((item, i) => (
         <li
           key={item.title}
           className="flex flex-col rounded-[20px] bg-background/85 p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]"
@@ -82,49 +83,51 @@ function ReachClaims() {
   );
 }
 
-const FEATURES: Feature[] = [
-  {
-    id: "approach",
-    label: "Our Approach",
-    title: "Our Approach",
-    copy: WHY.closing,
-    cta: SITE_CTAS.talkToSales,
-    tone: {
-      card: "bg-[linear-gradient(135deg,#fde9e7_0%,#fff6f4_50%,#ffffff_100%)]",
-      dot: "bg-brand",
+function features(content: WhyContent): Feature[] {
+  return [
+    {
+      id: "approach",
+      label: "Our Approach",
+      title: "Our Approach",
+      copy: content.overview.closing,
+      cta: SITE_CTAS.talkToSales,
+      tone: {
+        card: "bg-[linear-gradient(135deg,#fde9e7_0%,#fff6f4_50%,#ffffff_100%)]",
+        dot: "bg-brand",
+      },
+      extra: <ApproachPoints items={content.overview.items} />,
     },
-    extra: <ApproachPoints />,
-  },
-  {
-    id: "global-reach",
-    label: "Global Reach",
-    title: "About Telecel Global",
-    copy: WHY.about,
-    cta: { label: HOME.hero.primaryCta, href: ROUTES.services },
-    art: {
-      src: "/illustrations/global-connectivity-diorama.jpg",
-      contain: true,
+    {
+      id: "global-reach",
+      label: "Global Reach",
+      title: "About Telecel Global",
+      copy: content.overview.about,
+      cta: { label: HOME.hero.primaryCta, href: ROUTES.services },
+      art: {
+        src: "/illustrations/global-connectivity-diorama.jpg",
+        contain: true,
+      },
+      tone: {
+        card: "bg-[linear-gradient(135deg,#e4eefc_0%,#f4f8ff_50%,#ffffff_100%)]",
+        dot: "bg-[#3b6fd8]",
+      },
+      extra: <ReachClaims />,
     },
-    tone: {
-      card: "bg-[linear-gradient(135deg,#e4eefc_0%,#f4f8ff_50%,#ffffff_100%)]",
-      dot: "bg-[#3b6fd8]",
+    {
+      id: "leadership",
+      label: "Leadership",
+      title: content.leadership.headline,
+      copy: content.leadership.intro,
+      cta: { label: "Meet the leaders", href: ROUTES.leadership },
+      // generated isometric illustration, cut out on a transparent ground
+      art: { src: "/illustrations/leadership-isometric.webp" },
+      tone: {
+        card: "bg-[linear-gradient(135deg,#efe7fb_0%,#f9f5ff_50%,#ffffff_100%)]",
+        dot: "bg-[#7c4dd6]",
+      },
     },
-    extra: <ReachClaims />,
-  },
-  {
-    id: "leadership",
-    label: "Leadership",
-    title: WHY.leadership.headline,
-    copy: WHY.leadership.intro,
-    cta: { label: "Meet the leaders", href: ROUTES.leadership },
-    // generated isometric illustration, cut out on a transparent ground
-    art: { src: "/illustrations/leadership-isometric.webp" },
-    tone: {
-      card: "bg-[linear-gradient(135deg,#efe7fb_0%,#f9f5ff_50%,#ffffff_100%)]",
-      dot: "bg-[#7c4dd6]",
-    },
-  },
-];
+  ];
+}
 
 function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
   const headingId = `why-${feature.id}`;
@@ -220,10 +223,10 @@ function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
   );
 }
 
-export function WhyFeatureCards() {
+export function WhyFeatureCards({ content }: { content: WhyContent }) {
   return (
     <Container className="flex flex-col gap-6 pb-20 lg:gap-8 lg:pb-28">
-      {FEATURES.map((feature, i) => (
+      {features(content).map((feature, i) => (
         <FeatureCard key={feature.id} feature={feature} index={i} />
       ))}
     </Container>

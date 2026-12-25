@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import { LineGlyph } from "./line-glyph";
 import Link from "next/link";
 import { Tabs } from "@base-ui/react/tabs";
 import { ArrowUpRightIcon } from "lucide-react";
@@ -75,7 +76,10 @@ export function CapabilityTabs() {
   return (
     <Tabs.Root defaultValue="services" className="flex flex-col">
       {/* Top toggle: a pill that slides between the two views. */}
-      <Tabs.List className="relative mx-auto grid w-full max-w-md grid-cols-2 rounded-full border border-ink/10 bg-surface p-1.5">
+      <Tabs.List
+        aria-label="Explore by"
+        className="relative mx-auto grid w-full max-w-md grid-cols-2 rounded-full border border-ink/10 bg-surface p-1.5"
+      >
         <Tabs.Indicator className="absolute top-1.5 bottom-1.5 left-[var(--active-tab-left)] w-[var(--active-tab-width)] rounded-full bg-ink transition-[left,width] duration-300 ease-out motion-reduce:transition-none" />
         {(["services", "solutions"] as const).map((value) => (
           <Tabs.Tab
@@ -124,7 +128,7 @@ function SubTabs({
 }) {
   return (
     <Tabs.Root defaultValue={items[0].value} className="mt-10 flex flex-col">
-      <div className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <div className="cap-choices">
         <Tabs.List
           aria-label={label}
           className="relative mx-auto flex w-max min-w-full justify-center border-b border-ink/10 sm:min-w-0"
@@ -260,6 +264,7 @@ function UseCaseCard({
   const page = USE_CASE_PAGES.find((p) => p.slug === useCase)!;
   const data = USE_CASES[useCase];
   const chips = routes ?? data.services;
+  const [failed, setFailed] = useState(false);
   return (
     <Link
       href={marketingSectionPath(ROUTES.useCases, useCase)}
@@ -269,14 +274,19 @@ function UseCaseCard({
       )}
     >
       <span className="relative block aspect-[16/9] overflow-hidden rounded-xl bg-surface">
-        <Image
-          src={`${PHOTO[glyph]}?auto=format&fit=crop&w=960&h=540&q=70`}
-          alt=""
-          fill
-          unoptimized
-          sizes="(max-width: 1024px) 90vw, 32rem"
-          className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
-        />
+        {failed ? (
+          <LineGlyph slug={glyph} className="size-full" />
+        ) : (
+          <Image
+            onError={() => setFailed(true)}
+            src={`${PHOTO[glyph]}?auto=format&fit=crop&w=960&h=540&q=70`}
+            alt=""
+            fill
+            unoptimized
+            sizes="(max-width: 1024px) 90vw, 32rem"
+            className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.04]"
+          />
+        )}
       </span>
       <span className="mt-6 w-fit rounded bg-ink/[0.06] px-2.5 py-1 text-xs font-medium tracking-[0.08em] text-ink/70 uppercase">
         Use case

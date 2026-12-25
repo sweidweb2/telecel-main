@@ -45,7 +45,7 @@ export function SiteMobileNav({
   );
 
   return (
-    <div className="ml-auto min-[75rem]:hidden">
+    <div className="max-[23rem]:ml-auto min-[75rem]:hidden">
       <Sheet
         open={open}
         onOpenChange={(next) => {
@@ -73,12 +73,12 @@ export function SiteMobileNav({
         <SheetTrigger
           className={cn(
             buttonVariants({ variant: "ink-outline", size: "cta" }),
-            "px-4",
+            "px-4 max-sm:px-3",
           )}
           aria-label="Open menu"
         >
           <MenuIcon className="size-5" />
-          Menu
+          <span className="hidden sm:inline">Menu</span>
         </SheetTrigger>
         <SheetContent
           side="right"
@@ -105,59 +105,73 @@ export function SiteMobileNav({
           >
             {items.map((item) => {
               const isExpanded = expanded === item.href;
-              const panelId = `m-${item.href.replace(/W+/g, "")}`;
+              const panelId = `m-${item.href.replace(/\W+/g, "")}`;
               return (
                 <div key={item.href} className="border-b">
                   {item.children?.length ? (
                     <>
-                      {/* the whole row opens the section */}
-                      <button
-                        type="button"
-                        aria-expanded={isExpanded}
-                        aria-controls={panelId}
-                        onClick={() =>
-                          setExpanded(isExpanded ? null : item.href)
-                        }
-                        data-active={
-                          isNavActive(pathname, item.href) ? "true" : undefined
-                        }
-                        className="flex min-h-14 w-full items-center justify-between text-left font-heading text-[22px] font-medium tracking-[-0.01em] text-ink data-active:text-brand"
-                      >
-                        {item.label}
-                        <ChevronDownIcon
-                          aria-hidden="true"
-                          className={cn(
-                            "size-5 text-muted-foreground transition-transform duration-200",
-                            isExpanded && "rotate-180",
-                          )}
-                        />
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href={item.href}
+                          prefetch={false}
+                          onClick={() => setOpen(false)}
+                          aria-current={
+                            pathname === item.href ? "page" : undefined
+                          }
+                          className="flex min-h-16 flex-1 items-center font-heading text-[22px] font-medium text-ink aria-[current=page]:text-[#ff6668]"
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-controls={panelId}
+                          aria-label={item.label + " submenu"}
+                          onClick={() =>
+                            setExpanded(isExpanded ? null : item.href)
+                          }
+                          data-active={
+                            isNavActive(pathname, item.href)
+                              ? "true"
+                              : undefined
+                          }
+                          className="grid size-11 place-items-center rounded-full border border-white/20 text-white aria-expanded:border-white/50 aria-expanded:bg-white/10"
+                        >
+                          <ChevronDownIcon
+                            aria-hidden="true"
+                            className={cn(
+                              "size-5 transition-transform duration-200",
+                              isExpanded && "rotate-180",
+                            )}
+                          />
+                        </button>
+                      </div>
                       <ul
                         id={panelId}
                         hidden={!isExpanded}
-                        className="pb-4 pl-4"
+                        className="mb-5 border-l-2 border-brand pl-4"
                       >
-                        {[
-                          // the section's own page first, unless a child already is it
-                          ...(item.children.some((c) => c.href === item.href)
-                            ? []
-                            : [{ href: item.href, label: item.label }]),
-                          ...item.children,
-                        ].map((child) => (
-                          <li key={child.href + child.label}>
-                            <Link
-                              href={child.href}
-                              prefetch={false}
-                              onClick={() => setOpen(false)}
-                              aria-current={
-                                pathname === child.href ? "page" : undefined
-                              }
-                              className="flex min-h-11 items-center text-base text-ink/75 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-brand"
-                            >
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
+                        {item.children
+                          .filter(
+                            (child) =>
+                              child.href !== item.href ||
+                              child.label !== item.label,
+                          )
+                          .map((child) => (
+                            <li key={child.href + child.label}>
+                              <Link
+                                href={child.href}
+                                prefetch={false}
+                                onClick={() => setOpen(false)}
+                                aria-current={
+                                  pathname === child.href ? "page" : undefined
+                                }
+                                className="flex min-h-11 items-center text-base text-ink/75 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-brand"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
                       </ul>
                     </>
                   ) : (
@@ -175,7 +189,7 @@ export function SiteMobileNav({
               );
             })}
           </nav>
-          <div className="grid gap-3 border-t p-5">
+          <div className="grid shrink-0 gap-3 border-t p-5 min-[23rem]:grid-cols-2 min-[23rem]:[&_a]:px-2">
             {pathname === ROUTES.home ? (
               <a
                 href="#home-inquiry"

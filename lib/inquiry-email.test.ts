@@ -33,6 +33,25 @@ const env = (extra: Record<string, string> = {}) =>
   }) as unknown as NodeJS.ProcessEnv;
 
 describe("recipientsFor", () => {
+  it("routes by area and intent before falling back to a general mailbox", () => {
+    const cfg = env({
+      INQUIRY_EMAIL_CLOUD: "cloud@example.test",
+      INQUIRY_EMAIL_CLOUD_DEMO: "demo-cloud@example.test",
+      INQUIRY_EMAIL_DEMO: "demo@example.test",
+    });
+    expect(recipientsFor("demo", cfg, "cloud-data-centre")).toEqual([
+      "demo-cloud@example.test",
+    ]);
+    expect(recipientsFor("sales", cfg, "cloud-data-centre")).toEqual([
+      "cloud@example.test",
+    ]);
+    expect(recipientsFor("demo", cfg, "cybersecurity")).toEqual([
+      "demo@example.test",
+    ]);
+    expect(recipientsFor("demo", cfg, "__proto__")).toEqual([
+      "demo@example.test",
+    ]);
+  });
   it("uses the intent's own list when set", () => {
     expect(
       recipientsFor("demo", env({ INQUIRY_EMAIL_DEMO: "demo@telecel.test" })),
